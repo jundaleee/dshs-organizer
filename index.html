@@ -91,7 +91,7 @@
   .bottom-nav{display:none;}
   .main{flex:1;min-width:0;}
   .main-inner{max-width:720px;margin:0 auto;padding:40px 32px 110px;}
-  /* 홈→할일→과제→시간표→자료→아카이브→도시가 화면 전환 없이 하나로 이어지는 스크롤 화면.
+  /* 홈→할일→과제→시간표→자료→도시가 화면 전환 없이 하나로 이어지는 스크롤 화면.
      각 섹션이 자기 폭을 갖도록 바깥 컨테이너의 max-width는 풀고, 섹션마다 다시 좁혀 중앙 정렬한다
      (도시 섹션만 더 넓게 튀어나올 수 있도록). */
   .main-inner.chain-mode{max-width:none;padding-left:0;padding-right:0;}
@@ -148,43 +148,9 @@
   .notif-pop-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 8px;font-size:13px;font-weight:600;}
   .notif-pop-body{padding:0 13px 12px;max-height:min(70vh,460px);overflow-y:auto;}
   .notif-pop-sec{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--text-3);text-transform:uppercase;margin:10px 0 4px;}
-  .notif-report{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 8px;border-radius:var(--r-sm);
-    background:var(--glass);border:1px solid var(--border);margin-bottom:6px;font-size:12.5px;color:var(--text-2);}
-  .notif-report:hover{background:var(--glass-strong);color:var(--text);}
-  .notif-report .nr-when{margin-left:auto;font-size:10.5px;color:var(--text-3);flex-shrink:0;}
-  /* 보고서 뷰어 — 오른쪽에서 스르륵 */
-  .report-dock{position:fixed;top:0;right:0;bottom:0;width:min(560px,calc(100vw - 24px));z-index:78;
-    background:rgba(18,19,24,.97);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);backdrop-filter:blur(var(--blur)) saturate(1.5);
-    border-left:1px solid var(--border-strong);box-shadow:-24px 0 60px rgba(0,0,0,.5);
-    display:flex;flex-direction:column;animation:reportIn 320ms cubic-bezier(.16,1,.3,1);}
-  @keyframes reportIn{from{transform:translateX(100%);}to{transform:none;}}
-  .report-dock--leaving{animation:reportOut 260ms cubic-bezier(.6,.04,.98,.34) forwards;pointer-events:none;}
-  @keyframes reportOut{from{transform:none;}to{transform:translateX(100%);}}
-  /* 보고서 패널(오른쪽)이 떠 있어도 알림 팝오버는 사라지지 않는다 — 패널과 안 겹치게 왼쪽 위로 비켜 선다 */
-  body.report-open .notif-pop{right:auto;left:14px;}
-  .report-dock-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);}
-  .report-dock-head b{font-size:14px;flex:1;min-width:0;}
-  .report-dock-body{flex:1;overflow-y:auto;padding:16px 20px 40px;}
-  .md-body h2{font-size:17px;font-weight:700;margin:20px 0 8px;}
-  .md-body h3{font-size:14px;font-weight:600;color:var(--text-2);margin:16px 0 6px;}
-  .md-body h4{font-size:12.5px;font-weight:600;color:var(--text-3);margin:12px 0 4px;}
-  .md-body p{font-size:13px;line-height:1.65;color:var(--text-2);margin:0 0 10px;}
-  .md-body ul{margin:0 0 12px;padding-left:18px;}
-  .md-body li{font-size:13px;line-height:1.6;color:var(--text-2);margin-bottom:4px;}
-  .md-body code{background:var(--glass-strong);padding:1px 4px;border-radius:4px;font-size:12px;}
-  .md-body strong{color:var(--text);}
-  /* 보고서 생성 게이지 */
-  .report-gen{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:82;width:min(320px,calc(100vw - 32px));
-    background:rgba(22,23,28,.96);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));
-    border:1px solid var(--border-strong);border-radius:var(--r-md);padding:11px 14px;box-shadow:0 14px 40px rgba(0,0,0,.5);
-    animation:notifPopIn 200ms var(--ease);}
-  .report-gen-label{font-size:12px;color:var(--text-2);margin-bottom:7px;}
-  .report-gen-track{height:5px;border-radius:3px;background:var(--glass-strong);overflow:hidden;}
-  .report-gen-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .22s linear;}
-  .report-gen--done .report-gen-fill{background:var(--green);}
   @media(prefers-reduced-motion:reduce){
-    .notif-pop,.report-dock,.report-gen{animation:none;}
-    .notif-pop--leaving,.report-dock--leaving{animation:none;opacity:0;}
+    .notif-pop{animation:none;}
+    .notif-pop--leaving{animation:none;opacity:0;}
   }
   .iconbtn{background:var(--glass);border:1px solid var(--border);color:var(--text-2);font-size:12.5px;padding:7px 14px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:6px;transition:all var(--dur) var(--ease);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));}
   .iconbtn:hover{color:var(--text);border-color:var(--border-strong);background:var(--glass-strong);}
@@ -272,7 +238,7 @@
     .box-grid{grid-template-columns:1fr;}
   }
 
-  /* ---- 디데이 + 스톱워치를 가로로 절반씩 ---- */
+  /* ---- 디데이 + 오늘의 명언을 가로로 절반씩 ---- */
   .dday-sw-row{
     display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:20px;
     background:var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
@@ -280,7 +246,7 @@
   }
   .dday-sw-row > *{min-width:0;}
   .dday-sw-row .dday-card{margin-bottom:0;background:none;border:none;border-radius:0;box-shadow:none;border-right:1px solid var(--border);}
-  .dday-sw-row .pomo-card{margin-bottom:0;height:100%;background:none;border:none;border-radius:0;box-shadow:none;}
+  .dday-sw-row .quote-card{margin-bottom:0;height:100%;background:none;border:none;border-radius:0;box-shadow:none;}
   @media (max-width:720px){
     .dday-sw-row{grid-template-columns:1fr;}
     .dday-sw-row .dday-card{border-right:none;border-bottom:1px solid var(--border);}
@@ -313,25 +279,24 @@
   .dday-add-input{flex:1;min-width:100px;background:var(--glass);border:1px solid var(--border);border-radius:var(--r-pill);color:var(--text);padding:7px 13px;font-size:12.5px;}
   .dday-add-date{background:var(--glass);border:1px solid var(--border);border-radius:var(--r-pill);color:var(--text);padding:7px 13px;font-size:12.5px;}
 
-  /* ---- 스톱워치 ---- */
-  .pomo-card{
-    display:flex;align-items:center;gap:18px;position:relative;
+  /* ---- 오늘의 명언 ---- */
+  .quote-card{
+    display:flex;flex-direction:column;gap:8px;position:relative;
     background:var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
     border:1px solid var(--border);border-top-color:var(--border-hi);border-radius:var(--r-lg);
-    padding:16px 20px;margin-bottom:28px;flex-wrap:wrap;
-    transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+    padding:16px 20px;margin-bottom:28px;
   }
-  .pomo-card.drag-over{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.35) inset;}
-  .pomo-drop-hint{
-    position:absolute;inset:0;border-radius:inherit;z-index:5;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(10,132,255,.22);border:2px dashed var(--blue);
-    color:#fff;font-weight:700;font-size:14px;
-    opacity:0;pointer-events:none;transition:opacity .12s ease;
-  }
-  .pomo-card.drag-over .pomo-drop-hint{opacity:1;}
-  @keyframes pomoLinked{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55);}100%{box-shadow:0 0 0 16px rgba(48,209,88,0);}}
-  .pomo-card.linked-flash{animation:pomoLinked .55s ease;}
+  .quote-eyebrow{font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:.06em;}
+  .quote-card.comfort .quote-eyebrow{color:var(--teal);}
+  .quote-text{margin:0;font-size:15.5px;line-height:1.6;font-weight:600;color:var(--text);word-break:keep-all;}
+  .quote-who{font-size:12.5px;color:var(--text-3);}
+  .quote-actions{display:flex;gap:14px;margin-top:auto;padding-top:4px;}
+  .quote-link{background:none;border:none;padding:4px 0;font-size:12px;font-weight:600;color:var(--text-3);transition:color var(--dur) var(--ease),transform var(--dur) var(--ease);}
+  .quote-link:hover{color:var(--text);}
+  .quote-link:active{transform:scale(.96);}
+  .quote-swap .quote-text,.quote-swap .quote-who{animation:quoteSwap 320ms var(--ease);}
+  @keyframes quoteSwap{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  @media(prefers-reduced-motion:reduce){ .quote-swap .quote-text,.quote-swap .quote-who{animation:none;} }
 
   /* ---- 홈 할 일 카드를 길게 눌렀다 끌어서 지우기 ---- */
   .task-trash{
@@ -355,28 +320,6 @@
   .box-cell:has(.box-task-row.longpress-armed){overflow:visible;}
   .box-cell:has(.box-task-row.longpress-armed)::after{opacity:0;}
   @media(max-width:639px){ .task-trash{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));} }
-  .pomo-ring{
-    width:76px;height:76px;border-radius:50%;flex-shrink:0;
-    border:3px solid var(--border);
-    display:flex;align-items:center;justify-content:center;position:relative;
-  }
-  .pomo-ring::after{
-    content:'';position:absolute;inset:-3px;border-radius:50%;
-    border:3px solid transparent;border-top-color:var(--blue);
-    opacity:0;
-  }
-  .pomo-ring.running::after{opacity:1;animation:swSpin 1.6s linear infinite;}
-  @keyframes swSpin{to{transform:rotate(360deg);}}
-  .pomo-display{position:relative;z-index:1;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;}
-  .pomo-body{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;}
-  .pomo-mode-toggle{align-self:flex-start;}
-  .pomo-phase{font-size:12px;color:var(--text-3);}
-  .pomo-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-  /* 연결된 할 일 — 무슨 할 일인지 왼쪽에 쓰고, 완료 버튼 하나만 오른쪽에 */
-  .sw-linked{display:flex;align-items:center;gap:10px;margin-top:2px;padding-top:8px;border-top:1px solid var(--border);}
-  .sw-linked-label{flex:1;min-width:0;font-size:12px;line-height:1.45;color:var(--text-2);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .sw-linked-done{flex-shrink:0;}
 
   .section{margin-bottom:36px;}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:10px;}
@@ -579,23 +522,6 @@
   .completed-modal .item-text{flex:1;font-size:13.5px;}
   .completed-modal .item-date{font-size:11px;color:var(--text-3);margin-top:4px;}
 
-  /* ---- 아카이브 ---- */
-  .arc-pick{font-size:13px;line-height:1.6;padding:9px 0;border-bottom:1px solid var(--border);}
-  .arc-pick:last-child{border-bottom:none;}
-  .arc-subject-row{padding:10px 0;border-bottom:1px solid var(--border);}
-  .arc-subject-row:last-child{border-bottom:none;}
-  .arc-subject-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:6px;}
-  .arc-subject-head span{font-size:11.5px;color:var(--text-3);font-weight:400;}
-  .arc-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--glass);}
-  .arc-bar-seg{height:100%;}
-  .arc-bar-empty{font-size:11px;color:var(--text-3);}
-  .arc-log-row{display:flex;gap:10px;align-items:baseline;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--border);}
-  .arc-log-row:last-child{border-bottom:none;}
-  .arc-log-date{color:var(--text-3);flex-shrink:0;width:34px;}
-  .arc-log-subject{color:var(--text-2);flex-shrink:0;font-weight:600;}
-  .arc-log-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .arc-log-rating{color:var(--text-3);flex-shrink:0;font-size:11px;}
-
   /* ---- 도시 (City, beta) ---- */
   .recall-note{font-size:12px;color:var(--text-3);margin-bottom:10px;line-height:1.55;}
   .city-growth{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
@@ -659,6 +585,53 @@
     pointer-events:none;}
   @media(max-width:639px){ .city3d-canvas{height:min(52vh, 380px);} .city3d-hint{font-size:10px;} }
 
+  /* 망각의 시민 — 과목당 한 명 + 머리 위 말풍선 */
+  .city3d-bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+  .cz-bubble{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;text-align:left;
+    display:flex;flex-direction:column;gap:3px;max-width:190px;padding:7px 10px 8px;margin-top:-10px;
+    background:rgba(250,250,252,.95);color:#1c1c22;border:1px solid rgba(0,0,0,.08);
+    border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:inherit;
+    transition:box-shadow var(--dur) var(--ease);will-change:transform;}
+  .cz-bubble::after{content:'';position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;
+    background:inherit;border-right:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);transform:rotate(45deg);}
+  .cz-bubble:hover{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 2px var(--cc);}
+  .cz-bubble:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .czb-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;}
+  .czb-head i{width:7px;height:7px;border-radius:50%;background:var(--cc);flex-shrink:0;}
+  .czb-head em{font-style:normal;font-weight:600;font-size:10.5px;color:#6b6b75;margin-left:auto;padding-left:6px;white-space:nowrap;}
+  .czb-list{display:flex;flex-direction:column;gap:2px;}
+  .czb-item{font-size:11.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+  .czb-item::before{content:'· ';color:#8a8a94;}
+  .czb-more{font-size:10.5px;color:#8a8a94;}
+  .cz-bubble.mood-worried{background:rgba(255,241,236,.96);}
+  .cz-bubble.mood-worried .czb-head em{color:#d0461f;}
+  .cz-bubble.mood-angry{z-index:2;max-width:220px;background:#ff3b30;color:#fff;border-color:#c81e14;
+    box-shadow:0 8px 26px rgba(255,59,48,.5);animation:czShake 1.6s ease-in-out infinite;}
+  .cz-bubble.mood-angry::after{border-color:#c81e14;}
+  .cz-bubble.mood-angry .czb-head{font-size:12.5px;}
+  .cz-bubble.mood-angry .czb-head i{background:#fff;}
+  .cz-bubble.mood-angry .czb-head em,.cz-bubble.mood-angry .czb-item::before,.cz-bubble.mood-angry .czb-more{color:rgba(255,255,255,.85);}
+  .cz-bubble.mood-angry .czb-item{font-size:12px;font-weight:600;}
+  @keyframes czShake{0%,80%,100%{margin-left:0;}84%{margin-left:-3px;}88%{margin-left:3px;}92%{margin-left:-2px;}96%{margin-left:2px;}}
+  @media(prefers-reduced-motion:reduce){ .cz-bubble.mood-angry{animation:none;} }
+  .city-slot-home .cz-bubble .czb-item:nth-child(n+2), .city-slot-home .cz-bubble .czb-more{display:none;}
+  @media(max-width:639px){ .cz-bubble{max-width:150px;} .cz-bubble .czb-item:nth-child(n+2), .cz-bubble .czb-more{display:none;} }
+  .cz-note{font-size:12px;color:var(--text-3);margin:-2px 0 4px;}
+  .cz-group{border:1px solid var(--border);border-left:3px solid var(--cc);border-radius:var(--r-md);padding:8px 10px 4px;margin-bottom:10px;}
+  .cz-group.mood-worried{border-left-color:#ff7a45;}
+  .cz-group.mood-angry{border-color:rgba(255,59,48,.45);border-left-color:var(--red);background:rgba(255,59,48,.07);}
+  .cz-group-head{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:2px;}
+  .cz-group-head i{width:8px;height:8px;border-radius:50%;background:var(--cc);flex-shrink:0;}
+  .cz-mood{font-size:11.5px;color:var(--text-3);font-weight:600;}
+  .cz-group.mood-worried .cz-mood{color:var(--orange);}
+  .cz-group.mood-angry .cz-mood{color:var(--red);}
+  .cz-days{margin-left:auto;font-size:11px;color:var(--text-3);}
+  .cz-dock-mood{font-size:12.5px;font-weight:600;color:var(--text-3);margin-bottom:6px;}
+  .cz-dock.mood-worried .cz-dock-mood{color:var(--orange);}
+  .cz-dock.mood-angry .cz-dock-mood{color:var(--red);}
+  .cz-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-3);
+    padding:7px 10px;margin:6px 0;border-radius:var(--r-sm);background:var(--glass);border:1px solid var(--border);}
+  .cz-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .city-inspect-text{font-size:14.5px;line-height:1.5;margin-bottom:8px;}
   .city-inspect-meta{font-size:12.5px;color:var(--text-3);margin-bottom:16px;}
   .city-fix-flourish{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0;font-size:13px;color:var(--text-2);}
@@ -867,7 +840,6 @@
       ddays:[],
       recall:{ tasks:[], lastGeneratedAt:null },
       archiveLog:[],
-      reports:[],
       recallRequests:[],
       recallReserve:[]
     };
@@ -941,7 +913,6 @@
     asgSortMode:'due',
     cityView:'main', cityInspectTarget:null, editingAssignment:null, editingTask:null,
     ddayAddOpen:false, feedbackTargetId:null, feedbackSelectedRating:null,
-    reportViewId:null,
     matExpanded:false, noticeExpanded:false,
     data:buildSkeleton()
   };
@@ -1005,15 +976,14 @@
     {view:'assignments', label:'과제', icon:'assignments', color:'var(--orange)'},
     {view:'schedule', label:'시간표', icon:'schedule', color:'var(--purple)'},
     {view:'materials', label:'자료', icon:'materials', color:'var(--indigo)'},
-    {view:'archive', label:'아카이브', icon:'archive', color:'var(--pink)'},
     {view:'city', label:'도시', icon:'city', color:'var(--teal)'}
   ];
 
   /* ============ 렌더 ============ */
-  // 홈→할일→과제→시간표→자료→아카이브→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
+  // 홈→할일→과제→시간표→자료→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
   // 이어져서 그려진다(애플 홈페이지처럼). 실제 브라우저 스크롤만 쓰고, 지금 보고 있는
   // 섹션은 스크롤 위치를 직접 계산해서 판단한다(가짜로 탭을 갈아치우지 않음).
-  const SCROLL_CHAIN = ['home','tasks','assignments','schedule','materials','archive','city'];
+  const SCROLL_CHAIN = ['home','tasks','assignments','schedule','materials','city'];
   const SCROLL_TRIGGER_LINE = 140; // 뷰포트 위에서 이 지점을 넘어간 섹션을 "지금 보는 중"으로 간주
   let lastRenderedView = null; // 같은 화면 안에서 다시 그릴 땐(체크박스 클릭 등) fade-in을 안 태우려고 추적
   let chainModeActive = false;
@@ -1025,7 +995,6 @@
       case 'assignments': return renderAssignmentsPage();
       case 'schedule': return renderSchedulePage();
       case 'materials': return renderMaterialsPage();
-      case 'archive': return renderArchivePage();
       case 'city': return renderCityPage();
       default: return '';
     }
@@ -1049,15 +1018,13 @@
   }
   function renderOverlaysOnly(){
     const feedbackDraft = captureFeedbackDraft();
-    document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop, .report-dock').forEach(el=>el.remove());
+    document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
     else if(state.modal==='completedPersonal') document.body.insertAdjacentHTML('beforeend', renderCompletedPersonalModal());
     else if(state.modal==='quickAdd') document.body.insertAdjacentHTML('beforeend', renderQuickAddModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
     if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
-    if(state.reportViewId) document.body.insertAdjacentHTML('beforeend', renderReportViewer());
-    document.body.classList.toggle('report-open', !!state.reportViewId);
     restoreFeedbackDraft(feedbackDraft);
     syncFeedbackSubmitState();
     const apiKeyInput = document.getElementById('apiKeyInput');
@@ -1114,15 +1081,13 @@
     // 쓰던 글이 날아가면 안 된다 — 지우기 전에 초안을 챙겨뒀다가 다시 채워 넣는다.
     // 단, 그 사이에 다른 항목을 완료해서 대상이 바뀌었으면 남의 설명이 딸려오면 안 되므로 버린다
     const feedbackDraft = captureFeedbackDraft();
-    document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop, .report-dock').forEach(el=>el.remove());
+    document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
     else if(state.modal==='completedPersonal') document.body.insertAdjacentHTML('beforeend', renderCompletedPersonalModal());
     else if(state.modal==='quickAdd') document.body.insertAdjacentHTML('beforeend', renderQuickAddModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
     if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
-    if(state.reportViewId) document.body.insertAdjacentHTML('beforeend', renderReportViewer());
-    document.body.classList.toggle('report-open', !!state.reportViewId);
 
     restoreFeedbackDraft(feedbackDraft);
 
@@ -1256,37 +1221,19 @@
     return list;
   }
   function renderTopbarMini(){
-    const n = computeNotifications().length + (state.data.reports||[]).length;
+    const n = computeNotifications().length;
     return `<div class="topbar-mini"><button class="iconbtn" data-action="openNotifications">${icon('bell')}${n>0?`<span class="notif-badge">${n>9?'9+':n}</span>`:''}</button></div>`;
   }
   function renderNotificationsModal(){
     const notes = computeNotifications();
-    const reports = (state.data.reports||[]).slice(0, 5);   // 상위 5개만
-    const reportsHtml = reports.length===0
-      ? `<div class="empty" style="padding:6px 0;">아직 생성된 보고서가 없어.</div>`
-      : reports.map(r=>{
-          const d = new Date(r.createdAt);
-          return `<button class="notif-report" data-action="openReport" data-id="${r.id}">
-            ${icon(r.type==='weekly'?'city':'assignments')}
-            <span>${escapeHtml(r.label)}</span>
-            <span class="nr-when">${d.getMonth()+1}/${d.getDate()}</span>
-          </button>`;
-        }).join('');
     const notesHtml = notes.length===0 ? `<div class="empty" style="padding:6px 0;">다가오는 일정 없음</div>`
       : notes.map(n=>`<div class="notif-row">${escapeHtml(n)}</div>`).join('');
     return `<div class="notif-pop" role="dialog" aria-label="알림">
       <div class="notif-pop-head"><span>알림</span><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
       <div class="notif-pop-body">
-        ${reportStatus?`<div class="empty" style="padding:0 0 8px;">${escapeHtml(reportStatus)}</div>`:''}
         ${lastCompletion?`<div class="notif-pop-sec">되돌리기</div>
           <div class="empty" style="padding:0 0 6px;">"${escapeHtml(lastCompletion.text)}" 잘못 눌렀으면</div>
           <button class="btn-outline" data-action="undoLastCompletion">마지막 완료 취소</button>`:''}
-        <div class="notif-pop-sec">학습 보고서</div>
-        ${reportsHtml}
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
-          <button class="btn-outline" data-action="generateDailyLog">오늘 학습기록 만들기</button>
-          <button class="btn-outline" data-action="generateWeeklyReport">이번 주 아카이브 만들기</button>
-        </div>
         <div class="notif-pop-sec">다가오는 일정</div>
         ${notesHtml}
       </div>
@@ -1359,152 +1306,56 @@
   // 과목별 학습 시간을 재는 기능이 없어서(체크 여부만 있음), "이번 주 완료 개수"를 시간 대신 프록시로 씀.
   // 정확도는 떨어지지만 "이번 주 이 과목 하나도 안 건드림" 정도는 충분히 잡아냄.
 
-  /* ---- 스톱워치 / 뽀모도로: 항목에 연결해서 얼마나 붙잡고 있었는지 재는 용도 ----
-     같은 카드 안에서 모드만 전환한다(항목 연결은 두 모드가 공유). 항목 연결은 드롭다운을
-     없애고 드래그로만 하도록 단순화함(어차피 잘 안 쓰이던 선택창이었음). */
-  let swMode = 'stopwatch'; // 'stopwatch' | 'pomodoro' — 새로고침하면 스톱워치로 리셋(원래도 안 저장되던 값)
-  const sw = { running:false, elapsedSec:0, target:null, intervalId:null };
-  const POMO_STUDY_SEC = 25*60, POMO_BREAK_SEC = 5*60;
-  const pomo = { running:false, phase:'study', remainingSec:POMO_STUDY_SEC, intervalId:null };
-  function setSwMode(mode){
-    if(mode!=='stopwatch' && mode!=='pomodoro') return;
-    swMode = mode;
-    render();
+  /* ---- 오늘의 명언 (예전 스톱워치/뽀모도로 자리) ----
+     하루 두 번(오전 0~12시 / 오후 12~24시) 한 개씩, 리스트 순서대로 계속 돈다.
+     "지칠 때 위로" 장은 매일 보라고 있는 게 아니라서 순환에서 빼고 버튼으로만 꺼낸다. */
+  const QUOTE_BOOK = [{"c":"분석 말고 실행","q":[["지금 격렬하게 실행하는 괜찮은 계획이, 다음 주에 실행할 완벽한 계획보다 낫다.","조지 S. 패튼"],["영감은 아마추어나 기다리는 것이다. 나머지는 그냥 나타나서 일한다.","척 클로스"],["완벽한 것보다 끝낸 것이 낫다.","셰릴 샌드버그"],["아이디어는 쉽다. 실행이 전부다.","존 도어"],["아는 것만으로는 부족하다. 적용해야 한다. 의지만으로는 부족하다. 행해야 한다.","괴테"],["잘 말한 것보다 잘 해낸 것이 낫다.","벤저민 프랭클린"],["동기부여는 오래 안 간다고들 한다. 목욕도 그렇다. 그래서 매일 하라는 거다.","지그 지글러"],["우리는 목표의 수준까지 올라가지 않는다. 시스템의 수준까지 떨어진다.","제임스 클리어"],["우리는 반복적으로 하는 행동 그 자체다. 탁월함은 행위가 아니라 습관이다.","윌 듀런트"],["규율이 곧 자유다.","조코 윌링크"],["누구나 그럴싸한 계획이 있다. 처맞기 전까지는.","마이크 타이슨"],["천 리 길도 한 걸음에서 시작된다.","노자"]]},{"c":"메타인지와 진짜 이해","q":[["첫 번째 원칙은 자기 자신을 속이지 않는 것이다. 그리고 가장 속이기 쉬운 사람이 바로 너 자신이다.","리처드 파인만"],["내가 만들 수 없는 것은, 내가 이해하지 못한 것이다.","리처드 파인만"],["어떤 것의 이름을 아는 것과 그것을 아는 것은 전혀 다르다.","리처드 파인만"],["아는 것을 안다 하고, 모르는 것을 모른다 하는 것, 그것이 아는 것이다.","공자"],["배우기만 하고 생각하지 않으면 얻는 게 없고, 생각만 하고 배우지 않으면 위태롭다.","공자"],["나는 내가 모른다는 것을 안다.","소크라테스"],["지도는 영토가 아니다.","알프레드 코르지브스키"],["우리는 명백한 것에 눈멀 수 있고, 자기가 눈멀었다는 사실에도 눈멀 수 있다.","대니얼 카너먼"],["내가 어디서 죽을지만 알려줘라. 그럼 거기는 절대 안 갈 테니.","찰리 멍거"],["애초에 할 필요가 없는 일을 효율적으로 하는 것만큼 쓸모없는 일은 없다.","피터 드러커"],["성공한 사람과 정말 성공한 사람의 차이는, 후자가 거의 모든 것에 '아니오'라고 한다는 것이다.","워런 버핏"],["가르치는 동안 우리는 배운다.","세네카"]]},{"c":"비교 대신 어제의 나","q":[["우리가 불안한 이유는 내 비하인드 컷을 남들의 하이라이트 영상과 비교하기 때문이다.","스티븐 퍼틱"],["당신의 시간은 한정되어 있다. 다른 사람의 인생을 사느라 낭비하지 마라.","스티브 잡스"],["질투는 무지이고, 모방은 자살이다.","랄프 왈도 에머슨"],["너 자신을 믿어라. 모든 마음은 그 강철 줄에 맞춰 떨린다.","랄프 왈도 에머슨"],["옛날의 배우는 자는 자신을 위해 배웠고, 지금의 배우는 자는 남에게 보이려고 배운다.","공자"],["첫 번째이자 최고의 승리는 자기 자신을 이기는 것이다.","플라톤"],["인간의 모든 고민은 대인관계의 고민이다.","알프레드 아들러"],["중요한 것은 무엇을 갖고 태어났느냐가 아니라, 주어진 것을 어떻게 쓰느냐다.","알프레드 아들러"],["자유란 타인에게 미움받는 것이다.","기시미 이치로·고가 후미타케"],["경쟁은 패자들이나 하는 것이다.","피터 틸"]]},{"c":"진로 갈림길과 불확실성","q":[["인생은 뒤돌아볼 때 이해되지만, 앞을 향해 살아야 한다.","쇠렌 키르케고르"],["점들은 앞을 내다보며 이을 수 없다. 뒤돌아볼 때만 이어진다. 그러니 언젠가 이어질 거라 믿어야 한다.","스티브 잡스"],["항구에 있는 배는 안전하다. 하지만 배는 그러라고 만든 게 아니다.","존 A. 셰드"],["새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다.","헤르만 헤세"],["살아야 할 이유를 가진 사람은 거의 어떤 상황도 견딜 수 있다.","프리드리히 니체"],["네 운명을 사랑하라. (아모르 파티)","프리드리히 니체"],["너 자신이 되어라.","프리드리히 니체 (핀다로스에서 유래)"],["밖을 보는 자는 꿈꾸고, 안을 보는 자는 깨어난다.","칼 융"],["인생은 과감한 모험이거나, 아무것도 아니거나 둘 중 하나다.","헬렌 켈러"],["용기는 모든 덕목 중 가장 중요하다. 용기 없이는 어떤 덕목도 꾸준히 실천할 수 없으니까.","마야 안젤루"],["결정하지 않는 것도 결정이다.","하비 콕스"],["마음속 풀리지 않은 것들에 인내심을 갖고, 질문 그 자체를 사랑하라. 언젠가 너는 서서히 답 속으로 살아 들어가게 될 것이다.","라이너 마리아 릴케"],["여든 살의 내가 돌아봤을 때 후회가 가장 적을 선택을 하라.","제프 베조스"],["늦었다고 생각할 때가 진짜 늦은 거다. 그러니 지금 바로 해라.","박명수"]]},{"c":"창작과 연출","q":[["가장 개인적인 것이 가장 창의적인 것이다.","마틴 스코세이지 (봉준호가 오스카에서 인용)"],["처음 몇 년은 네가 만드는 게 별로다. 취향이 좋으니까 그걸 알아본다. 그 간극을 메우는 유일한 방법은 엄청난 양의 작업이다.","아이라 글래스"],["영감은 존재한다. 하지만 일하고 있을 때 찾아와야 한다.","파블로 피카소"],["독창적인 건 없다. 영감을 주는 건 어디서든 훔쳐라. 진정성은 값지고, 독창성은 존재하지 않는다.","짐 자무시"],["카메라를 들고 뭐든 찍어라. 아무리 작고 유치해도 상관없다.","제임스 캐머런"],["드라마란 지루한 부분을 잘라낸 인생이다.","앨프리드 히치콕"],["글로 쓸 수 있거나 생각할 수 있다면, 영화로 만들 수 있다.","스탠리 큐브릭"],["작은 물고기는 얕은 물에서도 잡힌다. 큰 물고기를 잡으려면 더 깊이 들어가야 한다.","데이비드 린치"],["예술의 적은 한계가 없는 것이다.","오슨 웰스"],["창조는 기억이다.","구로사와 아키라"],["위대한 일은 충동으로 되는 게 아니라, 작은 일들이 연달아 모여서 이루어진다.","빈센트 반 고흐"],["마음속에서 '넌 그림 못 그려'라는 목소리가 들리면, 반드시 그려라. 그러면 그 목소리는 잠잠해진다.","빈센트 반 고흐"],["작품은 결코 완성되지 않는다. 다만 손을 놓을 뿐이다.","폴 발레리"],["형편없는 초고를 써라. 모든 좋은 작가가 그렇게 한다.","앤 라모트"],["진짜 아티스트는 출시한다.","스티브 잡스"],["창의력은 써도 닳지 않는다. 쓸수록 더 많아진다.","마야 안젤루"],["재능은 식탁 소금보다 싸다. 재능 있는 사람과 성공한 사람을 가르는 건 엄청난 노력이다.","스티븐 킹"]]},{"c":"사람을 움직이는 리더","q":[["최고의 지도자는 사람들이 그 존재만 겨우 아는 사람이다. 일이 끝나면 사람들은 '우리가 해냈다'고 말한다.","노자"],["배를 만들고 싶다면 사람들에게 나무를 모으라고 시키지 말고, 끝없는 바다를 동경하게 하라.","앙투안 드 생텍쥐페리 (의역으로 널리 알려짐)"],["사람들은 당신이 무엇을 하는지가 아니라, 왜 하는지를 산다.","사이먼 시넥"],["리더가 되기 전 성공은 나를 키우는 것이고, 리더가 된 후 성공은 남을 키우는 것이다.","잭 웰치"],["리더십이란 내가 원하는 일을 상대가 스스로 하고 싶어서 하게 만드는 기술이다.","드와이트 아이젠하워"],["관리는 일을 올바르게 하는 것이고, 리더십은 올바른 일을 하는 것이다.","피터 드러커"]]},{"c":"실패와 회복력","q":[["9,000번 넘게 슛을 놓쳤고, 300경기 가까이 졌다. 계속 실패했다. 그게 내가 성공한 이유다.","마이클 조던"],["다시 시도하라. 다시 실패하라. 더 낫게 실패하라.","사뮈엘 베케트"],["나를 죽이지 못하는 것은 나를 더 강하게 만든다.","프리드리히 니체"],["바닥은 내가 인생을 다시 쌓아 올린 단단한 토대가 되었다.","J.K. 롤링"],["실패는 더 현명하게 다시 시작할 기회일 뿐이다.","헨리 포드"],["행동을 가로막는 것이 행동을 나아가게 한다. 길을 막는 것이 길이 된다.","마르쿠스 아우렐리우스"],["우리는 현실보다 상상 속에서 더 자주 고통받는다.","세네카"],["상황을 바꿀 수 없을 때, 우리는 자신을 바꾸라는 도전을 받는다.","빅터 프랭클"],["목표가 항상 도달하라고 있는 건 아니다. 조준점이 되어주는 것만으로 충분하다.","이소룡"],["재능보다 중요한 건 장기 목표를 향한 열정과 끈기, 그릿이다.","앤절라 더크워스"],["'못 한다'가 아니라 '아직 못 한다'.","캐럴 드웩"],["고통은 피할 수 없지만, 괴로움은 선택이다.","무라카미 하루키 (러너들의 말을 인용)"]]},{"c":"지칠 때 위로","q":[["사람을 괴롭히는 건 사건이 아니라, 그 사건에 대한 판단이다.","에픽테토스"],["외부의 일로 괴롭다면, 그건 그 일 때문이 아니라 네 판단 때문이다. 그리고 그 판단은 지금 당장 지울 수 있다.","마르쿠스 아우렐리우스"],["거의 모든 것은 몇 분간 플러그를 뽑았다 꽂으면 다시 작동한다. 너도 마찬가지다.","앤 라모트"],["한겨울 한가운데서, 나는 내 안에 꺾이지 않는 여름이 있다는 걸 알았다.","알베르 카뮈"],["우리가 정할 수 있는 건, 주어진 시간으로 무엇을 할지뿐이다.","J.R.R. 톨킨"],["바꿀 수 없는 것을 받아들이는 평온, 바꿀 수 있는 것을 바꾸는 용기, 그 둘을 구별하는 지혜를.","라인홀드 니버"],["인간은 파괴될 수는 있어도 패배하지는 않는다.","어니스트 헤밍웨이"],["우리는 모두 시궁창에 있지만, 그중 몇몇은 별을 바라보고 있다.","오스카 와일드"],["가장 어두운 밤도 끝나고, 해는 다시 뜬다.","빅토르 위고"],["하루를 끝냈으면 그날과 작별하라. 실수와 어리석음은 있었겠지만, 내일은 새날이다.","랄프 왈도 에머슨"],["취약함은 혁신과 창의성과 변화가 태어나는 자리다.","브레네 브라운"]]},{"c":"시간과 장기전","q":[["사람들은 1년 안에 할 수 있는 일은 과대평가하고, 10년 안에 할 수 있는 일은 과소평가한다.","빌 게이츠"],["우리에게 시간이 부족한 게 아니라, 많이 낭비하는 것이다.","세네카"],["하루하루를 어떻게 보내느냐가 곧 인생을 어떻게 보내느냐다.","애니 딜러드"],["만 년을 살 것처럼 행동하지 마라. 살아 있는 동안, 할 수 있는 동안, 좋은 사람이 되어라.","마르쿠스 아우렐리우스"],["인생을 사랑하는가? 그럼 시간을 낭비하지 마라. 인생은 시간으로 이루어져 있으니까.","벤저민 프랭클린"],["1년 뒤의 너는 오늘 시작했더라면 하고 바랄 것이다.","캐런 램"]]}];
+  const COMFORT_CAT = '지칠 때 위로';
+  const QUOTE_ROTATION = [], COMFORT_QUOTES = [];
+  QUOTE_BOOK.forEach(sec=>sec.q.forEach(([text, who])=>{
+    (sec.c===COMFORT_CAT ? COMFORT_QUOTES : QUOTE_ROTATION).push({text, who, cat:sec.c});
+  }));
+  const QUOTE_EPOCH = new Date(2026, 9, 27);   // 이날 오전이 1번
+  function quoteSlot(d){
+    const day = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - QUOTE_EPOCH) / 86400000);
+    return day*2 + (d.getHours()>=12 ? 1 : 0);
   }
-  function pomoTick(){
-    pomo.remainingSec--;
-    if(pomo.remainingSec<=0){
-      pomo.phase = pomo.phase==='study' ? 'break' : 'study';
-      pomo.remainingSec = pomo.phase==='study' ? POMO_STUDY_SEC : POMO_BREAK_SEC;
-      render(); // 공부↔휴식이 바뀌면 라벨 문구도 같이 바뀌어야 하니 이때만 통째로 다시 그림
-      return;
-    }
-    const dEl = document.getElementById('pomoDisplay');
-    if(dEl) dEl.textContent = swFormat(pomo.remainingSec);
+  function currentQuote(){
+    const n = QUOTE_ROTATION.length, slot = quoteSlot(new Date());
+    return QUOTE_ROTATION[((slot % n) + n) % n];
   }
-  function pomoStart(){
-    if(pomo.running) return;
-    pomo.running = true;
-    pomo.intervalId = setInterval(pomoTick, 1000);
-    render();
-  }
-  function pomoPause(){
-    clearInterval(pomo.intervalId);
-    pomo.running = false;
-    render();
-  }
-  function pomoReset(){
-    clearInterval(pomo.intervalId);
-    pomo.running = false;
-    pomo.phase = 'study';
-    pomo.remainingSec = POMO_STUDY_SEC;
-    render();
-  }
-  function swTargetLabel(){
-    if(!sw.target) return null;
-    const t = sw.target;
-    if(t.type==='assignment'){
-      const a = state.data.assignments.find(x=>x.id===t.id);
-      return a ? a.title : null;
-    }
-    if(t.type==='personal'){
-      const p = (state.data.personal?.tasks||[]).find(x=>x.id===t.id);
-      return p ? p.text : null;
-    }
-    if(t.type==='teacher'){
-      const td = state.data.teachers[t.key];
-      const item = td && td[t.corner] && td[t.corner].find(x=>x.id===t.id);
-      return item ? item.text : null;
-    }
-    return null;
-  }
-  function swCompleteLinked(){
-    if(!sw.target) return;
-    const t = sw.target;
-    if(t.type==='assignment') toggleAssignment(t.id);
-    else if(t.type==='personal') completePersonalTask(t.id);
-    else if(t.type==='teacher') completeItem(t.key, t.corner, t.id);
-    sw.target = null;
-    if(swMode==='pomodoro') pomoReset(); else swReset();
-  }
-  function swFormat(sec){
-    sec = Math.max(0, sec);
-    const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
-    if(h>0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  }
-  function swTick(){
-    sw.elapsedSec++;
-    const dEl = document.getElementById('swDisplay');
-    if(dEl) dEl.textContent = swFormat(sw.elapsedSec);
-  }
-  function swStart(){
-    if(sw.running) return;
-    sw.running = true;
-    sw.intervalId = setInterval(swTick, 1000);
-    render();
-  }
-  function swPause(){
-    clearInterval(sw.intervalId);
-    sw.running = false;
-    render();
-  }
-  function swReset(){
-    clearInterval(sw.intervalId);
-    sw.running = false;
-    sw.elapsedSec = 0;
-    render();
-  }
-  function renderStopwatchCard(){
-    const targetLabel = swTargetLabel();
-    const modeToggle = `<div class="rotation-actions pomo-mode-toggle">
-      <button class="rot-btn ${swMode==='stopwatch'?'active':''}" data-action="setSwMode" data-mode="stopwatch">스톱워치</button>
-      <button class="rot-btn ${swMode==='pomodoro'?'active':''}" data-action="setSwMode" data-mode="pomodoro">뽀모도로</button>
-    </div>`;
-    const linkedRow = targetLabel ? `<div class="sw-linked">
-      <span class="sw-linked-label">${escapeHtml(targetLabel)}</span>
-      <button class="btn sw-linked-done" data-action="swCompleteLinked">완료</button>
-    </div>` : '';
-
-    if(swMode==='pomodoro'){
-      const fullSec = pomo.phase==='study' ? POMO_STUDY_SEC : POMO_BREAK_SEC;
-      const startLabel = pomo.remainingSec<fullSec ? '계속' : '시작';
-      return `<div class="pomo-card">
-        <div class="pomo-drop-hint">여기에 놓으면 연결돼</div>
-        <div class="pomo-ring ${pomo.running?'running':''}" id="pomoRing">
-          <div class="pomo-display" id="pomoDisplay">${swFormat(pomo.remainingSec)}</div>
-        </div>
-        <div class="pomo-body">
-          ${modeToggle}
-          <div class="pomo-phase">${pomo.phase==='study'?'공부 중':'휴식 중'} · 25분 공부 / 5분 휴식</div>
-          <div class="pomo-row">
-            ${pomo.running
-              ? `<button class="btn-outline" data-action="pomoPause">일시정지</button>`
-              : `<button class="btn" data-action="pomoStart">${startLabel}</button>`}
-            <button class="btn-outline" data-action="pomoReset">초기화</button>
-          </div>
-          ${linkedRow}
-        </div>
-      </div>`;
-    }
-
-    return `<div class="pomo-card">
-      <div class="pomo-drop-hint">여기에 놓으면 스톱워치에 연결돼</div>
-      <div class="pomo-ring ${sw.running?'running':''}" id="swRing">
-        <div class="pomo-display" id="swDisplay">${swFormat(sw.elapsedSec)}</div>
-      </div>
-      <div class="pomo-body">
-        ${modeToggle}
-        <div class="pomo-row">
-          ${sw.running
-            ? `<button class="btn-outline" data-action="swPause">일시정지</button>`
-            : `<button class="btn" data-action="swStart">${sw.elapsedSec>0 ? '계속' : '시작'}</button>`}
-          <button class="btn-outline" data-action="swReset">초기화</button>
-        </div>
-        ${linkedRow}
+  let comfortIdx = null;          // null = 오늘의 명언, 숫자 = 위로 장의 그 번째
+  let quoteAnimPending = false;   // 실제로 문구가 바뀔 때만 애니메이션(리렌더마다 깜빡이지 않게)
+  function renderQuoteCard(){
+    const comfort = comfortIdx !== null;
+    const q = comfort ? COMFORT_QUOTES[comfortIdx] : currentQuote();
+    const eyebrow = comfort ? '지칠 때' : `${new Date().getHours()>=12?'오후':'오전'}의 명언 · ${q.cat}`;
+    const anim = quoteAnimPending ? ' quote-swap' : '';
+    quoteAnimPending = false;
+    return `<div class="quote-card${comfort?' comfort':''}${anim}">
+      <div class="quote-eyebrow">${escapeHtml(eyebrow)}</div>
+      <blockquote class="quote-text">${escapeHtml(q.text)}</blockquote>
+      <div class="quote-who">— ${escapeHtml(q.who)}</div>
+      <div class="quote-actions">
+        ${comfort
+          ? `<button class="quote-link" data-action="nextComfortQuote">하나 더</button>
+             <button class="quote-link" data-action="closeComfortQuote">오늘의 명언으로</button>`
+          : `<button class="quote-link" data-action="openComfortQuote">지칠 때</button>`}
       </div>
     </div>`;
   }
+  // 카드만 갈아끼운다 — 전체 render()를 부르면 입력 중이던 텍스트가 날아갈 수 있음
+  function refreshQuoteCard(){
+    quoteAnimPending = true;
+    document.querySelectorAll('.quote-card').forEach(el=>{ el.outerHTML = renderQuoteCard(); quoteAnimPending = true; });
+    quoteAnimPending = false;
+  }
+  // 탭을 열어둔 채 정오/자정을 넘기면 다음 명언으로
+  let lastQuoteSlot = quoteSlot(new Date());
+  setInterval(()=>{
+    const slot = quoteSlot(new Date());
+    if(slot!==lastQuoteSlot){ lastQuoteSlot = slot; if(comfortIdx===null) refreshQuoteCard(); }
+  }, 60000);
 
   /* ---- 디데이 (사용자 설정) ---- */
   function addDday(){
@@ -1635,7 +1486,7 @@
 
       <div class="dday-sw-row">
         ${renderDdayCard()}
-        ${renderStopwatchCard()}
+        ${renderQuoteCard()}
       </div>
 
       <div class="box-grid">${boxHtml}</div>
@@ -1780,10 +1631,10 @@
       return taskEditRowHtml({text:t.text, saveAttrs:`data-action="saveTaskEdit" data-kind="recall" data-id="${t.id}"`});
     }
     return `<div class="task-row">
-      <button class="task-check" data-action="completeRecall" data-id="${t.id}">${icon('check')}</button>
+      <button class="task-check" data-action="completeRecall" data-id="${t.id}" aria-label="완료">${icon('check')}</button>
       <div class="task-body">
-        <div class="task-tag" style="color:${recallColor(t)};">${escapeHtml(t.subject)} · ${RECALL_TAGS[t.tag]||'회상'} · 약 ${t.minutes}분</div>
         <div class="task-text">${escapeHtml(t.text)}</div>
+        ${(t.ratingHistory||[]).length ? `<div class="task-tag">다시 돌아온 복습 · ${t.ratingHistory.length}번째</div>` : ''}
       </div>
       <button class="task-del" title="수정" data-action="editTask" data-kind="recall" data-id="${t.id}">${icon('pencil')}</button>
       <button class="task-del" title="필요 없음" data-action="deleteRecall" data-id="${t.id}">${icon('trash')}</button>
@@ -1861,6 +1712,30 @@
 
   /* ---- Materials (자료/공지) ---- */
   const MAT_PAGE_CAP = 8;
+  // "수학 학습지5. 삼각함수 심화2"(자료)/"작은 도서관"(공지)을 기점으로 그 항목 포함
+  // 그보다 오래된(postedAt이 더 이른) 항목을 전부 영구 삭제한다. 한 번 지워지면 다시
+  // 동기화해도 importedNoticeIds에 id가 남아있어 재등장하지 않는다 — init()에서 매번
+  // 불러도 안전(이미 지워진 뒤엔 기준 항목 자체가 없어서 그냥 조용히 아무 것도 안 함).
+  const MATERIALS_CUTOFF_TITLE = '수학 학습지5. 삼각함수 심화2';
+  const NOTICES_CUTOFF_TITLE = '작은 도서관';
+  function pruneOldMaterials(){
+    const list = state.data.notices || [];
+    let changed = false;
+    [['material', MATERIALS_CUTOFF_TITLE], ['notice', NOTICES_CUTOFF_TITLE]].forEach(([kind, titleNeedle])=>{
+      const bucket = list.filter(n=> kind==='material' ? n.type==='material' : n.type!=='material');
+      const cutoff = bucket.find(n=>(n.title||'').includes(titleNeedle));
+      if(!cutoff) return;
+      const cutoffAt = cutoff.postedAt || '';
+      const before = list.length;
+      state.data.notices = (state.data.notices||[]).filter(n=>{
+        const sameKind = kind==='material' ? n.type==='material' : n.type!=='material';
+        if(!sameKind) return true;
+        return (n.postedAt||'') > cutoffAt; // cutoff 포함 그 이전(더 오래된) 항목은 제거
+      });
+      if(state.data.notices.length !== before) changed = true;
+    });
+    if(changed) persist();
+  }
   function renderMaterialsPage(){
     const all = (state.data.notices||[]).slice().sort((a,b)=>(b.postedAt||'').localeCompare(a.postedAt||''));
     const materials = all.filter(n=>n.type==='material');
@@ -1888,28 +1763,7 @@
     </div>`;
   }
 
-  /* ============ 아카이브 — 완료 이력 원자료 조회 + 주간 리포트 생성 ============
-     archiveLog(원자료)에서 매번 다시 계산만 하지, 요약값을 따로 저장해두지 않는다.
-     탭 자체는 규칙 기반 집계만 보여주고(비용 없이 바로 확인), 개념 단위의 진짜 정성적
-     분석은 다운로드하는 주간 리포트에서 AI가 원자료를 보고 새로 생성한다. */
-  function computeArchiveStats(){
-    const log = state.data.archiveLog || [];
-    const bySubject = {};
-    log.forEach(e=>{
-      const key = canonSubject(e.subject);
-      if(!bySubject[key]) bySubject[key] = {subject:key, total:0, ratings:{AGAIN:0,HARD:0,GOOD:0,EASY:0}, unrated:0};
-      const b = bySubject[key];
-      b.total++;
-      if(e.rating && b.ratings[e.rating]!=null) b.ratings[e.rating]++;
-      else b.unrated++;
-    });
-    const subjects = Object.values(bySubject).map(b=>{
-      const rated = b.ratings.AGAIN + b.ratings.HARD + b.ratings.GOOD + b.ratings.EASY;
-      const weakRatio = rated>0 ? (b.ratings.AGAIN + b.ratings.HARD) / rated : null;
-      return {...b, rated, weakRatio};
-    }).sort((a,b)=>b.total-a.total);
-    return {subjects, totalAll: log.length};
-  }
+  /* ============ 캘리브레이션 — archiveLog/recall 원자료에서 매번 다시 계산 ============ */
   /* 캘리브레이션 — 자기평가가 실제와 얼마나 맞는지.
      "잘 기억남/완벽했음"이라고 한 항목이 예정일에 다시 돌아왔을 때 "가물가물/기억 안 남"으로
      떨어졌다면, 그건 그때 안다고 느꼈을 뿐 실제로는 안 붙어 있었다는 뜻(과신).
@@ -1942,439 +1796,6 @@
       subjects
     };
   }
-  function weekLogEntries(weekStartMs){
-    const weekEndMs = weekStartMs + 7*86400000;
-    return (state.data.archiveLog||[]).filter(e=>e.ts>=weekStartMs && e.ts<weekEndMs);
-  }
-  function downloadTextFile(filename, content, mime){
-    const blob = new Blob([content], {type: mime||'text/plain'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  }
-  function exportArchiveLog(){
-    downloadTextFile(
-      `archive-log-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.json`,
-      JSON.stringify(state.data.archiveLog||[], null, 2), 'application/json'
-    );
-  }
-  function renderArchivePage(){
-    const stats = computeArchiveStats();
-    const thisWeekStart = mondayOf(now).getTime();
-    const thisWeekLog = weekLogEntries(thisWeekStart);
-    // 아카이브는 "너에 대한 평가"를 늘어놓는 곳이 아니다 — 분포만 그대로 보여주고
-    // 해석(약점 지목·과신율 등)은 망각의 시민 생성과 완료 대화창 넛지 쪽에서만 쓴다.
-    const subjectRows = stats.subjects.map(s=>{
-      const bar = s.rated>0 ? `<div class="arc-bar">
-          <div class="arc-bar-seg" style="width:${s.ratings.EASY/s.rated*100}%;background:var(--green);"></div>
-          <div class="arc-bar-seg" style="width:${s.ratings.GOOD/s.rated*100}%;background:var(--teal);"></div>
-          <div class="arc-bar-seg" style="width:${s.ratings.HARD/s.rated*100}%;background:var(--orange);"></div>
-          <div class="arc-bar-seg" style="width:${s.ratings.AGAIN/s.rated*100}%;background:var(--red);"></div>
-        </div>` : `<div class="arc-bar-empty">자기평가 없음</div>`;
-      return `<div class="arc-subject-row">
-        <div class="arc-subject-head"><b>${escapeHtml(s.subject)}</b><span>${s.total}개 완료${s.rated>0?` · 평가 ${s.rated}개`:''}</span></div>
-        ${bar}
-      </div>`;
-    }).join('');
-    const recent = (state.data.archiveLog||[]).slice(-30).reverse();
-    const recentHtml = recent.length===0 ? `<div class="empty">아직 완료 기록이 없어.</div>` : recent.map(e=>`
-      <div class="arc-log-row">
-        <span class="arc-log-date">${fmtDate(e.ts)}</span>
-        <span class="arc-log-subject">${escapeHtml(canonSubject(e.subject))}</span>
-        <span class="arc-log-text">${escapeHtml(e.text)}</span>
-        <span class="arc-log-rating">${e.rating?escapeHtml(RECALL_RATINGS[e.rating]||''):''}</span>
-      </div>`).join('');
-    return `<div class="fade-in">
-      <div class="page-head"><h1>아카이브</h1><button class="iconbtn" data-action="generateWeeklyReport">${icon('download')} 이번 주 리포트 다운로드</button></div>
-      ${reportStatus?`<div class="empty" style="padding:0 0 14px;">${escapeHtml(reportStatus)}</div>`:''}
-      <div class="empty" style="padding:0 0 14px;">지금까지 총 ${stats.totalAll}개 완료 · 이번 주 ${thisWeekLog.length}개</div>
-
-      <div class="section">
-        <div class="section-head"><div class="section-title">과목별 현황</div></div>
-        ${subjectRows ? `<div class="city-legend" style="margin-bottom:12px;">
-          <span><i class="cl-dot" style="background:var(--green)"></i>완벽했음</span>
-          <span><i class="cl-dot" style="background:var(--teal)"></i>잘 기억남</span>
-          <span><i class="cl-dot" style="background:var(--orange)"></i>가물가물</span>
-          <span><i class="cl-dot" style="background:var(--red)"></i>거의 기억 안 남</span>
-        </div>${subjectRows}` : `<div class="empty">아직 완료 기록이 없어.</div>`}
-      </div>
-      <div class="section">
-        <div class="section-head"><div class="section-title">최근 완료 기록</div><button class="section-link" data-action="exportArchiveLog">원자료 내보내기</button></div>
-        ${recentHtml}
-      </div>
-    </div>`;
-  }
-  /* ============ 학습 보고서 — 오늘의 학습기록 / 주간 아카이브 ============
-     생성된 보고서는 다운로드가 아니라 state.data.reports에 저장해두고, 알림에서 눌러
-     오른쪽에서 스르륵 나타나는 뷰어로 본다. 저장이 필요하면 뷰어 안에서 내려받는다. */
-  // 공부날 경계: 새벽 5시. 그 전이면 아직 '어제'가 이어지는 중으로 친다 (12시 넘었다고
-  // 다음날로 치지 않음). 새벽까지 공부한 세션이 어제 보고서에 잡히게 하려는 것.
-  const STUDY_DAY_ROLLOVER_H = 5;
-  function studyDayInfo(){
-    const d = new Date();
-    let start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), STUDY_DAY_ROLLOVER_H, 0, 0, 0);
-    if(d.getHours() < STUDY_DAY_ROLLOVER_H) start = new Date(start.getTime() - 86400000);
-    return { startMs: start.getTime(), date: start, key: toISODate(start), m: start.getMonth()+1, dd: start.getDate() };
-  }
-  function weekKey(d){ return toISODate(mondayOf(d)); }
-  function weekLabel(d){
-    // 그 주가 걸친 달 중 목요일이 속한 달을 기준(ISO 관례), 그 달 1일이 속한 주를 1주로 센다
-    const mon = mondayOf(d);
-    const thu = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 3);
-    const firstMon = mondayOf(new Date(thu.getFullYear(), thu.getMonth(), 1));
-    const nth = Math.round((mon - firstMon) / (7*86400000)) + 1;
-    return `${thu.getMonth()+1}월 ${['첫째','둘째','셋째','넷째','다섯째','여섯째'][nth-1] || nth+'번'}주`;
-  }
-  function saveReport(type, label, content, explicitKey){
-    state.data.reports = state.data.reports || [];
-    const dateKey = explicitKey || (type==='weekly' ? weekKey(now) : todayISO);
-    // 같은 날/같은 주의 같은 종류는 새 걸로 교체
-    state.data.reports = state.data.reports.filter(r=>!(r.type===type && r.dateKey===dateKey));
-    const rep = { id: genId(), type, label, content, createdAt: Date.now(), dateKey };
-    state.data.reports.unshift(rep);
-    if(state.data.reports.length > 40) state.data.reports.length = 40;
-    persist();
-    return rep;
-  }
-  function reportById(id){ return (state.data.reports||[]).find(r=>r.id===id) || null; }
-  // 아주 작은 마크다운 → HTML (먼저 이스케이프하고 제한된 인라인만 되살린다)
-  function mdToHtml(md){
-    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const inline = s => esc(s)
-      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-      .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,'$1<em>$2</em>')
-      .replace(/`(.+?)`/g,'<code>$1</code>');
-    let html = '', inList = false;
-    String(md).split('\n').forEach(raw=>{
-      const line = raw.replace(/\s+$/,'');
-      const h = line.match(/^(#{1,6})\s+(.*)$/);
-      if(h){
-        if(inList){ html+='</ul>'; inList=false; }
-        const lv = Math.min(h[1].length + 1, 6);
-        html += `<h${lv}>${inline(h[2])}</h${lv}>`;
-      } else if(/^\s*[-*]\s+/.test(line)){
-        if(!inList){ html+='<ul>'; inList=true; }
-        html += `<li>${inline(line.replace(/^\s*[-*]\s+/,''))}</li>`;
-      } else if(line.trim()===''){
-        if(inList){ html+='</ul>'; inList=false; }
-      } else {
-        if(inList){ html+='</ul>'; inList=false; }
-        html += `<p>${inline(line)}</p>`;
-      }
-    });
-    if(inList) html+='</ul>';
-    return html;
-  }
-
-  /* ---- 생성 게이지 (단일 fetch라 실제 %는 없으니 부드럽게 채워지는 추정치) ---- */
-  let reportGen = null;
-  function startReportGen(label){
-    finishReportGen(true);
-    reportGen = { pct: 6 };
-    document.body.insertAdjacentHTML('beforeend', `<div class="report-gen" id="reportGen">
-      <div class="report-gen-label">${escapeHtml(label)} 만드는 중…</div>
-      <div class="report-gen-track"><div class="report-gen-fill" id="reportGenFill" style="width:6%;"></div></div>
-    </div>`);
-    reportGen.timer = setInterval(()=>{
-      if(!reportGen) return;
-      reportGen.pct += Math.max(0.5, (90 - reportGen.pct) * 0.05);
-      if(reportGen.pct > 92) reportGen.pct = 92;
-      const f = document.getElementById('reportGenFill');
-      if(f) f.style.width = reportGen.pct.toFixed(1) + '%';
-    }, 220);
-  }
-  function finishReportGen(silent){
-    if(!reportGen) return;
-    clearInterval(reportGen.timer);
-    reportGen = null;
-    const el = document.getElementById('reportGen');
-    if(!el) return;
-    if(silent){ el.remove(); return; }
-    const f = el.querySelector('.report-gen-fill'); if(f) f.style.width = '100%';
-    el.classList.add('report-gen--done');
-    setTimeout(()=>{ el.classList.add('notif-pop--leaving'); setTimeout(()=>el.remove(), 200); }, 450);
-  }
-
-  /* ---- 보고서 뷰어 (오른쪽에서 스르륵) ---- */
-  function renderReportViewer(){
-    const r = reportById(state.reportViewId);
-    if(!r) return '';
-    const when = new Date(r.createdAt);
-    return `<div class="report-dock" role="dialog" aria-label="${escapeHtml(r.label)}">
-      <div class="report-dock-head">
-        <b>${escapeHtml(r.label)}</b>
-        <button class="iconbtn" data-action="saveReportFile" data-id="${r.id}">${icon('download')} 저장</button>
-        <button class="modal-close" data-action="closeReportViewer" aria-label="닫기">${icon('close')}</button>
-      </div>
-      <div class="report-dock-body">
-        <div class="md-body">${mdToHtml(r.content)}</div>
-        <p style="font-size:11px;color:var(--text-3);margin-top:24px;">생성: ${when.getMonth()+1}/${when.getDate()} ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')}</p>
-      </div>
-    </div>`;
-  }
-  function openReportViewer(id){ state.reportViewId = id; renderOverlaysOnly(); }
-  function closeReportViewer(){
-    const dock = document.querySelector('.report-dock');
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const done = ()=>{ state.reportViewId = null; renderOverlaysOnly(); };
-    if(!dock || reduce){ done(); return; }
-    dock.classList.add('report-dock--leaving');
-    let fired = false;
-    const fin = ()=>{ if(fired) return; fired = true; done(); };
-    dock.addEventListener('animationend', fin, {once:true});
-    setTimeout(fin, 320);
-  }
-  function saveReportFile(id){
-    const r = reportById(id); if(!r) return;
-    downloadTextFile(`${r.label.replace(/[\s/\\:]+/g,'-')}.md`, r.content, 'text/markdown');
-  }
-
-  // 원칙 20개를 그대로 시스템 지침으로 넣고, 실제 데이터(정오답 대신 자기평가 등급,
-  // 반응시간 없음, reps가 있으면 시도횟수로 사용)에 맞춰 용어를 매핑하도록 명시한다.
-  // 원자료에 없는 활동은 절대 지어내지 말고, 데이터 공백은 "데이터 없음"이라고 쓰게 한다.
-  async function generateWeeklyReport(auto){
-    const apiKey = getApiKey();
-    if(!apiKey){ if(!auto){ reportStatus = 'API 키가 필요해 — 설정에서 먼저 등록해줘.'; render(); } return; }
-    // 새벽까지 이어진 세션도 그 주로 치도록 공부날 기준 날짜를 쓴다
-    const sd = new Date(studyDayInfo().startMs);
-    const weekStart = mondayOf(sd).getTime();
-    const thisWeek = weekLogEntries(weekStart);
-    if(thisWeek.length===0){
-      if(!auto){ reportStatus = '이번 주엔 아직 완료한 게 없어 — 리포트로 보여줄 데이터가 없어.'; render(); }
-      return;
-    }
-    const prevWeeks = [1,2,3].map(n=>weekLogEntries(weekStart - n*7*86400000));
-    reportStatus = '';
-    startReportGen(`${weekLabel(sd)} 학습 아카이브`);
-
-    const KIND_LABEL = {review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'망각의 시민(복습)'};
-    const logLine = e => `- [${fmtDate(e.ts)}] ${canonSubject(e.subject)} / ${KIND_LABEL[e.kind]||e.kind}: ${e.text}`
-      + (e.rating ? ` — 자기평가: ${RECALL_RATINGS[e.rating]}` : ' — 자기평가: 데이터 없음')
-      + (e.attempts ? `, 시도횟수: ${e.attempts}` : '')
-      + (e.note ? `, 메모: ${e.note}` : '');
-    const thisWeekText = thisWeek.map(logLine).join('\n');
-    const prevSummary = prevWeeks.map((wk,i)=>{
-      if(wk.length===0) return `- ${i+1}주 전: 데이터 없음`;
-      const rated = wk.filter(e=>e.rating);
-      const weakN = rated.filter(e=>e.rating==='AGAIN'||e.rating==='HARD').length;
-      return `- ${i+1}주 전: 완료 ${wk.length}개, 자기평가된 것 중 "가물가물함 이하" ${rated.length>0?Math.round(weakN/rated.length*100):'—'}%`;
-    }).join('\n');
-
-    try{
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model:'claude-sonnet-5',
-          max_tokens:4000,
-          messages:[{role:'user', content:
-`너는 학생의 학습 이력을 분석해 주간 리포트("통지표")를 쓰는 AI 에이전트다.
-통지표는 평가 문서가 아니라 다음 행동을 위한 나침반이어야 한다. 아래 20개 원칙을 반드시 지켜라.
-
-[데이터 원칙]
-1. 원자료 보존: 아래 로그가 유일한 근거다. 로그에 없는 활동을 지어내지 마라. 데이터가 없으면 "데이터 없음"이라고 명시해라.
-2. 준거참조 우선: 타인과 비교하지 말고, 본인의 지난 주/이전 기록 대비 변화만 본다.
-3. 단일 지표 과신 금지: 자기평가 하나로 숙달을 단정하지 말고, 완료 빈도·메모·시도횟수(있으면)를 같이 본다.
-4. 표본 크기 명시: 항목이 적은 과목에서 "완전히 이해했다"처럼 과잉 일반화하지 말고, 데이터가 적으면 "판단 보류"라고 써라.
-
-[기억·파지 원칙]
-5. 간격반복: "졸업(완료)" 자체보다, 지연된 뒤에도 다시 잘 됐는지(재복습 자기평가)를 더 신뢰해라.
-6. 인출 연습 우선 가중: 단순 완료보다 "망각의 시민"(능동적 인출 연습) 항목의 성과에 더 가중치를 둬라.
-7. 교차 학습 여부: 로그에서 같은 과목만 몰아 했는지, 여러 과목을 섞어 했는지 관찰되면 언급해라.
-
-[진단 원칙]
-8. 오류 유형 구분: 메모에서 단순 실수/개념 오류/지식 공백처럼 구분되는 단서가 있으면 구분해서 써라. 구분할 근거가 없으면 뭉뚱그리지 말고 "구분 불가"라고 해라.
-9. 인지과부하 별도 처리: 특정 항목에서 "가물가물했음/거의 기억 안 남"이 반복되면 "실력 부족" 대신 "부하 가능성"으로 조심스럽게 표현해라.
-10. 해상도 원칙: "화학이 약하다" 같은 막연한 서술 금지. 로그의 실제 text/메모를 근거로 구체적인 개념·행동 단위로 써라. 강점 서술도 같은 해상도로.
-
-[피드백 원칙]
-11. 성장 마인드셋 언어: 능력이 아니라 과정·전략을 언급해라. 사람 자체를 평가하지 마라.
-12. 자기결정성 보호: 순위·등급·비교·낙인 표현 금지.
-13. 진행 모델: "못했다" 대신 "아직 도달하지 않았다(not yet)" 프레임을 써라.
-14. 실행 가능성: 모든 약점 서술에는 구체적이고 바로 실행 가능한 다음 스텝을 1~2개 반드시 붙여라.
-
-[메타인지 원칙]
-15. 계획-수행-성찰 구조를 리포트 흐름에 반영해라.
-16. 캘리브레이션: 자기평가(느낌)와 실제 완료 패턴(빈도·기록) 사이에 차이가 보이면 짚어줘라. 이 차이 자체가 중요한 데이터다.
-17. 성급한 인과 추론 금지: "이번 주 하락 원인은 OO"처럼 로그에 없는 원인을 단정하지 마라. 상관관계만 보여주고 해석은 학생 몫으로 남겨라.
-
-[안전장치]
-18. 환각 방지: 로그에 없는 학습 활동·수치를 절대 만들어내지 마라.
-19. 판정 기준 투명성: 약점/강점으로 분류한 기준(예: 자기평가 비율, 표본 수)을 리포트 안에 명시해라.
-20. 과최적화 경고: 같은 유형만 반복해서 완료 수만 늘린 것처럼 보이면, 그것이 실제 이해도 상승과 다를 수 있다고 짚어줘라.
-
-이 앱은 퀴즈가 아니라 할 일 완료 로그다. "정오답"은 자기평가 등급(거의 기억 안 남/가물가물했음/잘 기억남/완벽했음)으로,
-"반응시간"은 기록이 없으니 언급하지 마라. "시도횟수"는 로그에 있을 때만 언급해라.
-
-다음 목차로, 마크다운으로 작성해라(통지표 톤, 학생에게 직접 말하듯):
-# 이번 주 학습 리포트 (통지표)
-## 이번 주 요약
-## 과목별 숙달도
-## 이번 주 패턴 Top 3 (구체적으로)
-## 지난 3주 대비 인출 성공 추이
-## 캘리브레이션 코멘트
-## 다음 주 추천 미션
-## 원자료 안내 (아카이브 탭에서 전체 원자료를 내려받을 수 있다고 안내)
-
-이번 주(${fmtDate(weekStart)}~) 완료 로그:
-${thisWeekText}
-
-지난 3주 요약(추이 비교용):
-${prevSummary}`}]
-        })
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(()=>({}));
-        throw new Error((errBody.error && errBody.error.message) || `HTTP ${res.status}`);
-      }
-      const data = await res.json();
-      const report = modelText(data);
-      if(!report){
-        finishReportGen(true);
-        if(!auto){ reportStatus = '모델이 빈 응답을 보냈어 — 잠시 뒤 다시 시도해줘.'; render(); }
-        return;
-      }
-      finishReportGen();
-      const rep = saveReport('weekly', `${weekLabel(sd)} 학습 아카이브`, report, weekKey(sd));
-      render();
-      if(!auto) openReportViewer(rep.id);
-    }catch(err){
-      finishReportGen(true);
-      reportStatus = '실패 — ' + describeApiError(err);
-      render();
-    }
-  }
-
-  // 지난 공부날 (어제 못 만든 것 자동 채우기용) — startMs~endMs 창을 명시적으로 넘긴다
-  function prevStudyDayInfo(){ return studyDayInfoNDaysAgo(1); }
-  // n일 전 공부날 창 (n=1이면 어제). 자동 백필에서 며칠치 놓친 학습기록을 채울 때 씀.
-  function studyDayInfoNDaysAgo(n){
-    const cur = studyDayInfo();
-    const s = new Date(cur.startMs - n*86400000);
-    const e = new Date(cur.startMs - (n-1)*86400000);
-    return { startMs: s.getTime(), endMs: e.getTime(), date: s, key: toISODate(s), m: s.getMonth()+1, dd: s.getDate() };
-  }
-  /* ---- 오늘의 학습기록 ---- */
-  async function generateDailyLog(auto, sdOverride){
-    const apiKey = getApiKey();
-    if(!apiKey){ if(!auto){ reportStatus = 'API 키가 필요해 — 설정에서 먼저 등록해줘.'; render(); } return; }
-    const sd = sdOverride || studyDayInfo();
-    const endMs = sd.endMs || Date.now();
-    const todays = (state.data.archiveLog||[]).filter(e=>e.ts >= sd.startMs && e.ts < endMs).sort((a,b)=>a.ts-b.ts);
-    if(todays.length===0){
-      if(!auto){ reportStatus = '이 공부날에 아직 완료한 게 없어 — 학습기록으로 남길 내용이 없어.'; render(); }
-      return;
-    }
-    reportStatus = '';
-    const label = `${sd.m}월 ${sd.dd}일 학습내역`;
-    startReportGen(label);
-
-    const KIND_LABEL = {review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'망각의 시민(복습)'};
-    const logLine = e => `- ${canonSubject(e.subject)} / ${KIND_LABEL[e.kind]||e.kind}: ${e.text}`
-      + (e.rating ? ` — 자기평가: ${RECALL_RATINGS[e.rating]}` : '')
-      + (e.note ? `\n  메모: ${e.note}` : '');
-    const logText = todays.map(logLine).join('\n');
-
-    try{
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model:'claude-sonnet-5',
-          max_tokens:1600,
-          messages:[{role:'user', content:
-`너는 학생이 오늘 하루 끝낸 학습 기록을 짧게 정리해주는 AI다. 평가하지 말고,
-오늘 무엇을 했고 어떤 신호가 보였는지만 담백하게 적는다. 아래 로그가 유일한 근거이고,
-없는 활동·수치를 지어내지 마라. 자기평가가 "가물가물했음/거의 기억 안 남"이면
-"실력 부족" 대신 "아직 안 붙음" 정도로 조심스럽게. 마크다운으로, 학생에게 말하듯:
-
-# ${sd.m}월 ${sd.dd}일 학습내역
-## 오늘 한 것 (과목별로 1~2줄)
-## 눈에 띈 것 (자기평가·메모에서 읽히는 신호 1~3개, 없으면 생략)
-
-그리고 이 기록 아래에, 학생에게는 보여주지 않을 "내일 이어서 복습하면 좋을 것" 후보를
-정확히 다음 한 줄 형식으로만 덧붙인다 (구체적 복습 행동 1~3개, 없으면 빈 배열):
-<<CARRYOVER>>["...개념을 보지 않고 설명하기", "대표 문제 2개를 전략부터 세워 풀기"]
-
-오늘 완료 로그:
-${logText}`}]
-        })
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(()=>({}));
-        throw new Error((errBody.error && errBody.error.message) || `HTTP ${res.status}`);
-      }
-      const data = await res.json();
-      const full = modelText(data);
-      if(!full){ finishReportGen(true); if(!auto){ reportStatus='모델이 빈 응답을 보냈어 — 잠시 뒤 다시.'; render(); } return; }
-      finishReportGen();
-      // "내일 이어갈 것"은 화면에 안 보여주고 망각의 시민 예비군으로만 저장한다
-      let record = full, carry = [];
-      const MARK = '<<CARRYOVER>>';
-      const mi = full.indexOf(MARK);
-      if(mi >= 0){
-        record = full.slice(0, mi).trim();
-        try{
-          let tail = full.slice(mi + MARK.length).trim().replace(/^```[a-z]*\s*/i,'').replace(/```\s*$/,'').trim();
-          const lb = tail.indexOf('['), rb = tail.lastIndexOf(']');
-          if(lb >= 0 && rb > lb){
-            const arr = JSON.parse(tail.slice(lb, rb+1));
-            if(Array.isArray(arr)) carry = arr.filter(x=>typeof x==='string' && x.trim()).map(x=>x.trim().slice(0,200));
-          }
-        }catch(e){}
-      }
-      const rep = saveReport('daily', label, record, sd.key);
-      if(carry.length){
-        state.data.recallReserve = state.data.recallReserve || [];
-        carry.forEach(t=>state.data.recallReserve.unshift({
-          id: genId(), text: t, fromDate: sd.key, createdAt: Date.now(),
-          status: 'reserve', usedByRecallId: null
-        }));
-        if(state.data.recallReserve.length > 80) state.data.recallReserve.length = 80;
-        persist();
-      }
-      render();
-      if(!auto) openReportViewer(rep.id);
-    }catch(err){
-      finishReportGen(true);
-      reportStatus = '실패 — ' + describeApiError(err);
-      render();
-    }
-  }
-
-  // 보고서는 시각 스케줄이 아니라 사용자가 직접 버튼으로 만든다 (새벽까지 공부하는 날도
-  // 있어서 22:50 같은 고정 컷오프가 안 맞음). "오늘 학습기록 만들기" / "이번 주 아카이브
-  // 지금 만들기" 둘 다 알림 팝오버에 있다.
-  // 단, 지난 며칠 학습기록을 실수로 못 만들었으면 앱 열 때 자동으로 채워준다.
-  // 최근 7 공부날(오늘 제외) 중 완료 활동은 있는데 daily 보고서가 없는 날을
-  // 오래된 것부터 하나씩 (순차적으로) 만든다. 이미 있는 날은 건드리지 않는다.
-  async function maybeCatchUpMissedReports(){
-    if(!getApiKey()) return;
-    const reports = state.data.reports || [];
-    const log = state.data.archiveLog || [];
-    const missing = [];
-    for(let n = 7; n >= 1; n--){
-      const info = studyDayInfoNDaysAgo(n);
-      if(reports.some(r=>r.type==='daily' && r.dateKey===info.key)) continue;
-      if(!log.some(e=>e.ts >= info.startMs && e.ts < info.endMs)) continue;
-      missing.push(info);
-    }
-    for(const info of missing){
-      try{ await generateDailyLog(true, info); }catch(e){}
-    }
-  }
-
   /* ---- 도시 (City, beta) ----
      새 데이터를 저장하지 않음 — 수업 과제(teachers[key].review)와 자율학습(teachers[key].self + personal.tasks)을
      그대로 읽어서 시각화만 새로 하는 뷰 레이어. 완료 처리도 기존 completeItem/completePersonalTask를 그대로 씀. */
@@ -2496,7 +1917,7 @@ ${logText}`}]
   const CITY3D = {
     THREE:null, host:null, canvasWrap:null, tip:null, statusEl:null,
     renderer:null, scene:null, camera:null, controls:null, raycaster:null, pointer:null,
-    proto:{}, cityGroup:null, owned:[], cars:[], peds:[], walkers:[], hazards:[], beacons:[],
+    proto:{}, cityGroup:null, owned:[], cars:[], peds:[], walkers:[], hazards:[], beacons:[], bubbles:[], bubbleLayer:null,
     running:false, raf:0, last:0, sig:'', phase:'idle', err:'', hover:null, downAt:null
   };
 
@@ -2545,7 +1966,8 @@ ${logText}`}]
     // 망각의 시민도 도시 구성의 일부 — 빼먹으면 복습 과제를 새로 뽑아도 씬이 안 바뀐다.
     // smoke는 같은 단계 안에서도 날마다 짙어지는 연기 세기라 signature에 넣어야 갱신됨
     return cz.map(c=>c.item.id+':'+c.stage+':'+c.smoke+':'+c.vehicle).sort().join('|')
-      + '#' + pendingRecall().map(t=>t.id).sort().join(',')
+      + '#' + pendingRecall().map(t=>t.id+':'+t.text.length).sort().join(',')
+      + '#m' + recallCitizens().map(c=>c.subject+':'+c.mood).join(',')
       + '#g' + cityGrowth().total;   // 완료가 하나 늘 때마다 녹지가 짙어지므로 씬을 다시 짓는다
   }
   function setCityStatus(msg){
@@ -2692,7 +2114,7 @@ ${logText}`}]
     disposeCityGroup();
     const g = new T.Group();
     CITY3D.cityGroup = g; CITY3D.scene.add(g);
-    CITY3D.cars = []; CITY3D.peds = []; CITY3D.walkers = []; CITY3D.hazards = []; CITY3D.beacons = [];
+    CITY3D.cars = []; CITY3D.peds = []; CITY3D.walkers = []; CITY3D.hazards = []; CITY3D.beacons = []; CITY3D.bubbles = [];
 
     const citizens = collectCityCitizens();
     const cars = citizens.filter(c=>c.vehicle==='car');
@@ -2969,32 +2391,41 @@ ${logText}`}]
       }
     });
 
-    /* 망각의 시민 — 끝낸 과제에서 뽑아낸 복습 과제 하나가 사람 하나로 도시를 걸어다닌다 */
+    /* 망각의 시민 — 과목당 한 명. 급할수록 크고 붉어지고, 머리에서 김이 나며 씩씩대며 걷는다.
+       머리 위 말풍선(HTML 오버레이)은 매 프레임 머리 위치를 화면 좌표로 투영해서 따라다닌다. */
     const walkRoads = roads.slice();
-    pendingRecall().forEach((rt, i)=>{
-      const hs = hashStr(rt.id+'rc');
+    const MOOD_LOOK = {
+      calm:    {scale:1.0,  red:0,    speed:1,    stomp:1},
+      worried: {scale:1.3,  red:0.45, speed:0.85, stomp:1.4},
+      angry:   {scale:1.75, red:0.82, speed:0.6,  stomp:2.1}
+    };
+    recallCitizens().forEach((cz, i)=>{
+      const hs = hashStr(cz.subject+'rc');
       const o = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
       if(!o) return;
-      const hex = cssVarHex(recallColor(rt));
-      // 과목을 잇는 시민은 두 과목색을 다 두른다 — 몸통은 섞은 색, 바닥엔 상대 과목색 링을 하나 더
-      const linkHex = (rt.tag==='CONNECTION' && rt.boxKeyB && BOX_KEYS.has(rt.boxKeyB))
-        ? cssVarHex(BOXES.find(b=>b.key===rt.boxKeyB).qc) : null;
+      const look = MOOD_LOOK[cz.mood];
+      const subjHex = cssVarHex(cz.color);
+      const body = new T.Color(subjHex).lerp(new T.Color(RECALL_RED), look.red);
+      const hex = '#'+body.getHexString();
       const rig = poseCharacter(o);
-      fitH(o, CITY_TILE*0.42);
-      recolor(o, hex, 'tint', 0.6);
-      if(linkHex){
-        const mix = new T.Color(hex).lerp(new T.Color(linkHex), 0.5);
-        recolor(o, '#'+mix.getHexString(), 'tint', 0.45);
-      }
-      const road = walkRoads[i % walkRoads.length];
+      const h = CITY_TILE*0.42*look.scale;
+      fitH(o, h);
+      recolor(o, hex, 'tint', 0.6 + look.red*0.3);
+      // 조명 아래선 틴트만으로는 갈색으로 죽어서, 급한 시민은 스스로 붉게 달아오르게 한다
+      if(look.red) o.traverse(n=>{
+        if(!n.isMesh) return;
+        (Array.isArray(n.material) ? n.material : [n.material]).forEach(m=>{
+          if(m && m.emissive) m.emissive.set(RECALL_RED).multiplyScalar(look.red*0.45);
+        });
+      });
+      const road = walkRoads[(hs + i) % walkRoads.length];
       const side = (hs%2) ? 1 : -1;
-      const walk = roadLines[road.li] + side*(CITY_TILE*0.42);   // 인도 쪽으로 붙여서
+      const walk = roadLines[road.li] + side*(CITY_TILE*0.42);
       const holder = new T.Group();
       holder.add(o);
-      addGlow(holder, hex, CITY_TILE*0.6);
-      addRing(holder, hex, CITY_TILE*0.24);
-      if(linkHex) addRing(holder, linkHex, CITY_TILE*0.34);
-      addBeacon(holder, hex, 1.9);
+      addGlow(holder, hex, CITY_TILE*0.6*look.scale);
+      addRing(holder, hex, CITY_TILE*0.24*look.scale);
+      if(cz.mood!=='calm') addHazard(holder, 'smoke', h*0.92, RECALL_RED, cz.mood==='angry' ? 0.9 : 0.4);
       g.add(holder);
       const from = new T.Vector3(), to = new T.Vector3();
       if(road.axis==='z'){ from.set(walk,0,-span/2); to.set(walk,0,span/2); }
@@ -3002,10 +2433,13 @@ ${logText}`}]
       if(side<0){ const t2=from.clone(); from.copy(to); to.copy(t2); }
       holder.position.copy(from);
       holder.rotation.y = Math.atan2(to.x-from.x, to.z-from.z);
-      pick({recall:rt}, holder);
+      pick({recallCitizen:cz}, holder);
       CITY3D.walkers.push({obj:holder, rig, a:from, b:to, p:((hs>>3)%100)/100,
-                           speed:0.006 + ((hs>>5)%10)/6000, bob:Math.random()*6.28});
+                           speed:(0.006 + ((hs>>5)%10)/6000)*look.speed, bob:Math.random()*6.28,
+                           stomp:look.stomp, mood:cz.mood, baseRotY:holder.rotation.y});
+      CITY3D.bubbles.push({obj:holder, headY:h*1.08, subject:cz.subject, mood:cz.mood});
     });
+    renderCityBubbles();
 
     // 연기는 그 항목의 과목 테마색으로 — 어느 과목을 방치하고 있는지 멀리서도 보이게
     function addHazard(parent, type, baseY, hex, intensity){
@@ -3139,9 +2573,13 @@ ${logText}`}]
       w.p += w.speed*dt;
       if(w.p > 1) w.p -= 1;
       w.obj.position.lerpVectors(w.a, w.b, w.p);
-      w.obj.position.y = Math.abs(Math.sin(t*4 + w.bob))*0.07;
-      stepRig(w.rig, t*4 + w.bob);
+      const st = w.stomp || 1;
+      w.obj.position.y = Math.abs(Math.sin(t*4*st + w.bob))*0.07*st;
+      // 화난 시민은 씩씩대며 좌우로 몸을 흔든다
+      if(w.mood==='angry') w.obj.rotation.y = w.baseRotY + Math.sin(t*9 + w.bob)*0.14;
+      stepRig(w.rig, t*4*st + w.bob);
     });
+    placeCityBubbles();
     CITY3D.hazards.forEach(h=>{
       h.puffs.forEach((s,i)=>{
         const ph = ((t*h.speed) + i/h.puffs.length) % 1;
@@ -3206,11 +2644,11 @@ ${logText}`}]
   }
   function showCityTip(cz, ev){
     if(!CITY3D.tip) return;
-    if(cz.recall){
-      const rt = cz.recall;
-      CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(rt.subject)} · 망각의 시민</div>`
-        + `<div class="ct-text">${escapeHtml(rt.text)}</div>`
-        + `<div class="ct-meta">${RECALL_TAGS[rt.tag]||'회상'} · 약 ${rt.minutes}분</div>`;
+    if(cz.recallCitizen){
+      const c = cz.recallCitizen;
+      CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(c.subject)} · 망각의 시민</div>`
+        + `<div class="ct-text">할 일 ${c.items.length}개 — 눌러서 하나씩 끝내기</div>`
+        + `<div class="ct-meta">${CITIZEN_MOOD_LABEL[c.mood]}${c.days?` · ${c.days}일째`:''}</div>`;
       placeCityTip(ev);
       return;
     }
@@ -3234,6 +2672,44 @@ ${logText}`}]
     if(y + th > host.height - 6) y = ev.clientY - host.top - th - 14;
     CITY3D.tip.style.left = Math.max(6, x)+'px';
     CITY3D.tip.style.top = Math.max(6, y)+'px';
+  }
+  /* 말풍선 — 시민 머리 위에 늘 떠 있는 할 일 목록. 화난 시민일수록 앞에 그려진다. */
+  function cityBubbleHtml(c){
+    const shown = c.items.slice(0, RECALL_ITEMS_PER_SUBJECT);
+    const more = c.items.length - shown.length;
+    return `<button type="button" class="cz-bubble mood-${c.mood}" data-action="openCityInspect" data-kind="recallSubject" data-id="${escapeHtml(c.subject)}" style="--cc:${c.color};" aria-label="${escapeHtml(c.subject)} 망각의 시민 — 할 일 ${c.items.length}개">
+      <span class="czb-head"><i></i>${escapeHtml(c.subject)}<em>${CITIZEN_MOOD_LABEL[c.mood]}</em></span>
+      <span class="czb-list">${shown.map(t=>`<span class="czb-item">${escapeHtml(t.text)}</span>`).join('')}${more>0?`<span class="czb-more">+${more}개 더</span>`:''}</span>
+    </button>`;
+  }
+  function renderCityBubbles(){
+    const layer = CITY3D.bubbleLayer;
+    if(!layer) return;
+    const byName = {};
+    recallCitizens().forEach(c=>{ byName[c.subject] = c; });
+    layer.innerHTML = CITY3D.bubbles.map(b=>byName[b.subject] ? cityBubbleHtml(byName[b.subject]) : '').join('');
+    const els = layer.querySelectorAll('.cz-bubble');
+    CITY3D.bubbles.forEach((b, i)=>{ b.el = els[i] || null; });
+  }
+  function placeCityBubbles(){
+    if(!CITY3D.bubbles.length || !CITY3D.camera) return;
+    const T = CITY3D.THREE;
+    const cv = CITY3D.renderer.domElement;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    const v = CITY3D._bubbleVec || (CITY3D._bubbleVec = new T.Vector3());
+    CITY3D.bubbles.forEach(b=>{
+      if(!b.el) return;
+      v.copy(b.obj.position); v.y += b.headY;
+      v.project(CITY3D.camera);
+      const off = v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1;
+      if(off){ b.el.style.visibility = 'hidden'; return; }
+      b.el.style.visibility = '';
+      // 가장자리 시민의 말풍선이 잘리지 않게 캔버스 안쪽으로 밀어 넣는다
+      if(!b.hw){ b.hw = b.el.offsetWidth/2; b.hh = b.el.offsetHeight; }
+      const x = Math.max(b.hw + 6, Math.min(w - b.hw - 6, (v.x*0.5 + 0.5)*w));
+      const y = Math.max(b.hh + 16, (-v.y*0.5 + 0.5)*h);
+      b.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+    });
   }
   function hideCityTip(){ if(CITY3D.tip) CITY3D.tip.style.display = 'none'; }
 
@@ -3259,7 +2735,7 @@ ${logText}`}]
       if(Math.abs(ev.clientX-d.x) > 4 || Math.abs(ev.clientY-d.y) > 4) return; // 드래그는 클릭 아님
       const cz = czUnderPointer(ev);
       if(!cz) return;
-      if(cz.recall){ state.cityInspectTarget = {kind:'recall', id:cz.recall.id}; state.modal='cityInspect'; render(); return; }
+      if(cz.recallCitizen){ openCityInspect('recallSubject', null, null, cz.recallCitizen.subject); return; }
       openCityInspect(cz.kind, cz.kind==='teacher'?cz.x.key:null, cz.corner||null, cz.item.id);
     });
   }
@@ -3285,6 +2761,7 @@ ${logText}`}]
     const host = document.createElement('div');
     host.className = 'city3d';
     host.innerHTML = `<div class="city3d-canvas"></div>
+      <div class="city3d-bubbles"></div>
       <div class="city3d-tip"></div>
       <div class="city3d-status"></div>
       <button class="city3d-reset" type="button">기본 시점</button>
@@ -3293,6 +2770,7 @@ ${logText}`}]
     CITY3D.host = host;
     CITY3D.canvasWrap = host.querySelector('.city3d-canvas');
     CITY3D.tip = host.querySelector('.city3d-tip');
+    CITY3D.bubbleLayer = host.querySelector('.city3d-bubbles');
     CITY3D.statusEl = host.querySelector('.city3d-status');
     hideCityTip();
     return host;
@@ -3347,26 +2825,35 @@ ${logText}`}]
       <div class="city-growth-sub">${sub}</div>
     </div>`;
   }
+  function citizenGroupHtml(c){
+    return `<div class="cz-group mood-${c.mood}" style="--cc:${c.color};">
+      <div class="cz-group-head"><i></i><b>${escapeHtml(c.subject)}</b><span class="cz-mood">${CITIZEN_MOOD_LABEL[c.mood]}</span>${c.days?`<span class="cz-days">${c.days}일째</span>`:''}</div>
+      ${c.items.map(recallRowHtml).join('')}
+    </div>`;
+  }
   function renderCityPage(){
     if(state.cityView==='archive') return renderGraduationArchive();
     const citizens = collectCityCitizens();
     const graduating = collectGraduatingThisWeek();
     const recalls = pendingRecall();
+    const rcz = recallCitizens();
     // 복습 자동생성이 도는지/왜 안 도는지 항상 한 줄로 보여준다 (버튼 대신 상태 readout)
     const ago = recallGen.at ? Math.max(0, Math.round((Date.now()-recallGen.at)/60000)) : null;
     const genLine = recallGen.at
       ? `자동생성 · ${ago===0?'방금':ago+'분 전'} · ${recallGen.outcome}`
       : (getApiKey() ? '자동생성 · 아직 안 돌았어 (뭐 하나 완료하거나 잠시 뒤)' : '자동생성 · API 키 없음');
-    const recallHtml = recalls.length===0
-      ? `<div class="empty" style="padding:4px 0;">지금 걸어다니는 망각의 시민이 없어. 뭔가 완료하면 곧 새로 만들어져.</div>`
-      : recalls.map(recallRowHtml).join('');
+    const recallHtml = rcz.length===0
+      ? `<div class="empty" style="padding:4px 0;">지금은 잊히는 중인 과목이 없어. 기억이 흐려질 때쯤 그 과목 시민이 나타나.</div>`
+      : rcz.map(citizenGroupHtml).join('');
     return `<div class="fade-in">
       <div class="page-head"><h1>도시</h1><button class="iconbtn" data-action="goCityArchive">${icon('external')} 졸업 앨범</button></div>
       ${renderCityGrowthBar()}
       <div class="section">
-        <div class="section-head"><div class="section-title">망각의 시민 ${recalls.length}명</div></div>
+        <div class="section-head"><div class="section-title">망각의 시민 ${rcz.length}명</div></div>
+        <div class="cz-note">과목마다 한 명, 잊히기 직전에만 나타나. 크고 붉을수록 급한 과목이야. 최대 ${RECALL_SUBJECT_CEILING}명.</div>
         <div class="empty" style="padding:0 0 8px;font-size:11px;">${escapeHtml(genLine)}</div>
         ${recallHtml}
+        ${recallUndoHtml()}
       </div>
       <div class="city-legend">
         <span><i class="cl-dot cl-car"></i>자동차 = 수업 과제</span>
@@ -3394,21 +2881,25 @@ ${logText}`}]
   }
   function renderCityInspectModal(){
     const tgt = state.cityInspectTarget;
-    if(tgt && tgt.kind==='recall'){
-      const rt = recallList().find(x=>x.id===tgt.id);
-      if(!rt) return '';
-      // 화면을 덮는 모달이 아니라 후기 대화창과 같은 옆쪽 도킹 패널 (슝 슬라이드도 그대로 물려받음)
-      return `<div class="feedback-dock" role="dialog" aria-label="망각의 시민">
-        <div class="feedback-dock-head"><b>망각의 시민</b><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
+    if(tgt && (tgt.kind==='recall' || tgt.kind==='recallSubject')){
+      let subj = tgt.id;
+      if(tgt.kind==='recall'){ const rt = recallList().find(x=>x.id===tgt.id); if(!rt) return ''; subj = recallSubjectKey(rt); }
+      const c = recallCitizens().find(x=>x.subject===subj);
+      if(!c) return '';
+      const req = c.items.find(t=>t.fromRequest);
+      const rows = c.items.map(t=>`<div class="task-row">
+          <button class="task-check" data-action="completeRecall" data-id="${t.id}" aria-label="완료">${icon('check')}</button>
+          <div class="task-body"><div class="task-text">${escapeHtml(t.text)}</div></div>
+          <button class="task-del" title="필요 없음" aria-label="필요 없음" data-action="deleteRecall" data-id="${t.id}">${icon('trash')}</button>
+        </div>`).join('');
+      return `<div class="feedback-dock cz-dock mood-${c.mood}" role="dialog" aria-label="${escapeHtml(c.subject)} 망각의 시민" style="--cc:${c.color};">
+        <div class="feedback-dock-head"><b>${escapeHtml(c.subject)} 망각의 시민</b><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
         <div class="feedback-dock-body">
-          <div class="city-inspect-meta" style="margin-bottom:6px;">${escapeHtml(rt.subject)} · ${RECALL_TAGS[rt.tag]||'회상'} · 약 ${rt.minutes}분</div>
-          <div class="city-inspect-text">${escapeHtml(rt.text)}</div>
-          ${rt.fromRequest ? `<div class="from-req">${icon('sparkle')} 네가 후기에 남긴 "${escapeHtml(rt.fromRequest)}" 를 반영한 복습이야</div>` : ''}
-          <div class="city-inspect-meta" style="margin-top:6px;">끝낸 과제들을 보고 지금 확인해두면 좋을 내용으로 고른 거야.</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn" data-action="completeRecall" data-id="${rt.id}">복습 완료</button>
-            <button class="btn-outline" data-action="deleteRecall" data-id="${rt.id}">필요 없음</button>
-          </div>
+          <div class="cz-dock-mood">${CITIZEN_MOOD_LABEL[c.mood]}${c.days?` · ${c.days}일째 기다리는 중`:''}</div>
+          ${rows}
+          ${recallUndoHtml()}
+          ${req ? `<div class="from-req">${icon('sparkle')} 네가 후기에 남긴 "${escapeHtml(req.fromRequest)}" 를 반영했어</div>` : ''}
+          <div class="city-inspect-meta" style="margin-top:10px;">하나 끝낼 때마다 얼마나 기억났는지 물어봐 — 그걸로 다음에 언제 다시 나타날지 정해져. 다 끝내면 이 시민은 사라져.</div>
         </div>
       </div>`;
     }
@@ -3595,7 +3086,7 @@ ${logText}`}]
 
           <div class="settings-group">
             <h3>Claude API 키</h3>
-            <div class="desc">오직 <b>"무엇이든 붙여넣기 → AI 자동 분류"</b>(할 일 탭)와 <b>망각의 시민 생성 · 이번 주 통지표</b> 기능에서만 쓰여. 이 브라우저에서 api.anthropic.com으로 직접 요청을 보낼 때만 사용되고, 그 외 어디에도 전송되지 않아. console.anthropic.com에서 발급받아줘. 이 브라우저에만 저장되고 내보내기 백업에는 포함되지 않아.</div>
+            <div class="desc">오직 <b>"무엇이든 붙여넣기 → AI 자동 분류"</b>(할 일 탭)와 <b>망각의 시민 생성</b> 기능에서만 쓰여. 이 브라우저에서 api.anthropic.com으로 직접 요청을 보낼 때만 사용되고, 그 외 어디에도 전송되지 않아. console.anthropic.com에서 발급받아줘. 이 브라우저에만 저장되고 내보내기 백업에는 포함되지 않아.</div>
             <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
             <div class="settings-actions">
               <button class="btn-outline" data-action="saveApiKey">저장</button>
@@ -3827,7 +3318,7 @@ ${logText}`}]
   }
 
   /* ============ 액션: 설정 ============ */
-  let settingsStatus = '', githubTokenStatus = '', syncStatus = '', taskClassifyStatus = '', recallStatus = '', reportStatus = '';
+  let settingsStatus = '', githubTokenStatus = '', syncStatus = '', taskClassifyStatus = '', recallStatus = '';
   // 완료 하나를 실수로 잘못 눌렀을 때 되돌릴 수 있도록 가장 최근 완료 한 건만 기억해둔다
   // (여러 단계 실행취소는 지원 안 함 — 알림 벨에서 "마지막 완료 취소"로 노출됨)
   let lastCompletion = null;
@@ -3967,6 +3458,92 @@ ${logText}`}]
   function recallList(){ return (state.data.recall && state.data.recall.tasks) || []; }
   function pendingRecall(){ return recallList().filter(t=>!t.done); }
 
+  /* ---- 과목당 한 명 ----
+     복습 항목은 여전히 하나씩 저장·간격반복되지만, 도시에는 과목별로 묶여 시민 한 명이 된다.
+     예전엔 항목 하나 = 시민 하나라 30명까지 불어나서 아무도 안 보게 됐다. */
+  const RECALL_SUBJECT_CEILING = 4;    // 동시에 돌아다니는 시민(과목) 수 상한 — 넘으면 새로 안 만든다
+  const RECALL_ITEMS_PER_SUBJECT = 3;  // 한 시민이 말풍선에 들고 다니는 할 일 수
+  const RECALL_RED = '#ff3b30';
+  function recallSubjectKey(t){ return canonSubject(String(t.subject||'').trim()); }
+  // 0~1. 방치 기간 + 간격반복으로 "예정일이 돼서 돌아온" 항목(=실제 망각 시점) + 지난번 자기평가가 약했는지
+  function citizenUrgency(items){
+    const now = Date.now();
+    let s = 0;
+    const maxAge = Math.max(0, ...items.map(t=>(now-(t.createdAt||now))/86400000));
+    s += Math.min(0.4, maxAge*0.08);
+    items.forEach(t=>{
+      const h = t.ratingHistory || [];
+      const last = h.length ? h[h.length-1].rating : null;
+      if(last==='AGAIN') s += 0.35;
+      else if(last==='HARD') s += 0.22;
+      else if(h.length) s += 0.12;
+      if(typeof t.riskAtCreate === 'number') s += t.riskAtCreate*0.3;
+    });
+    if(items.some(t=>t.urgent)) s += 0.3;
+    return Math.max(0, Math.min(1, s));
+  }
+  function citizenMood(u){ return u>=0.6 ? 'angry' : (u>=0.3 ? 'worried' : 'calm'); }
+  const CITIZEN_MOOD_LABEL = {angry:'지금 안 하면 잊어!', worried:'슬슬 흐려지는 중', calm:'가볍게 한 번'};
+  function recallCitizens(){
+    const groups = {};
+    pendingRecall().forEach(t=>{
+      const k = recallSubjectKey(t);
+      const g = groups[k] = groups[k] || {subject:k, boxKey:null, items:[]};
+      g.items.push(t);
+      if(!g.boxKey && BOX_KEYS.has(t.boxKey)) g.boxKey = t.boxKey;
+    });
+    return Object.values(groups).map(g=>{
+      // 간격반복으로 돌아온 것 → 오래 방치된 것 순
+      g.items.sort((a,b)=>((b.ratingHistory||[]).length>0) - ((a.ratingHistory||[]).length>0) || (a.createdAt||0)-(b.createdAt||0));
+      g.urgency = citizenUrgency(g.items);
+      g.mood = citizenMood(g.urgency);
+      g.days = daysAgo(Math.min(...g.items.map(t=>t.createdAt||Date.now())));
+      g.color = g.boxKey ? boxColorForKey(g.boxKey) : 'var(--text-3)';
+      return g;
+    }).sort((a,b)=>b.urgency-a.urgency);
+  }
+  // 예전 방식으로 과목마다 잔뜩 쌓인 걸 정리 — 간격반복으로 돌아온 항목(복습 이력 있음)은 전부 남기고,
+  // 한 번도 안 본 새 항목만 과목당 상한/전체 과목 상한에 맞춰 덜어낸다. 앱 열 때마다 돌려도 안전.
+  function consolidateRecallCitizens(){
+    if(!state.data.recall || !state.data.recall.tasks) return;
+    const drop = new Set();
+    const cz = recallCitizens();
+    cz.forEach((c, rank)=>{
+      const fresh = c.items.filter(t=>!(t.ratingHistory||[]).length).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      const revived = c.items.length - fresh.length;
+      const keep = rank < RECALL_SUBJECT_CEILING ? Math.max(0, RECALL_ITEMS_PER_SUBJECT - revived) : 0;
+      fresh.slice(keep).forEach(t=>drop.add(t.id));
+    });
+    if(!drop.size) return;
+    state.data.recall.tasks = state.data.recall.tasks.filter(t=>!drop.has(t.id));
+    persist();
+  }
+  /* 과목별 "지금 잊히는 중인가" — 마지막으로 만진 뒤 지난 날수와 공부한 횟수·자기평가로
+     기억 유지율을 대충 추정한다(지수 망각곡선). 유지율이 떨어진 과목만 새 시민 후보가 된다. */
+  const RECALL_RETENTION_THRESHOLD = 0.7;
+  function forgettingCandidates(){
+    const cut = Date.now() - 30*86400000;
+    const by = {};
+    (state.data.archiveLog||[]).forEach(e=>{
+      if(!e.ts || e.ts < cut || !e.text) return;
+      const subj = canonSubject(String(e.subject||'').trim());
+      if(subj==='수학' || subj==='미분류' || e.subjectKey==='math') return;
+      const s = by[subj] = by[subj] || {subject:subj, boxKey:null, last:0, count:0, weak:0};
+      s.last = Math.max(s.last, e.ts); s.count++;
+      if(e.rating==='AGAIN' || e.rating==='HARD') s.weak++;
+      if(!s.boxKey && BOX_KEYS.has(e.subjectKey)) s.boxKey = e.subjectKey;
+    });
+    const busy = new Set(recallCitizens().map(c=>c.subject));
+    return Object.values(by).filter(s=>!busy.has(s.subject)).map(s=>{
+      const days = (Date.now()-s.last)/86400000;
+      const stability = 2 * (1 + Math.min(s.count, 8)*0.5) * (s.weak ? 0.6 : 1);
+      s.days = Math.floor(days);
+      s.retention = Math.exp(-days/stability);
+      return s;
+    }).filter(s=>s.days>=1 && s.retention < RECALL_RETENTION_THRESHOLD)
+      .sort((a,b)=>a.retention-b.retention);
+  }
+
   /* ============ 간격 반복 스케줄러 (SM-2 계열) ============
      "언제 다시 볼지"는 여기서 수식으로 정하고, "무엇을 물어볼지"만 Claude가 만든다.
      예전엔 하루 한 번 통째로 새로 생성하는 고정 간격이라, 유독 안 외워지는 개념과
@@ -4033,7 +3610,7 @@ ${logText}`}]
   const RECALL_RATINGS = {AGAIN:'거의 기억 안 남', HARD:'가물가물했음', GOOD:'잘 기억남', EASY:'완벽했음'};
   /* ============ 아카이브 로그 — append-only 원자료 ============
      완료 즉시 한 줄 기록하고, 이후 이 항목 자체를 지우거나 다른 배열에서 옮겨도(졸업 앨범
-     정리 등) 이 로그는 절대 건드리지 않는다. 요약(주간 리포트, 아카이브 탭 통계)은 전부
+     정리 등) 이 로그는 절대 건드리지 않는다. 요약(도시 성장, 캘리브레이션, 망각의 시민 생성 이력)은 전부
      이 원자료에서 매번 다시 계산하지, 별도로 저장해두지 않는다. */
   function logArchiveEvent(entry){
     state.data.archiveLog = state.data.archiveLog || [];
@@ -4090,7 +3667,7 @@ ${logText}`}]
       state.feedbackTargetId = null;
       state.feedbackSelectedRating = null;
       render();
-      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·30명 상한이 과호출은 막음)
+      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·과목 상한이 과호출은 막음)
     });
   }
   function skipCompletionFeedback(){
@@ -4121,7 +3698,7 @@ ${logText}`}]
       state.feedbackTargetId = null;
       state.feedbackSelectedRating = null;
       render();
-      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·30명 상한이 과호출은 막음)
+      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·과목 상한이 과호출은 막음)
     });
   }
   // 완료 자체를 잘못 눌렀거나(엉뚱한 항목, 등급 실수 등) 다시 처음부터 하고 싶을 때 되돌린다.
@@ -4265,80 +3842,69 @@ ${logText}`}]
     return (state.data.archiveLog||[]).some(e=>e.ts >= cut)
         || completedHistory(1).length > 0;
   }
-  // 큐가 20명 쌓여도 상관없다 — 복습할 게 남아 있으면 파도처럼 계속 뽑아온다.
-  // 막는 건 API 키 없음과 "최근에 아무것도 안 함"뿐. 모델이 최대 5개 + 중복 금지로 알아서 절제한다.
+  const ARCHIVE_KIND_LABEL = {review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'복습(망각의 시민)'};
+  // 막는 건 API 키 없음과 "최근에 아무것도 안 함"뿐 — 실제로 뭘 만들지는 망각곡선 후보가 정한다.
   function recallGateReason(){
     if(!getApiKey()) return 'API 키가 필요해 — 설정에서 먼저 등록해줘.';
     if(!recentlyActive(21)) return '최근 완료한 게 없어 — 뭐라도 하나 끝내면 복습을 만들어줄게.';
     return '';
   }
-  // 사용자가 모르는 사이 조금씩 부푼다 — 사용 중 45분마다 + 완료 직후 + 도시 스크롤 시 시도.
-  // 단 30명 넘게 밀려 있으면 폭증 방지로 멈춘다(몇 개 끝내면 다시 돈다).
+  // 사용 중 45분마다 + 완료 직후 + 도시 스크롤 시 확인. 대부분은 API를 안 부르고 끝난다 —
+  // 시민 자리가 꽉 찼거나(과목 4명) 지금 잊히는 중인 과목이 없으면 그냥 기다린다.
   const RECALL_AUTO_INTERVAL_MS = 45*60000;
-  const RECALL_PENDING_CEILING = 30;
   let recallGenInFlight = false;
   // 마지막 자동 생성 시도의 결과를 도시 목록 위에 한 줄로 보여준다 (죽었는지 도는지 확인용)
   let recallGen = { at:0, outcome:'' };
   function maybeAutoGenerateRecall(){
+    if(reviveDueRecall()) render();   // 탭을 열어둔 채 예정일이 지나도 그 순간 바로 돌아오게
     if(recallGenInFlight) return;
     const gate = recallGateReason();
     if(gate){ recallGen = { at: Date.now(), outcome: '대기: ' + gate }; return; }
-    if(pendingRecall().length >= RECALL_PENDING_CEILING){
-      recallGen = { at: Date.now(), outcome: `대기: ${pendingRecall().length}명 밀림 (${RECALL_PENDING_CEILING} 넘으면 멈춤 — 몇 개 끝내면 재개)` };
+    const live = recallCitizens().length;
+    if(live >= RECALL_SUBJECT_CEILING){
+      recallGen = { at: Date.now(), outcome: `대기: 시민 ${live}명이 이미 돌아다녀 — 한 명 해결하면 다음 과목을 봐` };
       return;
     }
     const last = state.data.recall && state.data.recall.lastGeneratedAt;
     if(last && (Date.now() - last) < RECALL_AUTO_INTERVAL_MS) return;
+    if(!forgettingCandidates().length){
+      recallGen = { at: Date.now(), outcome: '대기: 지금 잊히는 중인 과목이 없어' };
+      return;
+    }
     generateRecall();
   }
 
-  const ARCHIVE_KIND_LABEL = {review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'복습(망각의 시민)'};
   async function generateRecall(){
     const apiKey = getApiKey();
     if(!apiKey){ recallStatus = 'API 키가 필요해 — 설정에서 먼저 등록해줘.'; render(); return; }
-    // 완료 이력은 archiveLog(모든 완료가 append-only로 남음)에서 뽑는다 — 예전엔
-    // completedHistory(수업 과제·자율학습만)를 써서, 복습·Classroom 위주로 쓰는 날엔
-    // "이력 없음"으로 조용히 생성이 멈췄었다.
-    const cut = Date.now() - 30*86400000;
-    const history = (state.data.archiveLog||[])
-      .filter(e => e.ts >= cut && e.text)
-      .sort((a,b)=>b.ts-a.ts).slice(0,40)
-      .map(e => ({ subject: canonSubject(e.subject), kind: ARCHIVE_KIND_LABEL[e.kind] || e.kind,
-                   text: e.text, at: e.ts, rating: e.rating, note: e.note, attempts: e.attempts }));
-    if(history.length===0){
-      recallStatus = '아직 완료한 게 없어 — 뭐라도 하나 끝내면 복습을 만들어줄게.';
-      recallGen = { at: Date.now(), outcome: '이력 없음' };
+    const slots = Math.min(2, RECALL_SUBJECT_CEILING - recallCitizens().length);
+    const cands = forgettingCandidates().slice(0, 4);
+    if(slots <= 0 || !cands.length){
+      recallGen = { at: Date.now(), outcome: slots<=0 ? '시민 자리 없음' : '잊히는 중인 과목 없음' };
       render(); return;
     }
     if(recallGenInFlight) return;
     recallGenInFlight = true;
-    recallStatus = '';   // 백그라운드 동작이라 "생성 중" 표시는 안 남긴다
+    recallStatus = '';
 
-    const histText = history.map(historyLineText).join('\n');
-    const openText = pendingRecall().map(t=>`- [${t.subject}] ${t.text}`).join('\n') || '(없음)';
-    // 끝낸 복습 과제도 흔적 없이 사라지면 안 됨 — 이게 있어야 같은 내용을 회상→적용→전이로
-    // 실제로 발전시킬 수 있고, 이미 확인된 걸 또 만드는 중복도 피할 수 있음
-    const doneRecall = recallList().filter(t=>t.done).sort((a,b)=>(b.completedAt||0)-(a.completedAt||0)).slice(0,20);
-    const doneRecallText = doneRecall.map(t=>historyLineText({
-      subject:t.subject, kind:RECALL_TAGS[t.tag]||'회상', text:t.text, at:t.completedAt,
-      rating:t.recallRating, note:t.feedbackNote
-    })).join('\n') || '(없음)';
+    const candSet = new Set(cands.map(c=>c.subject));
+    const cut = Date.now() - 30*86400000;
+    const history = (state.data.archiveLog||[])
+      .filter(e => e.ts >= cut && e.text && candSet.has(canonSubject(String(e.subject||'').trim())))
+      .sort((a,b)=>b.ts-a.ts).slice(0,40)
+      .map(e => ({ subject: canonSubject(e.subject), kind: ARCHIVE_KIND_LABEL[e.kind] || e.kind,
+                   text: e.text, at: e.ts, rating: e.rating, note: e.note }));
+    const histText = history.map(historyLineText).join('\n') || '(없음)';
+    const candText = cands.map(c=>`- ${c.subject}${c.boxKey?` (boxKey ${c.boxKey})`:''}: 마지막으로 본 지 ${c.days}일, 30일간 ${c.count}번, 약했던 자기평가 ${c.weak}번 → 예상 기억 유지율 ${Math.round(c.retention*100)}%`).join('\n');
+    const doneRecallText = recallList().filter(t=>t.done && candSet.has(recallSubjectKey(t)))
+      .sort((a,b)=>(b.completedAt||0)-(a.completedAt||0)).slice(0,12)
+      .map(t=>historyLineText({subject:t.subject, kind:'복습', text:t.text, at:t.completedAt, rating:t.recallRating, note:t.feedbackNote}))
+      .join('\n') || '(없음)';
     const boxList = BOXES.map(b=>`${b.key} = ${b.label}`).join(', ');
-    // 캘리브레이션은 학생에게 안 보이는, 오직 이 생성을 위한 신호 — 과신이 심한 과목엔
-    // "완벽했음"으로 끝냈어도 설명형 항목을 한 번 더 넣게 한다
     const calib = computeCalibration();
-    let calibText = '(아직 표본 부족)';
-    if(calib.confidentWithFollowUp >= 3){
-      calibText = `전체: "안다(잘 기억남/완벽했음)"고 한 것의 ${Math.round(calib.overconfidenceRate*100)}%가 다음 복습 때 무너짐`;
-      if(calib.subjects.length){
-        calibText += '\n과목별 과신율: ' + calib.subjects.slice(0,4).map(s=>`${s.subject} ${Math.round(s.rate*100)}%`).join(', ');
-      }
-    }
-    // 오늘의 학습기록에서 넘어온 "내일 이어갈 것" 예비군 (아직 안 쓴 것만)
-    const reserve = (state.data.recallReserve||[]).filter(r=>r.status==='reserve');
-    const reserveText = reserve.length
-      ? reserve.slice(0, 15).map(r=>`- ${r.text}`).join('\n')
-      : '(없음)';
+    const calibText = calib.subjects.length
+      ? calib.subjects.slice(0,4).map(s=>`${s.subject} ${Math.round(s.rate*100)}%`).join(', ')
+      : '(표본 부족)';
 
     try{
       const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -4351,49 +3917,41 @@ ${logText}`}]
         },
         body: JSON.stringify({
           model:'claude-sonnet-5',
-          max_tokens:8000,
+          max_tokens:4000,
           messages:[{role:'user', content:
-`영재학교 학생의 완료 이력을 보고, 가장 적은 시간으로 장기기억을 유지할 다음 복습 행동을 골라낸다.
-바로 JSON 배열부터 출력하기 시작한다. 어떤 사고 과정·서두도 쓰지 않는다.
+`영재학교 학생의 망각곡선을 보고, 지금 복습 안 하면 잊어버릴 과목에만 "망각의 시민"을 한 명씩 세운다.
+시민은 과목당 정확히 한 명이고, 그 과목에서 해야 할 일을 1~3줄짜리 목록으로 말풍선에 들고 다닌다.
+바로 JSON 배열부터 출력한다. 앞뒤로 어떤 텍스트도(인사·설명·코드펜스) 쓰지 않는다.
 
-출력은 JSON 배열 하나뿐이다. 그 앞뒤로 어떤 텍스트도(인사·설명·코드펜스) 쓰지 마라.
-각 원소는 이 스키마다:
-{"subject":"과목명","boxKey":"박스키","text":"무엇을 어떻게 어느정도까지 하는지 드러나는 한 문장, ~하기","minutes":정수,"tag":"RECALL|APPLICATION|TRANSFER|ERROR_CORRECTION|CONNECTION"}
-선택 필드: 학생이 메모에서 스스로 요청한 걸 반영했으면 "fulfillsRequest":"그 표현", 예비군 후보를 다듬었으면 "fromReserve":"그 후보 원문", CONNECTION이면 "subjectB"/"boxKeyB"(상대 과목).
-text 안에는 큰따옴표(") 금지. boxKey는 다음 중 하나만: ${boxList}
+각 원소 스키마:
+{"subject":"과목명","boxKey":"박스키","urgent":true|false,"todo":["할 일","할 일"]}
+선택 필드: 학생이 메모로 스스로 요청한 걸 반영했으면 "fulfillsRequest":"그 표현".
+boxKey는 다음 중 하나만: ${boxList}
 
 규칙:
-- 과제명 좋은 예 "급수의 수렴판정법 3개를 보지 않고 설명하기" / 나쁜 예 "수학 복습하기".
-- 최소 충분량. "대표 문제 10개"가 아니라 "대표 문제 2개를 풀이 전략부터 세워 해결하기".
-- 복습 시점은 알고리즘이 정한다. 너는 "무엇을 볼지"만 정한다.
-- 자기평가가 "거의 기억 안 남/가물가물했음"인 주제를 더 파고든다. "완벽했음"은 굳이 안 만든다.
-  메모에 약점 단서(대충 훑음, 특정 부분 헷갈림)가 있으면 거기를 정확히 겨냥한다.
-- 메모에 학생이 스스로 미래 복습을 제안한 표현("~다시 봐야겠다", "다음엔 ~로 보고싶다" 등)이
-  있으면 그걸 최우선으로 만들고 fulfillsRequest에 그 표현을 옮긴다.
-- 아래 "예비군"이 있으면 우선 재료로 삼아 다듬고(그대로 베끼지 말고) fromReserve에 원문을 옮긴다.
-- 복습은 조금씩 꾸준히 쌓인다. 이번엔 3~6개만, 가장 값진 것부터. 억지로 채우지 마라.
-- 이미 열려 있는 복습(아래 목록)과 주제가 겹치면, 각도가 확실히 다를 때만 만든다
-  (같은 개념 "설명하기"가 이미 있으면 "새 상황에 적용하기"는 OK, 표현만 바꾼 재탕은 금지).
-  없는 개념을 지어내지 마라. 이력의 개념이 하나도 안 남았으면 빈 배열 [].
-- 이번 응답에 3~6개, 각 3~10분. (이력이 적거나 겹칠 게 많으면 그보다 적게, 없으면 [])
-- 수학(subject 또는 boxKey가 math/수학)은 절대 만들지 마라. 수학은 CONNECTION의 상대(subjectB)로만 가능.
-- CONNECTION은 잇는 두 개념이 둘 다 아래 이력에 이미 등장했고 지금 수준에서 써먹을 수 있을 때만, 한 번에 최대 2개.
-- 과신율 높은 과목(아래 캘리브레이션)은 "완벽했음"으로 끝냈어도 설명형을 한 번 더 넣는다. 이 수치는 학생 비공개.
+- 아래 "후보 과목" 중에서만 고른다. 최대 ${slots}과목. 정말 지금 필요한 과목만 — 애매하면 빼라. 없으면 [].
+- 같은 과목을 두 원소로 나누지 마라. 한 과목 = 한 원소.
+- todo는 1~3개. 평소(urgent=false)에는 세부 지시 말고 전체적으로 뭘 해야 하는지만 말한다.
+  좋은 예: "세포호흡 전체 흐름 머릿속으로 그려보기", "진화 단원 핵심 개념 다시 훑기"
+  나쁜 예: "해당과정 3번 문제의 ATP 수를 계산식으로 써보기" (너무 세부), "생명 복습하기" (무슨 내용인지 없음)
+- urgent=true는 유지율이 아주 낮거나 자기평가가 "거의 기억 안 남/가물가물했음"이었던 과목만. 이때는
+  메모에 드러난 약점 부분을 짚어도 되지만 여전히 한 줄로 짧게.
+- 문체: 반드시 "~하기"로 끝나는 키워드 중심의 짧은 동사형. "~한다/~해야 한다" 금지. 큰따옴표(") 금지.
+- 이미 완료한 복습(아래)과 같은 말 반복 금지 — 같은 개념이면 다른 각도로.
+- 수학(math/수학)은 절대 만들지 마라.
+- 과신율 높은 과목(학생 비공개 수치)은 "완벽했음"이었어도 설명형 할 일을 하나 넣는다.
 
-최근 완료한 과제 (최신순 — CONNECTION 은 여기 등장한 개념끼리만):
+후보 과목 (코드가 망각곡선으로 골라낸 것 — 이 밖의 과목 금지):
+${candText}
+
+이 과목들의 최근 완료 이력 (최신순):
 ${histText}
 
-자기평가 캘리브레이션 (학생 비공개, 항목 선택용):
-${calibText}
-
-이미 만들어져 아직 안 끝낸 복습 과제 (중복 금지):
-${openText}
-
-이미 완료한 복습 과제 (최신순, 단계 발전의 기준):
+이 과목들에서 이미 완료한 복습:
 ${doneRecallText}
 
-망각의 시민 예비군 (오늘의 학습기록에서 넘어온 후보 — 큐 채울 때 우선):
-${reserveText}
+과목별 과신율 (학생 비공개):
+${calibText}
 
 다시 강조: 응답은 JSON 배열 그 자체로 시작하고 끝난다. 만들 게 없으면 [] 만 출력.`}]
         })
@@ -4409,7 +3967,6 @@ ${reserveText}
         let peek;
         if(raw) peek = raw.replace(/\s+/g,' ').trim().slice(0,180);
         else {
-          // 텍스트가 비었을 때: 응답 구조를 최대한 그대로 보여줘서 원인 파악
           const types = Array.isArray(data && data.content) ? data.content.map(b=>b&&b.type).join(',') : 'content없음';
           peek = `stop=${data&&data.stop_reason||'?'} content=[${types}] ` + JSON.stringify(data).replace(/\s+/g,' ').slice(0,220);
         }
@@ -4421,60 +3978,44 @@ ${reserveText}
       const now = Date.now();
       let added = 0;
       state.data.recall = state.data.recall || {tasks:[], lastGeneratedAt:null};
-      // 이미 열려 있는 복습과 사실상 같은 문장은 버린다 (모델이 재탕해도 여기서 막음)
-      const normText = s => String(s||'').replace(/\s+/g,'').replace(/["'’.,·!?]/g,'').toLowerCase();
-      const openNorms = pendingRecall().map(t=>normText(t.text)).filter(Boolean);
-      const seenThisBatch = [];
+      const taken = new Set(recallCitizens().map(c=>c.subject));
       items.forEach(it=>{
-        if(!it || !it.text) return;
-        const tag = RECALL_TAGS[it.tag] ? it.tag : 'RECALL';
-        // 수학은 망각의 시민을 만들지 않는다 (모델이 규칙을 어겨도 여기서 한 번 더 막는다)
-        const bk = BOX_KEYS.has(it.boxKey) ? it.boxKey : null;
-        if(bk === 'math' || canonSubject((it.subject||'').trim()) === '수학') return;
-        const n = normText(it.text);
-        if(n.length >= 6){
-          const dup = openNorms.concat(seenThisBatch).some(o =>
-            o === n || (o.length>=12 && n.length>=12 && (o.includes(n.slice(0,14)) || n.includes(o.slice(0,14)))));
-          if(dup) return;
-          seenThisBatch.push(n);
-        }
-        // 학생이 메모로 직접 요청한 걸 반영한 항목이면 그 표현을 함께 들고 다닌다 (append-only recallRequests에도 기록)
+        if(!it || added >= slots) return;
+        const subj = canonSubject(String(it.subject||'').trim());
+        const cand = cands.find(c=>c.subject===subj);
+        // 후보 밖·수학·이미 시민이 있는 과목은 모델이 규칙을 어겨도 여기서 막는다
+        if(!cand || taken.has(subj) || subj==='수학' || it.boxKey==='math') return;
+        const todo = (Array.isArray(it.todo) ? it.todo : [it.text])
+          .map(s=>String(s||'').trim()).filter(Boolean).slice(0, RECALL_ITEMS_PER_SUBJECT);
+        if(!todo.length) return;
+        taken.add(subj);
+        const bk = BOX_KEYS.has(it.boxKey) && it.boxKey!=='math' ? it.boxKey : cand.boxKey;
         const fromReq = (typeof it.fulfillsRequest === 'string') ? it.fulfillsRequest.trim().slice(0,160) : '';
-        const rid = genId();
-        state.data.recall.tasks.push({
-          id: rid,
-          subject: (it.subject||'').trim() || '복습',
-          boxKey: bk,
-          // 과목을 잇는 항목만 상대 과목을 함께 들고 다닌다 — 홈/도시에서 두 과목을 연결해 보여줌
-          subjectB: (tag==='CONNECTION' && it.subjectB) ? String(it.subjectB).trim() : null,
-          boxKeyB: (tag==='CONNECTION' && BOX_KEYS.has(it.boxKeyB)) ? it.boxKeyB : null,
-          text: String(it.text).trim(),
-          minutes: (typeof it.minutes==='number' && it.minutes>0) ? Math.round(it.minutes) : 5,
-          tag,
-          fromRequest: fromReq || null,
-          createdAt: now, done:false,
-          ease: SR_EASE_DEFAULT, interval: 0, srReps: 0, dueAt: null, ratingHistory: []
-        });
-        if(fromReq){
-          state.data.recallRequests = state.data.recallRequests || [];
-          state.data.recallRequests.unshift({
-            id: genId(), sourceId: null, subjectKey: bk, text: fromReq,
-            extractedAt: now, status: 'fulfilled', fulfilledByRecallId: rid
+        todo.forEach((text, i)=>{
+          const rid = genId();
+          state.data.recall.tasks.push({
+            id: rid, subject: subj, boxKey: bk || null,
+            text, minutes: 5, tag: 'RECALL',
+            urgent: it.urgent === true,
+            riskAtCreate: Math.round((1 - cand.retention)*100)/100,
+            fromRequest: (i===0 && fromReq) ? fromReq : null,
+            createdAt: now, done:false,
+            ease: SR_EASE_DEFAULT, interval: 0, srReps: 0, dueAt: null, ratingHistory: []
           });
-          if(state.data.recallRequests.length > 60) state.data.recallRequests.length = 60;
-        }
-        // 예비군을 반영했으면 그 후보를 '사용됨'으로 표시 (append-only — 삭제 안 하고 status만)
-        const usedReserve = (typeof it.fromReserve === 'string') ? it.fromReserve.trim() : '';
-        if(usedReserve){
-          const key = usedReserve.slice(0, 24);
-          const cand = (state.data.recallReserve||[]).find(r=>r.status==='reserve' && (r.text===usedReserve || r.text.startsWith(key) || usedReserve.startsWith(r.text.slice(0,24))));
-          if(cand){ cand.status = 'used'; cand.usedByRecallId = rid; }
-        }
+          if(i===0 && fromReq){
+            state.data.recallRequests = state.data.recallRequests || [];
+            state.data.recallRequests.unshift({
+              id: genId(), sourceId: null, subjectKey: bk || null, text: fromReq,
+              extractedAt: now, status: 'fulfilled', fulfilledByRecallId: rid
+            });
+            if(state.data.recallRequests.length > 60) state.data.recallRequests.length = 60;
+          }
+        });
         added++;
       });
       state.data.recall.lastGeneratedAt = now;
-      recallStatus = added > 0 ? '' : '방금 확인했는데 새로 만들 복습이 없었어 (이력 개념을 이미 다 뽑음).';
-      recallGen = { at: now, outcome: added > 0 ? `${added}명 추가` : '새로 만들 게 없었음' };
+      recallStatus = '';
+      recallGen = { at: now, outcome: added > 0 ? `${added}과목에 시민 등장` : '지금은 세울 시민이 없었어' };
       persist(); render();
     }catch(err){
       recallStatus = '실패 — ' + describeApiError(err);
@@ -4493,10 +4034,24 @@ ${reserveText}
     lastCompletion = {kind:'recall', id, text:t.text, snapshot};
     persist(); openCompletionFeedback(id);
   }
+  let lastDeletedRecall = null;   // "필요 없음"을 잘못 눌렀을 때 바로 되돌릴 수 있게 한 건만 기억
   function deleteRecall(id){
     if(!state.data.recall) return;
-    state.data.recall.tasks = state.data.recall.tasks.filter(x=>x.id!==id);
+    const idx = state.data.recall.tasks.findIndex(x=>x.id===id);
+    if(idx<0) return;
+    lastDeletedRecall = {task: state.data.recall.tasks[idx], idx};
+    state.data.recall.tasks.splice(idx, 1);
     persist(); render();
+  }
+  function undoDeleteRecall(){
+    const d = lastDeletedRecall; if(!d || !state.data.recall) return;
+    state.data.recall.tasks.splice(Math.min(d.idx, state.data.recall.tasks.length), 0, d.task);
+    lastDeletedRecall = null;
+    persist(); render();
+  }
+  function recallUndoHtml(){
+    if(!lastDeletedRecall) return '';
+    return `<div class="cz-undo"><span>"${escapeHtml(lastDeletedRecall.task.text)}" 지움</span><button class="section-link" data-action="undoDeleteRecall">되돌리기</button></div>`;
   }
   // 졸업 앨범에서 해결한 망각의 시민 기록 한 줄 지우기 (잘못 완료 처리한 경우)
   function deleteArchiveEntry(id){
@@ -4529,7 +4084,12 @@ ${reserveText}
           max_tokens:1200,
           messages:[{role:'user', content:
 `다음은 학생이 자유롭게 적은 할 일 · 공부 계획 텍스트야. 한 줄 또는 한 항목씩 나눠서, 아래 JSON 배열 형식으로만 출력해(다른 설명, 코드블록 금지):
-[{"kind":"review 또는 self 또는 personal","teacherKey":"학교 수업과 관련되면 아래 선생님 목록의 키를 정확히 그대로, personal이면 null","boxKey":"personal일 때 아래 박스 목록의 키 중 관련된 과목 하나, 정말 어느 과목인지도 알 수 없으면 null","text":"한국어 한 문장으로 정리"}]
+[{"kind":"review 또는 self 또는 personal","teacherKey":"학교 수업과 관련되면 아래 선생님 목록의 키를 정확히 그대로, personal이면 null","boxKey":"personal일 때 아래 박스 목록의 키 중 관련된 과목 하나, 정말 어느 과목인지도 알 수 없으면 null","text":"할 일 텍스트 — 아래 문체 규칙 반드시 지킬 것"}]
+
+문체 규칙 (text 필드):
+- "~한다/~해야 한다/~할 것" 같은 서술형 문장 금지. 반드시 "~하기"로 끝나는 짧은 동사형으로 써라. (예: "미적분 7단원을 복습해야 한다" (X) → "미적분 7단원 복습하기" (O))
+- 키워드 중심으로 최대한 간결하게. 조사·수식어는 꼭 필요한 것만 남기고 쳐내라. (예: "영어 단어를 100개 정도 외워야 할 것 같다" (X) → "영어단어 100개 암기하기" (O))
+- 원문에 범위·횟수·단원명 같은 핵심 키워드가 있으면 반드시 살리되, 그 외 군더더기는 버려라.
 
 분류 기준:
 - review: 특정 선생님 수업 내용을 복습해야 하는 항목
@@ -4723,12 +4283,9 @@ ${text}`}]
 
   /* ============ 할 일 항목 드래그 ============
      두 가지 목적을 하나의 네이티브 드래그로 처리한다:
-     1) 그냥 드래그해서 스톱워치/뽀모도로 카드에 놓으면 연결(기존 기능)
-     2) 몇백 ms 이상 누르고 있으면(움직이기 전부터) 오른쪽 아래에 휴지통이 뜨고,
-        그 상태로 끌어다 놓으면 삭제(신규 기능)
-     휴지통 노출은 순수 포인터 타이머로 재고, 실제 드래그 자체는 그대로 네이티브
-     HTML5 dragstart/dragover/drop을 쓴다 — 빠르게 휙 끌면(타이머가 뜨기 전) 휴지통이
-     안 뜨니 기존 스톱워치 연결 동작은 그대로 유지됨. */
+     몇백 ms 이상 누르고 있으면(움직이기 전부터) 오른쪽 아래에 휴지통이 뜨고,
+     그 상태로 끌어다 놓으면 삭제. 휴지통 노출은 순수 포인터 타이머로 재고, 실제 드래그
+     자체는 네이티브 HTML5 dragstart/dragover/drop을 쓴다. */
   const TASK_LONGPRESS_MS = 550;
   let taskLongPressTimer = null, taskLongPressRow = null, taskDragActive = false;
   function showTaskTrash(row){
@@ -4772,44 +4329,28 @@ ${text}`}]
   document.body.addEventListener('dragend', function(e){
     const row = e.target.closest('.box-task-row');
     if(row) row.classList.remove('dragging-task');
-    document.querySelectorAll('.pomo-card.drag-over').forEach(c=>c.classList.remove('drag-over'));
     taskDragActive = false;
     hideTaskTrash();
   });
   document.body.addEventListener('dragover', function(e){
-    const card = e.target.closest('.pomo-card');
     const trash = e.target.closest('.task-trash.visible');
-    if(!card && !trash) return;
+    if(!trash) return;
     e.preventDefault();
-    if(card){ e.dataTransfer.dropEffect='copy'; card.classList.add('drag-over'); }
-    else document.querySelectorAll('.pomo-card.drag-over').forEach(c=>c.classList.remove('drag-over'));
-    if(trash){ e.dataTransfer.dropEffect='move'; trash.classList.add('drag-over'); }
-    else { const t=document.getElementById('taskTrashZone'); if(t) t.classList.remove('drag-over'); }
+    e.dataTransfer.dropEffect='move';
+    trash.classList.add('drag-over');
   });
   document.body.addEventListener('drop', function(e){
-    const card = e.target.closest('.pomo-card');
     const trash = e.target.closest('.task-trash.visible');
-    if(!card && !trash) return;
+    if(!trash) return;
     e.preventDefault();
-    if(card) card.classList.remove('drag-over');
     try{
       const data = JSON.parse(e.dataTransfer.getData('application/json'));
       if(!data || !data.type) return;
-      if(trash){
-        if(data.type==='personal') deletePersonalTask(data.id);
-        else if(data.type==='teacher') deleteItem(data.key, data.corner, data.id);
-        trash.classList.remove('drag-over');
-        trash.classList.add('deleted');
-        trash.addEventListener('animationend', ()=>{ trash.classList.remove('deleted','visible'); }, {once:true});
-        return;
-      }
-      sw.target = data;
-      render();
-      const newCard = document.querySelector('.pomo-card');
-      if(newCard){
-        newCard.classList.add('linked-flash');
-        newCard.addEventListener('animationend', ()=>newCard.classList.remove('linked-flash'), {once:true});
-      }
+      if(data.type==='personal') deletePersonalTask(data.id);
+      else if(data.type==='teacher') deleteItem(data.key, data.corner, data.id);
+      trash.classList.remove('drag-over');
+      trash.classList.add('deleted');
+      trash.addEventListener('animationend', ()=>{ trash.classList.remove('deleted','visible'); }, {once:true});
     }catch(err){}
   });
 
@@ -4845,9 +4386,17 @@ ${text}`}]
       case 'completeRecall': state.modal=null; state.cityInspectTarget=null; completeRecall(el.dataset.id); break;
       case 'deleteRecall': {
         const id = el.dataset.id;
+        const tgt = state.cityInspectTarget;
+        if(state.modal==='cityInspect' && tgt && tgt.kind==='recallSubject'){
+          // 같은 과목에 할 일이 남아 있으면 패널을 닫지 않는다
+          deleteRecall(id);
+          if(!recallCitizens().some(c=>c.subject===tgt.id)){ state.modal=null; state.cityInspectTarget=null; render(); }
+          break;
+        }
         dismissFeedbackDock(()=>{ state.modal=null; state.cityInspectTarget=null; deleteRecall(id); });
         break;
       }
+      case 'undoDeleteRecall': undoDeleteRecall(); break;
       case 'selectFeedbackRating': selectFeedbackRating(el.dataset.rating); break;
       case 'submitCompletionFeedback': if(!el.disabled) submitCompletionFeedback(); break;
       case 'skipCompletionFeedback': skipCompletionFeedback(); break;
@@ -4866,9 +4415,6 @@ ${text}`}]
       case 'setQuickAddCorner': state.quickAddCorner = el.dataset.corner; renderOverlaysOnly(); break;
       case 'openSettings': settingsStatus=''; githubTokenStatus=''; state.modal='settings'; renderOverlaysOnly(); break;
       case 'openNotifications': state.modal='notifications'; renderOverlaysOnly(); break;
-      case 'openReport': openReportViewer(el.dataset.id); break;
-      case 'closeReportViewer': closeReportViewer(); break;
-      case 'saveReportFile': saveReportFile(el.dataset.id); break;
       case 'closeModal': {
         // 옆쪽 도킹/팝오버는 슬라이드 아웃 후에 닫는다
         const pop = document.querySelector('.notif-pop');
@@ -4884,9 +4430,6 @@ ${text}`}]
       }
       case 'exportData': exportData(); break;
       case 'importTrigger': document.getElementById('importFile').click(); break;
-      case 'generateWeeklyReport': generateWeeklyReport(); break;
-      case 'generateDailyLog': generateDailyLog(); break;
-      case 'exportArchiveLog': exportArchiveLog(); break;
       case 'addAssignment': addAssignment(); break;
       case 'addDday': addDday(); break;
       case 'deleteDday': deleteDday(el.dataset.id); break;
@@ -4921,14 +4464,9 @@ ${text}`}]
         break;
       }
       case 'setAsgSortMode': state.asgSortMode = el.dataset.mode; render(); break;
-      case 'swStart': swStart(); break;
-      case 'swPause': swPause(); break;
-      case 'swReset': swReset(); break;
-      case 'swCompleteLinked': swCompleteLinked(); break;
-      case 'setSwMode': setSwMode(el.dataset.mode); break;
-      case 'pomoStart': pomoStart(); break;
-      case 'pomoPause': pomoPause(); break;
-      case 'pomoReset': pomoReset(); break;
+      case 'openComfortQuote': comfortIdx = Math.floor(Math.random()*COMFORT_QUOTES.length); refreshQuoteCard(); break;
+      case 'nextComfortQuote': comfortIdx = (comfortIdx+1) % COMFORT_QUOTES.length; refreshQuoteCard(); break;
+      case 'closeComfortQuote': comfortIdx = null; refreshQuoteCard(); break;
       case 'classifyTasks': classifyTasks(); break;
       case 'setTaskAddType': setTaskAddType(el.dataset.type); break;
       case 'addTaskUnified': addTaskUnified(); break;
@@ -4999,7 +4537,6 @@ ${text}`}]
           ddays: saved.ddays || [],
           recall: saved.recall || { tasks:[], lastGeneratedAt:null },
           archiveLog: saved.archiveLog || [],
-          reports: saved.reports || [],
           recallRequests: saved.recallRequests || [],
           recallReserve: saved.recallReserve || []
         };
@@ -5008,11 +4545,12 @@ ${text}`}]
       }
     }
     pruneMathRecall();   // 수학은 망각의 시민 대상에서 제외 — 남아있던 미완료 항목 정리
+    pruneOldMaterials(); // 지정 기준 항목 이전의 오래된 자료/공지 영구 삭제
     reviveDueRecall();   // 예정일이 된 복습을 도시로 되돌린 뒤에 그려야 함
+    consolidateRecallCitizens();   // 과목당 시민 하나 — 예전에 잔뜩 쌓인 새 항목은 과목당 3개·4과목까지만
     render();
     syncClassroom(false);
-    maybeAutoGenerateRecall();   // 앱 열 때 한 번 — 45분 간격/30명 상한은 지킨다 (새로고침마다 폭증 방지)
-    maybeCatchUpMissedReports();
+    maybeAutoGenerateRecall();   // 앱 열 때 한 번 — 45분 간격/과목 상한은 지킨다 (새로고침마다 폭증 방지)
   })();
 
 })();
