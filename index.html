@@ -1660,7 +1660,9 @@
     const N = isoGridDim(houses.length);
     const half = (N-1)/2;
     const wx = i => (i-half)*CITY_TILE;
-    const span = (N+1)*CITY_TILE;
+    // 바깥을 한 바퀴 두르는 순환 도로(-1, N) + 안쪽 도로. 집이 1채여도 도로는 있다
+    const roadIdxs = [-1].concat(isoRoadAxis(N), [N]);
+    const span = (N+3)*CITY_TILE;   // 순환 도로 바깥으로 반 칸씩 잔디
 
     // 캐릭터는 스킨드 메시라 그냥 clone() 하면 뼈대가 원본에 묶인 채로 복제돼서 뭉개진다
     function spawn(name){
@@ -1782,8 +1784,8 @@
     const roadMatZ = new T.MeshStandardMaterial({map:makeRoadTexture(false), roughness:1});
     const roadMatX = new T.MeshStandardMaterial({map:makeRoadTexture(true), roughness:1});
     CITY3D.owned.push(roadMatZ, roadMatX);
-    roadMatZ.map.repeat.set(1, N+1); roadMatX.map.repeat.set(N+1, 1);
-    isoRoadAxis(N).forEach(i=>{
+    roadMatZ.map.repeat.set(1, span/CITY_TILE); roadMatX.map.repeat.set(span/CITY_TILE, 1);
+    roadIdxs.forEach(i=>{
       const a = new T.Mesh(new T.PlaneGeometry(CITY_TILE, span), roadMatZ);
       a.geometry.userData.own = true; a.rotation.x = -Math.PI/2; a.position.set(wx(i), 0.02, 0); g.add(a);
       const b = new T.Mesh(new T.PlaneGeometry(span, CITY_TILE), roadMatX);
@@ -1857,13 +1859,6 @@
       // 주민 — 병풍. 빈 구획 주변을 어슬렁거린다 (누를 수 없음)
       if(residents < residentCap && hs % 3 === 1 && addResident(new T.Vector3(wx(p.c), 0, wx(p.r)), hs, CITY_TILE*0.34)) residents++;
     });
-    // 집으로 꽉 찬 작은 마을은 빈 구획이 없으니 땅 가장자리를 걷게 한다
-    if(N <= 2){
-      const edge = span/2 - CITY_TILE*0.25;
-      [[-1,-1],[1,0.3],[-0.2,1]].forEach(([fx,fz],i)=>{
-        addResident(new T.Vector3(fx*edge, 0, fz*edge), hashStr('edge'+i), CITY_TILE*0.18);
-      });
-    }
     function addResident(home, hs, range){
       const ch = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
       if(!ch) return false;
@@ -1882,13 +1877,12 @@
        즉 도로 양 끝에서는 차체·링·글로우가 스무스하게 투명해져서 터널 속으로 들어가듯
        사라졌다가, 다시 시작점에서 스무스하게 나타난다 — 안 보일 때만 자리를 바꾸기
        때문에 순간이동이 눈에 보이지 않는다. */
-    const roadIdxs = isoRoadAxis(N);
     const roadLines = roadIdxs.map(wx);
     const roads = [];
     roadIdxs.forEach((_,li)=>roads.push({axis:'z', li}));
     roadIdxs.forEach((_,li)=>roads.push({axis:'x', li}));
     // 병풍 자동차 — 도로 한 줄에 한두 대, 누를 수 없음. 도시가 커지면 도로가 늘어나 차도 늘어난다
-    const carCount = Math.min(40, Math.round(roads.length*1.5));
+    const carCount = Math.min(40, Math.round(roads.length*0.75) + 1);
     for(let idx=0; idx<carCount; idx++){
       const road = roads[idx % roads.length];
       const hs = hashStr('car'+idx);
@@ -1983,9 +1977,12 @@
     }
 
     // 도시가 화면에 다 들어오도록 카메라 거리 계산 (도시가 커지면 다시 맞춤)
-    CITY3D.controls.maxDistance = span*2.2;
+    // 작은 마을도 일정 거리 밖에서 본다 — 집이 화면을 꽉 채우지 않고 주변이 어둡게 비어 보이게
+    const viewSpan = Math.max(span, CITY_TILE*8);
+    const dist = viewSpan*2.25, el = 0.62;            // 약 35도 위에서 내려다보는 각도
+    CITY3D.controls.maxDistance = dist*1.4;
     CITY3D.controls.minDistance = span*0.28;
-    const dist = span*1.72, el = 0.62;                // 약 35도 위에서 내려다보는 각도
+    CITY3D.camera.far = dist*3; CITY3D.camera.updateProjectionMatrix();
     const horiz = dist*Math.cos(el)/Math.SQRT2;
     CITY3D.homePos = new T.Vector3(horiz, dist*Math.sin(el), horiz);
     CITY3D.homeTarget = new T.Vector3(0, 1.5, 0);
@@ -1995,8 +1992,8 @@
       CITY3D.controls.update();
       CITY3D.lastSpan = span;
     }
-    CITY3D.scene.fog.near = span*0.9;
-    CITY3D.scene.fog.far = span*3.2;
+    CITY3D.scene.fog.near = dist*0.52;
+    CITY3D.scene.fog.far = dist*1.86;
     CITY3D.atHome = true;
     CITY3D.lastInteract = 0;
     CITY3D.sig = citySignature();
