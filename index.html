@@ -119,21 +119,9 @@
   .feedback-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:12px 14px 8px;font-size:13.5px;}
   .feedback-dock-body{padding:0 14px 14px;max-height:min(70vh,520px);overflow-y:auto;}
-  .feedback-ratings{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
-  .feedback-ratings .btn-outline.is-selected{background:var(--blue);border-color:var(--blue);color:#fff;}
-  .feedback-dock-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;}
   @media(max-width:639px){
     .feedback-dock{right:12px;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;}
   }
-  .feedback-hint{font-size:11.5px;color:var(--text-3);line-height:1.55;margin-bottom:10px;}
-  .feedback-explain-label{font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:4px;}
-  .feedback-nudge{font-size:11.5px;line-height:1.5;color:var(--orange);background:rgba(255,159,10,.1);
-    border:1px solid rgba(255,159,10,.28);border-radius:var(--r-sm);padding:8px 10px;margin-bottom:10px;}
-  /* 내가 후기에 요청한 게 실제로 반영된 복습 */
-  .from-req{font-size:11.5px;line-height:1.5;color:var(--teal);background:rgba(100,210,255,.1);
-    border:1px solid rgba(100,210,255,.28);border-radius:var(--r-sm);padding:8px 10px;margin:8px 0 0;
-    display:flex;gap:6px;align-items:flex-start;}
-  .from-req svg{flex-shrink:0;margin-top:1px;}
   .notif-row{font-size:13px;line-height:1.6;padding:9px 0;border-bottom:1px solid var(--border);}
   .notif-row:last-child{border-bottom:none;}
   /* 알림 — 모달이 아니라 벨 버튼 근처에서 살짝 스르륵 내려오는 팝오버 */
@@ -216,7 +204,7 @@
   .dday-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
   .dday-item:last-of-type{border-bottom:none;}
   .dday-item-name{flex:1;font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .dday-item-val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue);flex-shrink:0;}
+  .dday-item-val{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue);flex-shrink:0;}
   .dday-item-val.masked{font-size:12.5px;font-weight:600;color:var(--text-3);}
   .dday-eye,.dday-del{width:24px;height:24px;border-radius:50%;border:none;background:none;color:var(--text-3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:color var(--dur) var(--ease);padding:0;}
   .dday-eye:hover{color:var(--text);}
@@ -292,6 +280,7 @@
   .asg-due{font-size:12.5px;color:var(--text-2);flex-shrink:0;font-variant-numeric:tabular-nums;white-space:nowrap;
     display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
   .asg-date{font-size:11px;font-weight:400;color:var(--text-3);}
+  .asg-dd{font-size:17px;font-weight:700;letter-spacing:-.01em;}
   .asg-due.urgent{color:var(--orange);font-weight:600;}
   .asg-due.overdue{color:var(--red);font-weight:600;}
   .asg-del{width:24px;height:24px;border-radius:50%;border:none;background:none;color:var(--text-3);flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--dur);}
@@ -313,8 +302,6 @@
   .pri-btn.active[data-val="mid"]{background:var(--blue);border-color:var(--blue);color:#fff;}
   .pri-btn.active[data-val="low"]{background:rgba(255,255,255,.22);border-color:var(--border-strong);color:var(--text);}
 
-  .sync-health{font-size:12px;color:var(--text-3);padding:0 0 14px;}
-  .sync-health.warn{color:var(--orange);font-weight:600;}
 
 
   /* ---- D-day 역산 타임라인 ---- */
@@ -445,7 +432,6 @@
 
 
   /* ---- 도시 (City, beta) ---- */
-  .recall-note{font-size:12px;color:var(--text-3);margin-bottom:10px;line-height:1.55;}
   .city-growth{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
     border:1px solid var(--border);border-top-color:var(--border-hi);border-radius:var(--r-md);padding:13px 16px;margin-bottom:12px;}
   .city-growth-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;}
@@ -496,53 +482,6 @@
     pointer-events:none;}
   @media(max-width:639px){ .city3d-canvas{height:min(52vh, 380px);} .city3d-hint{font-size:10px;} }
 
-  /* 망각의 시민 — 과목당 한 명 + 머리 위 말풍선 */
-  .city3d-bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
-  .cz-bubble{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;text-align:left;
-    display:flex;flex-direction:column;gap:3px;max-width:190px;padding:7px 10px 8px;margin-top:-10px;
-    background:rgba(250,250,252,.95);color:#1c1c22;border:1px solid rgba(0,0,0,.08);
-    border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:inherit;
-    transition:box-shadow var(--dur) var(--ease);will-change:transform;}
-  .cz-bubble::after{content:'';position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;
-    background:inherit;border-right:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);transform:rotate(45deg);}
-  .cz-bubble:hover{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 2px var(--cc);}
-  .cz-bubble:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
-  .czb-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;}
-  .czb-head i{width:7px;height:7px;border-radius:50%;background:var(--cc);flex-shrink:0;}
-  .czb-head em{font-style:normal;font-weight:600;font-size:10.5px;color:#6b6b75;margin-left:auto;padding-left:6px;white-space:nowrap;}
-  .czb-list{display:flex;flex-direction:column;gap:2px;}
-  .czb-item{font-size:11.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
-  .czb-item::before{content:'· ';color:#8a8a94;}
-  .czb-more{font-size:10.5px;color:#8a8a94;}
-  .cz-bubble.mood-worried{background:rgba(255,241,236,.96);}
-  .cz-bubble.mood-worried .czb-head em{color:#d0461f;}
-  .cz-bubble.mood-angry{z-index:2;max-width:220px;background:#ff3b30;color:#fff;border-color:#c81e14;
-    box-shadow:0 8px 26px rgba(255,59,48,.5);animation:czShake 1.6s ease-in-out infinite;}
-  .cz-bubble.mood-angry::after{border-color:#c81e14;}
-  .cz-bubble.mood-angry .czb-head{font-size:12.5px;}
-  .cz-bubble.mood-angry .czb-head i{background:#fff;}
-  .cz-bubble.mood-angry .czb-head em,.cz-bubble.mood-angry .czb-item::before,.cz-bubble.mood-angry .czb-more{color:rgba(255,255,255,.85);}
-  .cz-bubble.mood-angry .czb-item{font-size:12px;font-weight:600;}
-  @keyframes czShake{0%,80%,100%{margin-left:0;}84%{margin-left:-3px;}88%{margin-left:3px;}92%{margin-left:-2px;}96%{margin-left:2px;}}
-  @media(prefers-reduced-motion:reduce){ .cz-bubble.mood-angry{animation:none;} }
-  .city-slot-home .cz-bubble .czb-item:nth-child(n+2), .city-slot-home .cz-bubble .czb-more{display:none;}
-  @media(max-width:639px){ .cz-bubble{max-width:150px;} .cz-bubble .czb-item:nth-child(n+2), .cz-bubble .czb-more{display:none;} }
-  .cz-note{font-size:12px;color:var(--text-3);margin:-2px 0 4px;}
-  .cz-group{border:1px solid var(--border);border-left:3px solid var(--cc);border-radius:var(--r-md);padding:8px 10px 4px;margin-bottom:10px;}
-  .cz-group.mood-worried{border-left-color:#ff7a45;}
-  .cz-group.mood-angry{border-color:rgba(255,59,48,.45);border-left-color:var(--red);background:rgba(255,59,48,.07);}
-  .cz-group-head{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:2px;}
-  .cz-group-head i{width:8px;height:8px;border-radius:50%;background:var(--cc);flex-shrink:0;}
-  .cz-mood{font-size:11.5px;color:var(--text-3);font-weight:600;}
-  .cz-group.mood-worried .cz-mood{color:var(--orange);}
-  .cz-group.mood-angry .cz-mood{color:var(--red);}
-  .cz-days{margin-left:auto;font-size:11px;color:var(--text-3);}
-  .cz-dock-mood{font-size:12.5px;font-weight:600;color:var(--text-3);margin-bottom:6px;}
-  .cz-dock.mood-worried .cz-dock-mood{color:var(--orange);}
-  .cz-dock.mood-angry .cz-dock-mood{color:var(--red);}
-  .cz-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-3);
-    padding:7px 10px;margin:6px 0;border-radius:var(--r-sm);background:var(--glass);border:1px solid var(--border);}
-  .cz-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .city-inspect-text{font-size:14.5px;line-height:1.5;margin-bottom:8px;}
   .city-inspect-meta{font-size:12.5px;color:var(--text-3);margin-bottom:16px;}
 
@@ -601,19 +540,6 @@
       soc:{ label:"사회", teachers:["김현심"] }
     }}
   };
-
-  // 부서(카테고리) 라벨과 과목 라벨이 다를 때 같은 과목이 통계에서 둘로 갈라지는 것 방지.
-  // 예: 자율학습은 박스 라벨 '정보과학과', 수업 과제는 과목 라벨 '정보과학'으로 저장돼
-  // 아카이브 '과목별 현황'에서 별개 항목으로 잡혔음. 과목이 하나뿐인 부서는 부서 라벨을 과목 라벨로 통일.
-  const SUBJECT_CANON = (function(){
-    const m = {};
-    Object.keys(CATS).forEach(c=>{
-      const subs = Object.keys(CATS[c].subjects);
-      if(subs.length===1) m[CATS[c].label] = CATS[c].subjects[subs[0]].label;
-    });
-    return m;
-  })();
-  function canonSubject(s){ return SUBJECT_CANON[s] || s || '미분류'; }
 
   const TIMETABLE = {
     mon:[
@@ -782,7 +708,6 @@
 
   /* ============ 저장소 ============ */
   const STORAGE_KEY = 'organizer-data-v2';
-  const API_KEY_STORAGE_KEY = 'organizer-anthropic-key';
   const GITHUB_TOKEN_STORAGE_KEY = 'organizer-github-token';
   const STUDENT_NAME_KEY = 'organizer-student-name';
   const CLASSROOM_SYNC_API_URL = 'https://api.github.com/repos/jundaleee/dshs-organizer-data/contents/data/assignments-sync.json?ref=main';
@@ -806,10 +731,7 @@
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); }
     catch(e){ storageOK = false; render(); }
   }
-  function getApiKey(){ try{ return localStorage.getItem(API_KEY_STORAGE_KEY) || ''; }catch(e){ return ''; } }
-  function setApiKey(key){
-    try{ if(key) localStorage.setItem(API_KEY_STORAGE_KEY, key); else localStorage.removeItem(API_KEY_STORAGE_KEY); }catch(e){}
-  }
+
   function getGithubToken(){ try{ return localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || ''; }catch(e){ return ''; } }
   function setGithubToken(token){
     try{ if(token) localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token); else localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY); }catch(e){}
@@ -826,8 +748,8 @@
     activeSection:null,
     modal:null,
     asgSortMode:'due',
-    cityView:'main', cityInspectTarget:null, editingAssignment:null, editingTask:null,
-    ddayAddOpen:false, feedbackTargetId:null, feedbackSelectedRating:null,
+    cityView:'main', cityInspectTarget:null, editingAssignment:null,
+    ddayAddOpen:false,
     matSubject:null, matExpanded:false, noticeExpanded:false,
     data:buildSkeleton()
   };
@@ -870,16 +792,16 @@
 
   const NAV_ITEMS = [
     {view:'home', label:'홈', icon:'home', color:'var(--blue)'},
-    {view:'schedule', label:'시간표', icon:'schedule', color:'var(--purple)'},
     {view:'materials', label:'자료', icon:'materials', color:'var(--indigo)'},
+    {view:'schedule', label:'시간표', icon:'schedule', color:'var(--purple)'},
     {view:'city', label:'도시', icon:'city', color:'var(--teal)'}
   ];
 
   /* ============ 렌더 ============ */
-  // 홈(과제)→시간표→자료→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
+  // 홈(과제)→자료→시간표→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
   // 이어져서 그려진다(애플 홈페이지처럼). 실제 브라우저 스크롤만 쓰고, 지금 보고 있는
   // 섹션은 스크롤 위치를 직접 계산해서 판단한다(가짜로 탭을 갈아치우지 않음).
-  const SCROLL_CHAIN = ['home','schedule','materials','city'];
+  const SCROLL_CHAIN = ['home','materials','schedule','city'];
   const SCROLL_TRIGGER_LINE = 140; // 뷰포트 위에서 이 지점을 넘어간 섹션을 "지금 보는 중"으로 간주
   let lastRenderedView = null; // 같은 화면 안에서 다시 그릴 땐(체크박스 클릭 등) fade-in을 안 태우려고 추적
   let chainModeActive = false;
@@ -896,31 +818,11 @@
   /* 모달·대화창만 여닫는 경우엔 본문 일곱 섹션을 다시 그릴 이유가 없다.
      스크롤 체인이 생긴 뒤로 render() 한 번이 항상 전 섹션을 새로 만들어서(측정값 ~34ms,
      폰에선 그 몇 배) 설정·알림창을 여닫는 것마저 눈에 띄게 느려졌었다. */
-  function captureFeedbackDraft(){
-    const el = document.getElementById('feedbackNoteInput');
-    const dock = document.querySelector('.feedback-dock');
-    if(!el || !el.value) return null;
-    return {target: dock ? dock.dataset.target : '', text: el.value};
-  }
-  function restoreFeedbackDraft(draft){
-    if(!draft) return;
-    const el = document.getElementById('feedbackNoteInput');
-    const dock = document.querySelector('.feedback-dock');
-    if(!el || !dock) return;
-    if(dock.dataset.target !== draft.target) return;   // 다른 항목의 대화창이면 비워둔다
-    el.value = draft.text;
-  }
   function renderOverlaysOnly(){
-    const feedbackDraft = captureFeedbackDraft();
     document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
-    if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
-    restoreFeedbackDraft(feedbackDraft);
-    syncFeedbackSubmitState();
-    const apiKeyInput = document.getElementById('apiKeyInput');
-    if(apiKeyInput) apiKeyInput.value = getApiKey();
     const githubTokenInput = document.getElementById('githubTokenInput');
     if(githubTokenInput) githubTokenInput.value = getGithubToken();
     const nameInput = document.getElementById('studentNameInput');
@@ -967,22 +869,13 @@
       if(fadeEl) fadeEl.classList.remove('fade-in');
     }
 
-    // 후기 대화창은 화면을 안 막으므로, 답하는 도중에 다른 걸 클릭해서 리렌더가 나도
-    // 쓰던 글이 날아가면 안 된다 — 지우기 전에 초안을 챙겨뒀다가 다시 채워 넣는다.
-    // 단, 그 사이에 다른 항목을 완료해서 대상이 바뀌었으면 남의 설명이 딸려오면 안 되므로 버린다
-    const feedbackDraft = captureFeedbackDraft();
     document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
-    if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
-
-    restoreFeedbackDraft(feedbackDraft);
 
     applyA11yLabels();
 
-    const apiKeyInput = document.getElementById('apiKeyInput');
-    if(apiKeyInput) apiKeyInput.value = getApiKey();
     const githubTokenInput = document.getElementById('githubTokenInput');
     if(githubTokenInput) githubTokenInput.value = getGithubToken();
     const nameInput = document.getElementById('studentNameInput');
@@ -1045,8 +938,6 @@
       updateNavActiveClasses();
       // 홈 미리보기 ↔ 도시 섹션 사이를 넘나들 때만 캔버스를 다시 옮겨 끼운다(둘 다 슬롯을 가짐)
       if(best==='home' || best==='city' || prev==='home' || prev==='city') mountCity3D();
-      // 도시로 들어올 때마다 조용히 복습 생성 한 번 더 시도 (40분 간격이 과호출은 막음)
-      if(best==='city') maybeAutoGenerateRecall();
     }
     // 아직 3D 에셋을 안 받은 상태라면, 도시가 화면 근처까지 올라왔는지 계속 지켜보다가 그때 받는다
     if(CITY3D.phase==='idle') mountCity3D();
@@ -1117,9 +1008,6 @@
     return `<div class="notif-pop" role="dialog" aria-label="알림">
       <div class="notif-pop-head"><span>알림</span><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
       <div class="notif-pop-body">
-        ${lastCompletion?`<div class="notif-pop-sec">되돌리기</div>
-          <div class="empty" style="padding:0 0 6px;">"${escapeHtml(lastCompletion.text)}" 잘못 눌렀으면</div>
-          <button class="btn-outline" data-action="undoLastCompletion">마지막 완료 취소</button>`:''}
         <div class="notif-pop-sec">다가오는 일정</div>
         ${notesHtml}
       </div>
@@ -1320,7 +1208,7 @@
         <div class="asg-title">${a.link?`<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="row-link">${escapeHtml(a.title)} ${icon('external')}</a>`:escapeHtml(a.title)}</div>
         ${priorityRow}
       </div>
-      <div class="asg-due ${ddClass}"><span class="asg-date">${escapeHtml(fmtShortDate(a.dueDate))}</span>${ddLabel}</div>
+      <div class="asg-due ${ddClass}"><span class="asg-date">${escapeHtml(fmtShortDate(a.dueDate))}</span><span class="asg-dd">${ddLabel}</span></div>
       <button class="asg-del" title="수정" data-action="editAssignment" data-id="${a.id}">${icon('pencil')}</button>
       <button class="asg-del" title="삭제" data-action="deleteAssignment" data-id="${a.id}">${icon('trash')}</button>
     </div>`;
@@ -1334,41 +1222,6 @@
   }
 
 
-  // 할 일 인라인 수정 — 수업 과제 / 자율학습 / 망각의 시민이 같은 폼을 쓴다
-  function isEditingTask(kind, id, key, corner){
-    const e = state.editingTask;
-    return !!e && e.kind===kind && e.id===id
-        && (kind!=='teacher' || (e.key===key && e.corner===corner));
-  }
-  function taskEditRowHtml(o){
-    return `<div class="task-row task-editing">
-      <div class="task-edit-form">
-        <input type="text" class="add-input" id="taskEditText" data-role="taskEditText" value="${escapeHtml(o.text)}" placeholder="할 일 내용">
-        ${o.showBox ? `<select class="add-input" id="taskEditBox">
-            <option value="">과목 미지정</option>
-            ${BOXES.map(b=>`<option value="${b.key}" ${o.boxKey===b.key?'selected':''}>${escapeHtml(b.label)}</option>`).join('')}
-          </select>` : ''}
-        <div class="task-edit-line">
-          <button class="btn" ${o.saveAttrs}>저장</button>
-          <button class="btn-outline" data-action="cancelTaskEdit">취소</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  function recallRowHtml(t){
-    if(isEditingTask('recall', t.id)){
-      return taskEditRowHtml({text:t.text, saveAttrs:`data-action="saveTaskEdit" data-kind="recall" data-id="${t.id}"`});
-    }
-    return `<div class="task-row">
-      <button class="task-check" data-action="completeRecall" data-id="${t.id}" aria-label="완료">${icon('check')}</button>
-      <div class="task-body">
-        <div class="task-text">${escapeHtml(t.text)}</div>
-        ${(t.ratingHistory||[]).length ? `<div class="task-tag">다시 돌아온 복습 · ${t.ratingHistory.length}번째</div>` : ''}
-      </div>
-      <button class="task-del" title="수정" data-action="editTask" data-kind="recall" data-id="${t.id}">${icon('pencil')}</button>
-      <button class="task-del" title="필요 없음" data-action="deleteRecall" data-id="${t.id}">${icon('trash')}</button>
-    </div>`;
-  }
 
   /* ---- Assignments ---- */
   function fmtShortDate(iso){
@@ -1424,7 +1277,7 @@
 
     return `<div class="section home-asg">
       <div class="section-head"><div class="section-title">과제 ${sorted.length}개</div><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
-      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:syncHealthHtml()}
+      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:''}
       ${renderDdayTimeline(sorted)}
       <div class="asg-form">
         <input type="text" class="title" id="asgTitle" placeholder="과제명">
@@ -1504,46 +1357,13 @@
     }
     return `<div class="fade-in">
       <div class="page-head"><h1>자료</h1><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
-      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:syncHealthHtml()}
+      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:''}
       ${subjects.length?`<div class="corner-tabs mat-subj-tabs">${tabs}</div>`:''}
       ${body}
     </div>`;
   }
 
 
-  /* ============ 캘리브레이션 — archiveLog/recall 원자료에서 매번 다시 계산 ============ */
-  /* 캘리브레이션 — 자기평가가 실제와 얼마나 맞는지.
-     "잘 기억남/완벽했음"이라고 한 항목이 예정일에 다시 돌아왔을 때 "가물가물/기억 안 남"으로
-     떨어졌다면, 그건 그때 안다고 느꼈을 뿐 실제로는 안 붙어 있었다는 뜻(과신).
-     항목이 반복해서 돌아오는 구조가 생긴 뒤에야 계산할 수 있는 지표다. */
-  function computeCalibration(){
-    const CONFIDENT = {GOOD:1, EASY:1}, FAILED = {AGAIN:1, HARD:1};
-    let confidentThenFailed = 0, confidentWithFollowUp = 0;
-    const bySubject = {};
-    recallList().forEach(t=>{
-      const h = t.ratingHistory || [];
-      for(let i=0; i<h.length-1; i++){
-        if(!CONFIDENT[h[i].rating]) continue;
-        confidentWithFollowUp++;
-        const subj = canonSubject(t.subject);
-        bySubject[subj] = bySubject[subj] || {subject:subj, confident:0, slipped:0};
-        bySubject[subj].confident++;
-        if(FAILED[h[i+1].rating]){
-          confidentThenFailed++;
-          bySubject[subj].slipped++;
-        }
-      }
-    });
-    const subjects = Object.values(bySubject)
-      .filter(s=>s.confident>=3)          // 표본 3개 미만이면 판단 보류 — 원칙 4
-      .map(s=>({...s, rate: s.slipped/s.confident}))
-      .sort((a,b)=>b.rate-a.rate);
-    return {
-      confidentWithFollowUp, confidentThenFailed,
-      overconfidenceRate: confidentWithFollowUp>0 ? confidentThenFailed/confidentWithFollowUp : null,
-      subjects
-    };
-  }
   /* ---- 도시 (City, beta) ----
      새 데이터를 저장하지 않음 — 과제(assignments) 하나하나가 집 한 채. 완료하면 졸업 앨범으로 간다.
      예전 수업 과제(차)·자율학습(집) 완료 기록은 졸업 앨범에만 남아 있다. */
@@ -1613,17 +1433,6 @@
       const wk = mondayOf(new Date(it.completedAt)).getTime();
       add(wk, {vehicle:'house', kind:'personal', item:it, color:citySubjectColor({kind:'personal', item:it})});
     });
-    // 해결한 망각의 시민 — archiveLog(append-only)의 recall 완료 기록에서. 같은 항목을
-    // 여러 번 복습하면 매 회가 한 줄로 남는다(그날 그 복습을 했다는 기록).
-    (state.data.archiveLog||[]).forEach(e=>{
-      if(e.kind!=='recall') return;
-      const wk = mondayOf(new Date(e.ts)).getTime();
-      add(wk, {vehicle:'recall', kind:'recall',
-        item:{id:e.id, text:e.text, completedAt:e.ts},
-        subjectLabel: canonSubject(e.subject),
-        tagLabel: RECALL_TAGS[e.tag] || '회상',
-        color: boxColorForKey(e.subjectKey)});
-    });
     return Object.keys(groups).map(Number).sort((a,b)=>b-a)
       .map(wk=>({weekStart:wk, items:groups[wk].sort((a,b)=>(b.item.completedAt||0)-(a.item.completedAt||0))}));
   }
@@ -1637,10 +1446,11 @@
   // 3칸마다 한 줄이 도로 → 나머지 칸이 2x2 블록의 구획이 된다
   function isoRoadAxis(N){ const a=[]; for(let i=0;i<N;i++) if(i%3===2) a.push(i); return a; }
   function isoPlotAxis(N){ const a=[]; for(let i=0;i<N;i++) if(i%3!==2) a.push(i); return a; }
-  // 빈 건물을 안 채우니 집 수에 딱 맞게 시작해서 늘려간다 (넓은 빈 땅이 안 생기게)
+  // 과제 수에 딱 맞는 크기 — 1채면 1칸, 4채면 2×2, 9채면 3×3(도로 생김), 16·25…로 계속 커진다.
+  // 끝줄이 도로로 끝나는 N(3의 배수)은 건너뛴다 — 한쪽에만 도로가 붙은 어색한 모양이 됨
   function isoGridDim(houseCount){
-    let N = 6;
-    while(isoPlotAxis(N).length*isoPlotAxis(N).length < houseCount && N < 27) N += 3;
+    let N = 1;
+    while(isoPlotAxis(N).length*isoPlotAxis(N).length < houseCount && N < 90) N += (N%3===1 ? 1 : 2);
     return N;
   }
   const CITY_BUILDINGS = ['building-a','building-b','building-c','building-d','building-e','building-f',
@@ -1651,7 +1461,7 @@
   const CITY3D = {
     THREE:null, host:null, canvasWrap:null, tip:null, statusEl:null,
     renderer:null, scene:null, camera:null, controls:null, raycaster:null, pointer:null,
-    proto:{}, cityGroup:null, owned:[], cars:[], peds:[], walkers:[], hazards:[], beacons:[], bubbles:[], bubbleLayer:null,
+    proto:{}, cityGroup:null, owned:[], cars:[], peds:[], walkers:[], beacons:[],
     running:false, raf:0, last:0, sig:'', phase:'idle', err:'', hover:null, downAt:null
   };
 
@@ -1697,11 +1507,7 @@
   }
   function citySignature(){
     const cz = collectCityCitizens();
-    // 망각의 시민도 도시 구성의 일부 — 빼먹으면 복습 과제를 새로 뽑아도 씬이 안 바뀐다.
-    // smoke는 같은 단계 안에서도 날마다 짙어지는 연기 세기라 signature에 넣어야 갱신됨
-    return cz.map(c=>c.item.id+':'+c.stage+':'+c.smoke+':'+c.vehicle+':'+c.color).sort().join('|')
-      + '#' + pendingRecall().map(t=>t.id+':'+t.text.length).sort().join(',')
-      + '#m' + recallCitizens().map(c=>c.subject+':'+c.mood).join(',')
+    return cz.map(c=>c.item.id+':'+c.stage+':'+c.color).sort().join('|')
       + '#g' + cityGrowth().total;   // 완료가 하나 늘 때마다 녹지가 짙어지므로 씬을 다시 짓는다
   }
   function setCityStatus(msg){
@@ -1848,11 +1654,9 @@
     disposeCityGroup();
     const g = new T.Group();
     CITY3D.cityGroup = g; CITY3D.scene.add(g);
-    CITY3D.cars = []; CITY3D.peds = []; CITY3D.walkers = []; CITY3D.hazards = []; CITY3D.beacons = []; CITY3D.bubbles = [];
+    CITY3D.cars = []; CITY3D.peds = []; CITY3D.walkers = []; CITY3D.beacons = [];
 
-    const citizens = collectCityCitizens();
-    const cars = citizens.filter(c=>c.vehicle==='car');
-    const houses = citizens.filter(c=>c.vehicle==='house');
+    const houses = collectCityCitizens();
     const N = isoGridDim(houses.length);
     const half = (N-1)/2;
     const wx = i => (i-half)*CITY_TILE;
@@ -2050,24 +1854,29 @@
           if(pl){ fitMax(pl, CITY_TILE*0.3); pl.position.set(0.7, pl.position.y, -0.9); holder.add(pl); }
         }
       }
-      // 주민 — 무채색 톤으로 과목색 시민(할 일)과 구분, 자기 구획 주변을 어슬렁거림
-      if(residents < residentCap && hs % 3 === 1){
-        const ch = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
-        if(ch){
-          const rig = poseCharacter(ch);
-          fitH(ch, CITY_TILE*0.36);
-          recolor(ch, '#9aa3b2', 'tint', 0.4);
-          const ph = new T.Group();
-          ph.add(ch);
-          g.add(ph);
-          const home = new T.Vector3(wx(p.c), 0, wx(p.r));
-          ph.position.copy(home);
-          CITY3D.peds.push({obj:ph, rig, from:home.clone(), to:home.clone(),
-            t:0, dur:3 + (hs%40)/10, home, bob:(hs%628)/100, range:CITY_TILE*0.34});
-          residents++;
-        }
-      }
+      // 주민 — 병풍. 빈 구획 주변을 어슬렁거린다 (누를 수 없음)
+      if(residents < residentCap && hs % 3 === 1 && addResident(new T.Vector3(wx(p.c), 0, wx(p.r)), hs, CITY_TILE*0.34)) residents++;
     });
+    // 집으로 꽉 찬 작은 마을은 빈 구획이 없으니 땅 가장자리를 걷게 한다
+    if(N <= 2){
+      const edge = span/2 - CITY_TILE*0.25;
+      [[-1,-1],[1,0.3],[-0.2,1]].forEach(([fx,fz],i)=>{
+        addResident(new T.Vector3(fx*edge, 0, fz*edge), hashStr('edge'+i), CITY_TILE*0.18);
+      });
+    }
+    function addResident(home, hs, range){
+      const ch = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
+      if(!ch) return false;
+      const rig = poseCharacter(ch);
+      fitH(ch, CITY_TILE*0.36);
+      const ph = new T.Group();
+      ph.add(ch);
+      g.add(ph);
+      ph.position.copy(home);
+      CITY3D.peds.push({obj:ph, rig, from:home.clone(), to:home.clone(),
+        t:0, dur:3 + (hs%40)/10, home, bob:(hs%628)/100, range});
+      return true;
+    }
 
     /* 자동차 — 도로 한 줄을 편도로 끝까지 달린다. 도로 영역(맵) 밖으로 나가는 지점,
        즉 도로 양 끝에서는 차체·링·글로우가 스무스하게 투명해져서 터널 속으로 들어가듯
@@ -2078,88 +1887,49 @@
     const roads = [];
     roadIdxs.forEach((_,li)=>roads.push({axis:'z', li}));
     roadIdxs.forEach((_,li)=>roads.push({axis:'x', li}));
-    cars.forEach((cz, idx)=>{
+    // 병풍 자동차 — 도로 한 줄에 한두 대, 누를 수 없음. 도시가 커지면 도로가 늘어나 차도 늘어난다
+    const carCount = Math.min(40, Math.round(roads.length*1.5));
+    for(let idx=0; idx<carCount; idx++){
       const road = roads[idx % roads.length];
-      const hs = hashStr(cz.item.id+'car');
+      const hs = hashStr('car'+idx);
       const o = spawn(CITY_CARS[hs % CITY_CARS.length]);
-      if(!o) return;
-      const hex = cssVarHex(cz.color);
+      if(!o) continue;
       fit(o, CITY_TILE*0.86);
-      recolor(o, hex, 'tint', 0.62);
       const holder = new T.Group();
       holder.add(o);
-      const glow = addGlow(holder, hex, CITY_TILE*0.95);
-      const ring = addRing(holder, hex, CITY_TILE*0.42);
       g.add(holder);
-      pick(cz, holder);
-
       const dir = (hs%2) ? 1 : -1;
       const lane = roadLines[road.li] + dir*0.8;      // 우측통행
       const a = new T.Vector3(), b = new T.Vector3();
       if(road.axis==='z'){ a.set(lane,0,-span/2); b.set(lane,0,span/2); holder.rotation.y = 0; }
       else { a.set(-span/2,0,lane); b.set(span/2,0,lane); holder.rotation.y = Math.PI/2; }
       if(dir<0){ const t2=a.clone(); a.copy(b); b.copy(t2); holder.rotation.y += Math.PI; }
-
-      {
-        // 방치돼도 차는 계속 달린다 — 다만 색이 확 빠지고 크게 흐릿해져서 잊혀가는 게 보인다.
-        // 고장·연기·라바콘 없음.
-        fadeObject(o, cz.stage);
-        const rmul = FADE_RING_MUL[cz.stage] || 1;
-        if(glow) glow.material.opacity *= rmul;
-        if(ring) ring.material.opacity *= rmul;
-        const beacon = addBeacon(holder, hex, 2.2);
-        beacon.obj.material.opacity *= rmul; if(beacon.baseOpacity!=null) beacon.baseOpacity *= rmul;
-        // 차체·링·글로우 재질을 투명 처리 가능하게 만들어서 도로 양 끝에서 페이드시킨다
-        const fadeMats = [];
-        function collect(n){
-          if(!n.isMesh && !n.isSprite) return;
-          const arr = Array.isArray(n.material) ? n.material : [n.material];
-          arr.forEach(m=>{ m.transparent = true; fadeMats.push({mat:m, base:m.opacity}); });
-        }
-        [o, ring, glow].forEach(node=>{ if(node) node.traverse(collect); });
-        holder.position.copy(a);
-        // 도로 폭 0.6칸만큼을 도로 양 끝 '터널 구간'으로 삼는다 — 도시가 커도 항상 같은 물리적 길이
-        const fadeFrac = Math.min(0.1, (CITY_TILE*0.6)/span);
-        CITY3D.cars.push({obj:holder, a, b, p:(hs%100)/100, fadeMats, fadeFrac, hazard:null, beacon,
-                          speed:(cz.stage>=1 ? 0.008 : 0.014) + ((hs>>4)%12)/4000});
-      }
-    });
-
-    /* 망각의 시민 — 과목당 한 명. 급할수록 크고 붉어지고, 머리에서 김이 나며 씩씩대며 걷는다.
-       머리 위 말풍선(HTML 오버레이)은 매 프레임 머리 위치를 화면 좌표로 투영해서 따라다닌다. */
-    const walkRoads = roads.slice();
-    const MOOD_LOOK = {
-      calm:    {scale:1.0,  red:0,    speed:1,    stomp:1},
-      worried: {scale:1.3,  red:0.45, speed:0.85, stomp:1.4},
-      angry:   {scale:1.75, red:0.82, speed:0.6,  stomp:2.1}
-    };
-    recallCitizens().forEach((cz, i)=>{
-      const hs = hashStr(cz.subject+'rc');
-      const o = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
-      if(!o) return;
-      const look = MOOD_LOOK[cz.mood];
-      const subjHex = cssVarHex(cz.color);
-      const body = new T.Color(subjHex).lerp(new T.Color(RECALL_RED), look.red);
-      const hex = '#'+body.getHexString();
-      const rig = poseCharacter(o);
-      const h = CITY_TILE*0.42*look.scale;
-      fitH(o, h);
-      recolor(o, hex, 'tint', 0.6 + look.red*0.3);
-      // 조명 아래선 틴트만으로는 갈색으로 죽어서, 급한 시민은 스스로 붉게 달아오르게 한다
-      if(look.red) o.traverse(n=>{
+      // 도로 양 끝(터널 구간)에서 스무스하게 투명해졌다가 반대쪽에서 다시 나타나게
+      const fadeMats = [];
+      o.traverse(n=>{
         if(!n.isMesh) return;
-        (Array.isArray(n.material) ? n.material : [n.material]).forEach(m=>{
-          if(m && m.emissive) m.emissive.set(RECALL_RED).multiplyScalar(look.red*0.45);
-        });
+        const arr = Array.isArray(n.material) ? n.material : [n.material];
+        const out = arr.map(m=>{ const cm = m.clone(); CITY3D.owned.push(cm); cm.transparent = true; fadeMats.push({mat:cm, base:cm.opacity}); return cm; });
+        n.material = Array.isArray(n.material) ? out : out[0];
       });
-      const road = walkRoads[(hs + i) % walkRoads.length];
+      holder.position.copy(a);
+      const fadeFrac = Math.min(0.1, (CITY_TILE*0.6)/span);
+      CITY3D.cars.push({obj:holder, a, b, p:(hs%100)/100, fadeMats, fadeFrac, speed:0.012 + ((hs>>4)%12)/4000});
+    }
+
+    // 병풍 행인 — 도로 옆 인도를 따라 걷는다
+    const walkerCount = Math.min(24, roads.length);
+    for(let i=0; i<walkerCount; i++){
+      const hs = hashStr('walker'+i);
+      const o = spawn(CITY_CHARS[hs % CITY_CHARS.length]);
+      if(!o) continue;
+      const rig = poseCharacter(o);
+      fitH(o, CITY_TILE*0.36);
+      const road = roads[(hs + i) % roads.length];
       const side = (hs%2) ? 1 : -1;
       const walk = roadLines[road.li] + side*(CITY_TILE*0.42);
       const holder = new T.Group();
       holder.add(o);
-      addGlow(holder, hex, CITY_TILE*0.6*look.scale);
-      addRing(holder, hex, CITY_TILE*0.24*look.scale);
-      if(cz.mood!=='calm') addHazard(holder, 'smoke', h*0.92, RECALL_RED, cz.mood==='angry' ? 0.9 : 0.4);
       g.add(holder);
       const from = new T.Vector3(), to = new T.Vector3();
       if(road.axis==='z'){ from.set(walk,0,-span/2); to.set(walk,0,span/2); }
@@ -2167,41 +1937,10 @@
       if(side<0){ const t2=from.clone(); from.copy(to); to.copy(t2); }
       holder.position.copy(from);
       holder.rotation.y = Math.atan2(to.x-from.x, to.z-from.z);
-      pick({recallCitizen:cz}, holder);
       CITY3D.walkers.push({obj:holder, rig, a:from, b:to, p:((hs>>3)%100)/100,
-                           speed:(0.006 + ((hs>>5)%10)/6000)*look.speed, bob:Math.random()*6.28,
-                           stomp:look.stomp, mood:cz.mood, baseRotY:holder.rotation.y});
-      CITY3D.bubbles.push({obj:holder, headY:h*1.08, subject:cz.subject, mood:cz.mood});
-    });
-    renderCityBubbles();
-
-    // 연기는 그 항목의 과목 테마색으로 — 어느 과목을 방치하고 있는지 멀리서도 보이게
-    function addHazard(parent, type, baseY, hex, intensity){
-      // intensity(0~1) — 연기 단계에 갓 들어선 날은 옅게, 며칠 지날수록 짙게(점층적으로)
-      const iv = intensity==null ? 1 : Math.max(0.15, Math.min(1, intensity));
-      const isFire = type==='fire';
-      const rgb = isFire ? '255,120,25' : hexToRgbStr(hex);
-      const tex = makePuffTexture(rgb);
-      const group = new T.Group();
-      group.position.y = baseY;
-      parent.add(group);
-      const puffs = [];
-      const count = Math.max(4, Math.round((isFire ? 14 : 22) * iv));
-      for(let i=0;i<count;i++){
-        const m = new T.SpriteMaterial({map:tex, transparent:true, depthWrite:false,
-          blending: isFire ? T.AdditiveBlending : T.NormalBlending, opacity:0});
-        CITY3D.owned.push(m);
-        const s = new T.Sprite(m);
-        s.position.set((Math.random()-0.5)*0.5, 0, (Math.random()-0.5)*0.5);
-        s.raycast = ()=>{};   // 흘러다니는 연기가 클릭을 가로채면 조준이 안 됨
-        group.add(s); puffs.push(s);
-      }
-      const entry = {puffs, rise:isFire?2.0:5.2, speed:isFire?0.8:0.24,
-                     size:(isFire?1.3:2.6)*(0.55+0.45*iv), alpha:(isFire?0.5:0.34)*iv,
-                     drift:isFire?0.15:1.1, fadeMul:1};
-      CITY3D.hazards.push(entry);
-      return entry;
+                           speed:0.006 + ((hs>>5)%10)/6000, bob:(hs%628)/100});
     }
+
     // 테마색 바닥 링 — 글로우만으론 밝은 모델 위에서 묻혀서, 선명한 테두리를 하나 더 깐다
     function addRing(parent, hex, radius){
       const geo = new T.RingGeometry(radius*0.82, radius, 40);
@@ -2287,8 +2026,6 @@
       const f = c.fadeFrac;
       const fade = c.p < f ? c.p/f : (c.p > 1-f ? (1-c.p)/f : 1);
       c.fadeMats.forEach(e=>{ e.mat.opacity = e.base*fade; });
-      if(c.hazard) c.hazard.fadeMul = fade;
-      if(c.beacon) c.beacon.fadeMul = fade;
     });
     CITY3D.peds.forEach(p=>{
       p.t += dt;
@@ -2307,24 +2044,8 @@
       w.p += w.speed*dt;
       if(w.p > 1) w.p -= 1;
       w.obj.position.lerpVectors(w.a, w.b, w.p);
-      const st = w.stomp || 1;
-      w.obj.position.y = Math.abs(Math.sin(t*4*st + w.bob))*0.07*st;
-      // 화난 시민은 씩씩대며 좌우로 몸을 흔든다
-      if(w.mood==='angry') w.obj.rotation.y = w.baseRotY + Math.sin(t*9 + w.bob)*0.14;
-      stepRig(w.rig, t*4*st + w.bob);
-    });
-    placeCityBubbles();
-    CITY3D.hazards.forEach(h=>{
-      h.puffs.forEach((s,i)=>{
-        const ph = ((t*h.speed) + i/h.puffs.length) % 1;
-        s.position.y = ph*h.rise;
-        // 올라가면서 옆으로 퍼지게 — 안 그러면 빛기둥처럼 뭉쳐 보임
-        s.position.x = Math.sin(i*2.1 + ph*2.4)*h.drift*ph;
-        s.position.z = Math.cos(i*1.7 + ph*2.0)*h.drift*ph;
-        s.material.opacity = Math.sin(ph*Math.PI)*h.alpha*(h.fadeMul==null?1:h.fadeMul);
-        const sc = h.size*(0.4 + ph*1.1);
-        s.scale.set(sc, sc, 1);
-      });
+      w.obj.position.y = Math.abs(Math.sin(t*4 + w.bob))*0.07;
+      stepRig(w.rig, t*4 + w.bob);
     });
     CITY3D.beacons.forEach(b=>{
       b.obj.position.y = b.baseY + Math.sin(t*2 + b.phase)*0.16;
@@ -2378,14 +2099,6 @@
   }
   function showCityTip(cz, ev){
     if(!CITY3D.tip) return;
-    if(cz.recallCitizen){
-      const c = cz.recallCitizen;
-      CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(c.subject)} · 망각의 시민</div>`
-        + `<div class="ct-text">할 일 ${c.items.length}개 — 눌러서 하나씩 끝내기</div>`
-        + `<div class="ct-meta">${CITIZEN_MOOD_LABEL[c.mood]}${c.days?` · ${c.days}일째`:''}</div>`;
-      placeCityTip(ev);
-      return;
-    }
     CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(cz.subjectLabel)} · 과제</div>`
       + `<div class="ct-text">${escapeHtml(cz.item.text)}</div>`
       + `<div class="ct-meta">${escapeHtml(fmtShortDate(cz.asg.dueDate))} 마감 · ${asgDdayLabel(cz.dLeft)}</div>`;
@@ -2400,44 +2113,6 @@
     if(y + th > host.height - 6) y = ev.clientY - host.top - th - 14;
     CITY3D.tip.style.left = Math.max(6, x)+'px';
     CITY3D.tip.style.top = Math.max(6, y)+'px';
-  }
-  /* 말풍선 — 시민 머리 위에 늘 떠 있는 할 일 목록. 화난 시민일수록 앞에 그려진다. */
-  function cityBubbleHtml(c){
-    const shown = c.items.slice(0, RECALL_ITEMS_PER_SUBJECT);
-    const more = c.items.length - shown.length;
-    return `<button type="button" class="cz-bubble mood-${c.mood}" data-action="openCityInspect" data-kind="recallSubject" data-id="${escapeHtml(c.subject)}" style="--cc:${c.color};" aria-label="${escapeHtml(c.subject)} 망각의 시민 — 할 일 ${c.items.length}개">
-      <span class="czb-head"><i></i>${escapeHtml(c.subject)}<em>${CITIZEN_MOOD_LABEL[c.mood]}</em></span>
-      <span class="czb-list">${shown.map(t=>`<span class="czb-item">${escapeHtml(t.text)}</span>`).join('')}${more>0?`<span class="czb-more">+${more}개 더</span>`:''}</span>
-    </button>`;
-  }
-  function renderCityBubbles(){
-    const layer = CITY3D.bubbleLayer;
-    if(!layer) return;
-    const byName = {};
-    recallCitizens().forEach(c=>{ byName[c.subject] = c; });
-    layer.innerHTML = CITY3D.bubbles.map(b=>byName[b.subject] ? cityBubbleHtml(byName[b.subject]) : '').join('');
-    const els = layer.querySelectorAll('.cz-bubble');
-    CITY3D.bubbles.forEach((b, i)=>{ b.el = els[i] || null; });
-  }
-  function placeCityBubbles(){
-    if(!CITY3D.bubbles.length || !CITY3D.camera) return;
-    const T = CITY3D.THREE;
-    const cv = CITY3D.renderer.domElement;
-    const w = cv.clientWidth, h = cv.clientHeight;
-    const v = CITY3D._bubbleVec || (CITY3D._bubbleVec = new T.Vector3());
-    CITY3D.bubbles.forEach(b=>{
-      if(!b.el) return;
-      v.copy(b.obj.position); v.y += b.headY;
-      v.project(CITY3D.camera);
-      const off = v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1;
-      if(off){ b.el.style.visibility = 'hidden'; return; }
-      b.el.style.visibility = '';
-      // 가장자리 시민의 말풍선이 잘리지 않게 캔버스 안쪽으로 밀어 넣는다
-      if(!b.hw){ b.hw = b.el.offsetWidth/2; b.hh = b.el.offsetHeight; }
-      const x = Math.max(b.hw + 6, Math.min(w - b.hw - 6, (v.x*0.5 + 0.5)*w));
-      const y = Math.max(b.hh + 16, (-v.y*0.5 + 0.5)*h);
-      b.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
-    });
   }
   function hideCityTip(){ if(CITY3D.tip) CITY3D.tip.style.display = 'none'; }
 
@@ -2463,7 +2138,6 @@
       if(Math.abs(ev.clientX-d.x) > 4 || Math.abs(ev.clientY-d.y) > 4) return; // 드래그는 클릭 아님
       const cz = czUnderPointer(ev);
       if(!cz) return;
-      if(cz.recallCitizen){ openCityInspect('recallSubject', null, null, cz.recallCitizen.subject); return; }
       openCityInspect(cz.kind, cz.kind==='teacher'?cz.x.key:null, cz.corner||null, cz.item.id);
     });
   }
@@ -2489,7 +2163,6 @@
     const host = document.createElement('div');
     host.className = 'city3d';
     host.innerHTML = `<div class="city3d-canvas"></div>
-      <div class="city3d-bubbles"></div>
       <div class="city3d-tip"></div>
       <div class="city3d-status"></div>
       <button class="city3d-reset" type="button">기본 시점</button>
@@ -2498,7 +2171,6 @@
     CITY3D.host = host;
     CITY3D.canvasWrap = host.querySelector('.city3d-canvas');
     CITY3D.tip = host.querySelector('.city3d-tip');
-    CITY3D.bubbleLayer = host.querySelector('.city3d-bubbles');
     CITY3D.statusEl = host.querySelector('.city3d-status');
     hideCityTip();
     return host;
@@ -2553,43 +2225,20 @@
       <div class="city-growth-sub">${sub}</div>
     </div>`;
   }
-  function citizenGroupHtml(c){
-    return `<div class="cz-group mood-${c.mood}" style="--cc:${c.color};">
-      <div class="cz-group-head"><i></i><b>${escapeHtml(c.subject)}</b><span class="cz-mood">${CITIZEN_MOOD_LABEL[c.mood]}</span>${c.days?`<span class="cz-days">${c.days}일째</span>`:''}</div>
-      ${c.items.map(recallRowHtml).join('')}
-    </div>`;
-  }
   function renderCityPage(){
     if(state.cityView==='archive') return renderGraduationArchive();
     const citizens = collectCityCitizens();
     const graduating = collectGraduatingThisWeek();
-    const recalls = pendingRecall();
-    const rcz = recallCitizens();
-    // 복습 자동생성이 도는지/왜 안 도는지 항상 한 줄로 보여준다 (버튼 대신 상태 readout)
-    const ago = recallGen.at ? Math.max(0, Math.round((Date.now()-recallGen.at)/60000)) : null;
-    const genLine = recallGen.at
-      ? `자동생성 · ${ago===0?'방금':ago+'분 전'} · ${recallGen.outcome}`
-      : (getApiKey() ? '자동생성 · 아직 안 돌았어 (뭐 하나 완료하거나 잠시 뒤)' : '자동생성 · API 키 없음');
-    const recallHtml = rcz.length===0
-      ? `<div class="empty" style="padding:4px 0;">지금은 잊히는 중인 과목이 없어. 기억이 흐려질 때쯤 그 과목 시민이 나타나.</div>`
-      : rcz.map(citizenGroupHtml).join('');
     return `<div class="fade-in">
       <div class="page-head"><h1>도시</h1><button class="iconbtn" data-action="goCityArchive">${icon('external')} 졸업 앨범</button></div>
       ${renderCityGrowthBar()}
-      <div class="section">
-        <div class="section-head"><div class="section-title">망각의 시민 ${rcz.length}명</div></div>
-        <div class="cz-note">과목마다 한 명, 잊히기 직전에만 나타나. 크고 붉을수록 급한 과목이야. 최대 ${RECALL_SUBJECT_CEILING}명.</div>
-        <div class="empty" style="padding:0 0 8px;font-size:11px;">${escapeHtml(genLine)}</div>
-        ${recallHtml}
-        ${recallUndoHtml()}
-      </div>
       <div class="city-legend">
         <span><i class="cl-dot cl-house"></i>집 = 과제</span>
         <span><i class="cl-dot cl-fade"></i>흐릿한 집 = 마감이 지난 과제</span>
       </div>
       ${graduating.length>0?`<div class="city-graduating">🎓 이번 주 졸업 예정 ${graduating.length}명 — 다음 주 월요일에 졸업 앨범으로 넘어가</div>`:''}
       <div id="city3dSlot" class="city-slot-full"></div>
-      ${(citizens.length===0 && recalls.length===0)?`<div class="empty">아직 집이 없어 — 홈에서 과제를 추가하면 도시에 집이 세워져.</div>`:''}
+      ${citizens.length===0?`<div class="empty">아직 집이 없어 — 홈에서 과제를 추가하면 도시에 집이 세워져.</div>`:''}
     </div>`;
   }
   function findCityItem(target){
@@ -2598,29 +2247,6 @@
     return a && !a.done ? asgCityEntry(a) : null;
   }
   function renderCityInspectModal(){
-    const tgt = state.cityInspectTarget;
-    if(tgt && (tgt.kind==='recall' || tgt.kind==='recallSubject')){
-      let subj = tgt.id;
-      if(tgt.kind==='recall'){ const rt = recallList().find(x=>x.id===tgt.id); if(!rt) return ''; subj = recallSubjectKey(rt); }
-      const c = recallCitizens().find(x=>x.subject===subj);
-      if(!c) return '';
-      const req = c.items.find(t=>t.fromRequest);
-      const rows = c.items.map(t=>`<div class="task-row">
-          <button class="task-check" data-action="completeRecall" data-id="${t.id}" aria-label="완료">${icon('check')}</button>
-          <div class="task-body"><div class="task-text">${escapeHtml(t.text)}</div></div>
-          <button class="task-del" title="필요 없음" aria-label="필요 없음" data-action="deleteRecall" data-id="${t.id}">${icon('trash')}</button>
-        </div>`).join('');
-      return `<div class="feedback-dock cz-dock mood-${c.mood}" role="dialog" aria-label="${escapeHtml(c.subject)} 망각의 시민" style="--cc:${c.color};">
-        <div class="feedback-dock-head"><b>${escapeHtml(c.subject)} 망각의 시민</b><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
-        <div class="feedback-dock-body">
-          <div class="cz-dock-mood">${CITIZEN_MOOD_LABEL[c.mood]}${c.days?` · ${c.days}일째 기다리는 중`:''}</div>
-          ${rows}
-          ${recallUndoHtml()}
-          ${req ? `<div class="from-req">${icon('sparkle')} 네가 후기에 남긴 "${escapeHtml(req.fromRequest)}" 를 반영했어</div>` : ''}
-          <div class="city-inspect-meta" style="margin-top:10px;">하나 끝낼 때마다 얼마나 기억났는지 물어봐 — 그걸로 다음에 언제 다시 나타날지 정해져. 다 끝내면 이 시민은 사라져.</div>
-        </div>
-      </div>`;
-    }
     const entry = findCityItem(state.cityInspectTarget);
     if(!entry) return '';
     const a = entry.asg;
@@ -2643,18 +2269,14 @@
           ? `${entry.subjectLabel} · 과제`
           : entry.kind==='teacher'
           ? `${entry.x.subjLabel} · ${entry.x.teacher}`
-          : entry.kind==='recall'
-            ? `${entry.subjectLabel} · ${entry.tagLabel}`
             : (entry.item.boxKey && BOX_KEYS.has(entry.item.boxKey) ? BOXES.find(b=>b.key===entry.item.boxKey).label : '미분류');
         // 잘못 졸업 처리된 항목을 지울 수 있게 — 기존 영구삭제 액션을 그대로 재사용
         const del = entry.kind==='assignment'
           ? `data-action="deleteAssignment" data-id="${entry.item.id}"`
           : entry.kind==='teacher'
           ? `data-action="deletePermanent" data-key="${entry.x.key}" data-id="${entry.item.id}"`
-          : entry.kind==='recall'
-            ? `data-action="deleteArchiveEntry" data-id="${entry.item.id}"`
             : `data-action="deletePersonalPermanent" data-id="${entry.item.id}"`;
-        const ic = entry.kind==='recall' ? 'sparkle' : (entry.vehicle==='car' ? 'car' : 'house');
+        const ic = entry.vehicle==='car' ? 'car' : 'house';
         return `<div class="city-grad-row">
           <span class="city-grad-icon" style="--fc:${entry.color};">${icon(ic)}</span>
           <div class="city-grad-body"><div class="city-grad-tag">${escapeHtml(tag)}</div><div class="city-grad-text">${escapeHtml(entry.item.text)}</div></div>
@@ -2742,17 +2364,6 @@
           </div>
 
           <div class="settings-group">
-            <h3>Claude API 키</h3>
-            <div class="desc">오직 <b>망각의 시민 생성</b> 기능에서만 쓰여. 이 브라우저에서 api.anthropic.com으로 직접 요청을 보낼 때만 사용되고, 그 외 어디에도 전송되지 않아. console.anthropic.com에서 발급받아줘. 이 브라우저에만 저장되고 내보내기 백업에는 포함되지 않아.</div>
-            <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
-            <div class="settings-actions">
-              <button class="btn-outline" data-action="saveApiKey">저장</button>
-              <button class="btn-outline" data-action="clearApiKey">삭제</button>
-              <span class="settings-status">${settingsStatus}</span>
-            </div>
-          </div>
-
-          <div class="settings-group">
             <h3>GitHub 동기화 토큰</h3>
             <div class="desc">오직 <b>과제 탭의 "Classroom 동기화"</b> 기능에서만 쓰여. 비공개 저장소의 동기화 파일(data/assignments-sync.json)을 읽어올 때만 사용돼. github.com/settings/personal-access-tokens/new 에서 dshs-organizer-data 저장소 하나만, Contents: Read-only 권한으로 발급받아줘.</div>
             <input type="password" id="githubTokenInput" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
@@ -2784,97 +2395,9 @@
 
   /* ============ 유틸 ============ */
   function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-  function fmtDate(ts){ const d=new Date(ts); return `${d.getMonth()+1}/${d.getDate()}`; }
-  // 모델이 코드펜스를 두르거나 앞뒤에 설명을 붙여도 JSON 배열만 뽑아낸다.
-  // 파싱 실패는 null 로 돌려서, 호출한 쪽이 "왜 실패했는지"를 사용자에게 보여줄 수 있게 함.
-  function modelText(data){
-    return ((data && data.content) || [])
-      .filter(b => !b.type || b.type === 'text')
-      .map(b => b.text || '').join('').trim();
-  }
-  // fetch가 아예 서버에 못 닿은 경우("Failed to fetch" 류)와 서버가 에러를 돌려준 경우를 구분한다.
-  // 전자는 API 키 문제가 아니라 네트워크·차단 문제이므로 엉뚱한 안내를 하지 않는다.
-  function describeApiError(err){
-    const msg = (err && err.message) || '';
-    const blocked = (err && err.name === 'TypeError') || /failed to fetch|networkerror|load failed|network request failed/i.test(msg);
-    if(blocked){
-      return '요청이 api.anthropic.com에 닿지 못했어 — 인터넷 연결, 또는 광고·개인정보 차단 확장/회사망이 요청을 막고 있는지 확인해줘. (API 키 문제는 아냐)';
-    }
-    if(/x-api-key|authentication|invalid.*key|401|403/i.test(msg)){
-      return `API 키가 거부됐어 — 설정에서 키를 다시 확인해줘. (${msg})`;
-    }
-    return msg || '알 수 없는 오류';
-  }
-  function parseModelJsonArray(raw){
-    if(!raw) return null;
-    const s = raw.trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();
-    try{
-      const v = JSON.parse(s);
-      if(Array.isArray(v)) return v;
-      // 항목이 하나뿐일 때 모델이 배열로 안 감싸고 객체 하나만 줄 때가 있다
-      if(v && typeof v === 'object' && !Array.isArray(v)) return [v];
-    }catch(e){}
-    const i = s.indexOf('[');
-    const j = s.lastIndexOf(']');
-    if(i >= 0 && j > i){
-      try{ const v = JSON.parse(s.slice(i, j+1)); if(Array.isArray(v)) return v; }catch(e){}
-    }
-    // 대괄호가 없거나(프로즈 + 객체 나열), 배열이 안 닫혔거나, 항목 하나가 깨진 경우 —
-    // 최상위 {...} 객체 단위로 하나씩 파싱을 시도해서 살릴 수 있는 만큼 살린다.
-    const slice = i >= 0 ? s.slice(i + 1, j > i ? j : s.length) : s;
-    const recovered = recoverJsonObjects(slice);
-    return recovered.length > 0 ? recovered : null;
-  }
-  // 문자열 리터럴 안의 중괄호/따옴표는 건너뛰면서 최상위 { ... } 객체의 경계만 찾아
-  // 하나씩 개별적으로 JSON.parse를 시도한다. 깨진 객체 하나는 조용히 건너뛴다.
-  function recoverJsonObjects(s){
-    const out = [];
-    let depth = 0, start = -1, inStr = false, esc = false;
-    for(let k=0; k<s.length; k++){
-      const c = s[k];
-      if(inStr){
-        if(esc) esc = false;
-        else if(c==='\\') esc = true;
-        else if(c==='"') inStr = false;
-        continue;
-      }
-      if(c==='"'){ inStr = true; continue; }
-      if(c==='{'){ if(depth===0) start = k; depth++; }
-      else if(c==='}'){
-        depth--;
-        if(depth===0 && start>=0){
-          try{ out.push(JSON.parse(s.slice(start, k+1))); }catch(e){}
-          start = -1;
-        }
-      }
-    }
-    return out;
-  }
-
-  /* ============ 액션: 항목 수정 / 졸업 앨범 기록 삭제 ============ */
-  function saveTaskEdit(kind, key, corner, id){
-    const t = document.getElementById('taskEditText');
-    const text = t ? t.value.trim() : '';
-    if(!text) return;                       // 빈 내용으로는 저장 안 함
-    if(kind==='teacher'){
-      const td = getTD(key); if(!td) return;
-      const it = (td[corner]||[]).find(x=>x.id===id); if(!it) return;
-      it.text = text;
-    } else if(kind==='personal'){
-      const it = (state.data.personal?.tasks||[]).find(x=>x.id===id); if(!it) return;
-      it.text = text;
-      const bs = document.getElementById('taskEditBox');
-      if(bs) it.boxKey = BOX_KEYS.has(bs.value) ? bs.value : null;
-    } else if(kind==='recall'){
-      const it = recallList().find(x=>x.id===id); if(!it) return;
-      it.text = text;
-    } else return;
-    state.editingTask = null;
-    persist(); render();
-  }
 
 
-
+  /* ============ 액션: 졸업 앨범 기록 삭제 ============ */
   function deletePermanent(key, id){
     const td = getTD(key);
     td.completed = td.completed.filter(i=>i.id!==id);
@@ -2904,7 +2427,7 @@
     state.editingAssignment = null;
     persist(); render();
   }
-  // 과제 완료도 archiveLog에 남긴다 — 도시 녹지 성장과 망각의 시민 생성이 이 기록으로 돈다
+  // 과제 완료도 archiveLog에 남긴다 — 도시 녹지 성장이 이 기록으로 돈다
   function toggleAssignment(id){
     const a = state.data.assignments.find(x=>x.id===id); if(!a) return;
     a.done = !a.done;
@@ -2918,7 +2441,6 @@
       state.data.archiveLog = (state.data.archiveLog||[]).filter(e=>!(e.kind==='assignment' && e.id===a.id));
     }
     persist(); render();
-    if(a.done) maybeAutoGenerateRecall();
   }
   function deleteAssignment(id){
     state.data.assignments = state.data.assignments.filter(x=>x.id!==id);
@@ -2926,37 +2448,9 @@
   }
 
   /* ============ 액션: 설정 ============ */
-  let settingsStatus = '', githubTokenStatus = '', syncStatus = '', recallStatus = '';
-  // 완료 하나를 실수로 잘못 눌렀을 때 되돌릴 수 있도록 가장 최근 완료 한 건만 기억해둔다
-  // (여러 단계 실행취소는 지원 안 함 — 알림 벨에서 "마지막 완료 취소"로 노출됨)
-  let lastCompletion = null;
+  let githubTokenStatus = '', syncStatus = '';
   // Classroom 동기화 상태 — 자동 동기화가 조용히 실패하는 걸 막기 위해 수동/자동 구분 없이 항상 기록
-  let lastSyncCheckedAt = null; // Apps Script가 마지막으로 Gmail을 확인해서 파일을 쓴 시각 (upstream, payload.lastCheckedAt)
   let lastSyncError = ''; // 클라이언트의 가장 최근 fetch 시도가 실패한 이유 (성공하면 비움)
-  function syncHealthHtml(){
-    if(!getGithubToken()){
-      return `<div class="sync-health">Classroom 자동 동기화가 꺼져 있어 — 설정에서 GitHub 토큰을 등록하면 켜져.</div>`;
-    }
-    if(!lastSyncCheckedAt){
-      return lastSyncError
-        ? `<div class="sync-health warn">Classroom 동기화 확인 실패 — ${escapeHtml(lastSyncError)}</div>`
-        : `<div class="sync-health">아직 Classroom 동기화 확인 전이야.</div>`;
-    }
-    const hrs = (Date.now() - new Date(lastSyncCheckedAt).getTime())/3600000;
-    const label = hrs<1 ? '방금' : hrs<24 ? `${Math.round(hrs)}시간 전` : `${Math.floor(hrs/24)}일 전`;
-    const stale = hrs>24;
-    return `<div class="sync-health ${stale||lastSyncError?'warn':''}">
-      마지막 Classroom 확인: ${label}${stale?' — 24시간 넘게 새 내용이 없어. Apps Script 트리거나 GitHub 토큰이 살아있는지 확인해봐.':''}
-      ${lastSyncError?` · 방금 시도 실패: ${escapeHtml(lastSyncError)}`:''}
-    </div>`;
-  }
-  function saveApiKey(){
-    const input = document.getElementById('apiKeyInput');
-    const val = input ? input.value.trim() : '';
-    if(!val){ settingsStatus = '키를 입력해줘.'; render(); return; }
-    setApiKey(val); settingsStatus = '저장했어.'; render();
-  }
-  function clearApiKey(){ setApiKey(''); settingsStatus = '삭제했어.'; render(); }
   // 저장 즉시 실제로 연결이 되는지 테스트해서 바로 알려줌 (과제 탭까지 안 가도 됨)
   async function testGithubToken(){
     const token = getGithubToken();
@@ -3014,335 +2508,13 @@
     dismissFeedbackDock(()=>{ state.modal=null; state.cityInspectTarget=null; toggleAssignment(entry.asg.id); });
   }
 
-  /* ============ 망각의 시민 — 완료 이력 기반 자동 복습 과제 ============
-     끝낸 과제를 그냥 흘려보내지 않고, 기억이 흐려질 때쯤 가장 짧게 확인할 수 있는
-     복습 행동 하나를 만들어 도시에 시민으로 세운다. 많이 만드는 게 목적이 아니라
-     "지금 이걸 안 하면 잊는다" 싶은 것만 골라내는 게 목적. */
-  const RECALL_TAGS = {RECALL:'회상', APPLICATION:'적용', TRANSFER:'전이',
-                       ERROR_CORRECTION:'오답 교정', CONNECTION:'개념 연결'};
-  function recallList(){ return (state.data.recall && state.data.recall.tasks) || []; }
-  function pendingRecall(){ return recallList().filter(t=>!t.done); }
-
-  /* ---- 과목당 한 명 ----
-     복습 항목은 여전히 하나씩 저장·간격반복되지만, 도시에는 과목별로 묶여 시민 한 명이 된다.
-     예전엔 항목 하나 = 시민 하나라 30명까지 불어나서 아무도 안 보게 됐다. */
-  const RECALL_SUBJECT_CEILING = 4;    // 동시에 돌아다니는 시민(과목) 수 상한 — 넘으면 새로 안 만든다
-  const RECALL_ITEMS_PER_SUBJECT = 3;  // 한 시민이 말풍선에 들고 다니는 할 일 수
-  const RECALL_RED = '#ff3b30';
-  function recallSubjectKey(t){ return canonSubject(String(t.subject||'').trim()); }
-  // 0~1. 방치 기간 + 간격반복으로 "예정일이 돼서 돌아온" 항목(=실제 망각 시점) + 지난번 자기평가가 약했는지
-  function citizenUrgency(items){
-    const now = Date.now();
-    let s = 0;
-    const maxAge = Math.max(0, ...items.map(t=>(now-(t.createdAt||now))/86400000));
-    s += Math.min(0.4, maxAge*0.08);
-    items.forEach(t=>{
-      const h = t.ratingHistory || [];
-      const last = h.length ? h[h.length-1].rating : null;
-      if(last==='AGAIN') s += 0.35;
-      else if(last==='HARD') s += 0.22;
-      else if(h.length) s += 0.12;
-      if(typeof t.riskAtCreate === 'number') s += t.riskAtCreate*0.3;
-    });
-    if(items.some(t=>t.urgent)) s += 0.3;
-    return Math.max(0, Math.min(1, s));
-  }
-  function citizenMood(u){ return u>=0.6 ? 'angry' : (u>=0.3 ? 'worried' : 'calm'); }
-  const CITIZEN_MOOD_LABEL = {angry:'지금 안 하면 잊어!', worried:'슬슬 흐려지는 중', calm:'가볍게 한 번'};
-  function recallCitizens(){
-    const groups = {};
-    pendingRecall().forEach(t=>{
-      const k = recallSubjectKey(t);
-      const g = groups[k] = groups[k] || {subject:k, boxKey:null, items:[]};
-      g.items.push(t);
-      if(!g.boxKey && BOX_KEYS.has(t.boxKey)) g.boxKey = t.boxKey;
-    });
-    return Object.values(groups).map(g=>{
-      // 간격반복으로 돌아온 것 → 오래 방치된 것 순
-      g.items.sort((a,b)=>((b.ratingHistory||[]).length>0) - ((a.ratingHistory||[]).length>0) || (a.createdAt||0)-(b.createdAt||0));
-      g.urgency = citizenUrgency(g.items);
-      g.mood = citizenMood(g.urgency);
-      g.days = daysAgo(Math.min(...g.items.map(t=>t.createdAt||Date.now())));
-      g.color = g.boxKey ? boxColorForKey(g.boxKey) : 'var(--text-3)';
-      return g;
-    }).sort((a,b)=>b.urgency-a.urgency);
-  }
-  // 예전 방식으로 과목마다 잔뜩 쌓인 걸 정리 — 간격반복으로 돌아온 항목(복습 이력 있음)은 전부 남기고,
-  // 한 번도 안 본 새 항목만 과목당 상한/전체 과목 상한에 맞춰 덜어낸다. 앱 열 때마다 돌려도 안전.
-  function consolidateRecallCitizens(){
-    if(!state.data.recall || !state.data.recall.tasks) return;
-    const drop = new Set();
-    const cz = recallCitizens();
-    cz.forEach((c, rank)=>{
-      const fresh = c.items.filter(t=>!(t.ratingHistory||[]).length).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-      const revived = c.items.length - fresh.length;
-      const keep = rank < RECALL_SUBJECT_CEILING ? Math.max(0, RECALL_ITEMS_PER_SUBJECT - revived) : 0;
-      fresh.slice(keep).forEach(t=>drop.add(t.id));
-    });
-    if(!drop.size) return;
-    state.data.recall.tasks = state.data.recall.tasks.filter(t=>!drop.has(t.id));
-    persist();
-  }
-  /* 과목별 "지금 잊히는 중인가" — 마지막으로 만진 뒤 지난 날수와 공부한 횟수·자기평가로
-     기억 유지율을 대충 추정한다(지수 망각곡선). 유지율이 떨어진 과목만 새 시민 후보가 된다. */
-  const RECALL_RETENTION_THRESHOLD = 0.7;
-  function forgettingCandidates(){
-    const cut = Date.now() - 30*86400000;
-    const by = {};
-    (state.data.archiveLog||[]).forEach(e=>{
-      if(!e.ts || e.ts < cut || !e.text) return;
-      const subj = canonSubject(String(e.subject||'').trim());
-      if(subj==='수학' || subj==='미분류' || e.subjectKey==='math') return;
-      const s = by[subj] = by[subj] || {subject:subj, boxKey:null, last:0, count:0, weak:0};
-      s.last = Math.max(s.last, e.ts); s.count++;
-      if(e.rating==='AGAIN' || e.rating==='HARD') s.weak++;
-      if(!s.boxKey && BOX_KEYS.has(e.subjectKey)) s.boxKey = e.subjectKey;
-    });
-    const busy = new Set(recallCitizens().map(c=>c.subject));
-    return Object.values(by).filter(s=>!busy.has(s.subject)).map(s=>{
-      const days = (Date.now()-s.last)/86400000;
-      const stability = 2 * (1 + Math.min(s.count, 8)*0.5) * (s.weak ? 0.6 : 1);
-      s.days = Math.floor(days);
-      s.retention = Math.exp(-days/stability);
-      return s;
-    }).filter(s=>s.days>=1 && s.retention < RECALL_RETENTION_THRESHOLD)
-      .sort((a,b)=>a.retention-b.retention);
-  }
-
-  /* ============ 간격 반복 스케줄러 (SM-2 계열) ============
-     "언제 다시 볼지"는 여기서 수식으로 정하고, "무엇을 물어볼지"만 Claude가 만든다.
-     예전엔 하루 한 번 통째로 새로 생성하는 고정 간격이라, 유독 안 외워지는 개념과
-     이미 확실히 아는 개념이 똑같은 빈도로 돌아왔다 — 개인차가 전혀 반영되지 않았음.
-     각 복습 항목은 완료돼도 사라지지 않고 dueAt이 되면 도시로 다시 돌아온다. */
-  const SR_EASE_DEFAULT = 2.3, SR_EASE_MIN = 1.3, SR_EASE_MAX = 2.8;
-  const SR_INTERVAL_MAX = 180;      // 반년 넘게는 안 미룸
-  function scheduleNextReview(item, rating){
-    const ease0 = typeof item.ease === 'number' ? item.ease : SR_EASE_DEFAULT;
-    const iv0 = typeof item.interval === 'number' ? item.interval : 0;
-    const reps = item.srReps || 0;
-    let ease = ease0, iv;
-    if(rating==='AGAIN'){        // 다시 처음부터 — 반나절 뒤 재도전
-      ease = ease0 - 0.20; iv = 0.5; item.srReps = 0;
-    } else if(rating==='HARD'){  // 겨우 떠올림 — 간격을 거의 안 늘림
-      ease = ease0 - 0.15; iv = iv0 > 0 ? iv0 * 1.2 : 1; item.srReps = reps + 1;
-    } else if(rating==='EASY'){  // 완벽 — 크게 건너뜀
-      ease = Math.min(SR_EASE_MAX, ease0 + 0.15);
-      iv = iv0 > 0 ? iv0 * ease * 1.3 : 4; item.srReps = reps + 1;
-    } else {                     // GOOD(기본) — 표준 SM-2 곡선
-      iv = iv0 > 0 ? iv0 * ease0 : (reps === 0 ? 1 : 3); item.srReps = reps + 1;
-    }
-    ease = Math.min(SR_EASE_MAX, Math.max(SR_EASE_MIN, ease));
-    iv = Math.min(SR_INTERVAL_MAX, Math.max(0.5, iv));
-    item.ease = Math.round(ease * 100) / 100;
-    item.interval = Math.round(iv * 10) / 10;
-    item.dueAt = Date.now() + item.interval * 86400000;
-    // 캘리브레이션(자기평가 vs 실제)을 나중에 계산하려면 등급 이력이 남아 있어야 함
-    (item.ratingHistory = item.ratingHistory || []).push({at: Date.now(), rating});
-    return item;
-  }
-  // 예정일이 된 복습 항목을 다시 도시로 불러온다 (앱을 열 때마다 확인)
-  function reviveDueRecall(){
-    const t = Date.now();
-    let revived = 0;
-    recallList().forEach(item=>{
-      if(item.done && item.dueAt && item.dueAt <= t){
-        item.done = false;
-        delete item.completedAt;
-        item.createdAt = t;   // 도시에서의 방치 일수는 "다시 돌아온 시점"부터 셈
-        revived++;
-      }
-    });
-    if(revived) persist();
-    return revived;
-  }
-  function dueRecallCount(){
-    const t = Date.now();
-    return recallList().filter(i=>i.done && i.dueAt && i.dueAt <= t).length;
-  }
-  // 수학은 망각의 시민을 만들지 않기로 했으니, 아직 안 끝낸 수학 복습 항목은 정리한다.
-  // (완료된 항목은 캘리브레이션 이력이라 그대로 둔다)
-  function pruneMathRecall(){
-    if(!state.data.recall || !state.data.recall.tasks) return;
-    const before = state.data.recall.tasks.length;
-    state.data.recall.tasks = state.data.recall.tasks.filter(t=>
-      t.done || !(t.boxKey === 'math' || canonSubject(t.subject) === '수학'));
-    if(state.data.recall.tasks.length !== before) persist();
-  }
-
-  /* ============ 완료 피드백 — 끝낸 것마다 얼마나 잘 기억났는지/어떻게 끝냈는지 물어봄 ============
-     체크만으로는 "제대로 끝냈는지 대충 끝냈는지"가 구분이 안 돼서, 완료 직후 짧은 대화창을
-     띄워 자기 평가를 받는다. 이 값들이 다음 망각의 시민 생성에 그대로 들어간다. */
-  const RECALL_RATINGS = {AGAIN:'거의 기억 안 남', HARD:'가물가물했음', GOOD:'잘 기억남', EASY:'완벽했음'};
   /* ============ 아카이브 로그 — append-only 원자료 ============
-     완료 즉시 한 줄 기록하고, 이후 이 항목 자체를 지우거나 다른 배열에서 옮겨도(졸업 앨범
-     정리 등) 이 로그는 절대 건드리지 않는다. 요약(도시 성장, 캘리브레이션, 망각의 시민 생성 이력)은 전부
-     이 원자료에서 매번 다시 계산하지, 별도로 저장해두지 않는다. */
+     과제를 끝낼 때마다 한 줄씩 쌓인다. 도시 녹지 성장은 이 로그 길이로 계산한다. */
   function logArchiveEvent(entry){
     state.data.archiveLog = state.data.archiveLog || [];
     state.data.archiveLog.push(entry);
   }
-  // 완료 항목은 선생님별/개인/망각의 시민, 세 군데 중 하나에 흩어져 있어서 id로 다 뒤져서 찾는다.
-  // 반환하는 건 배열 안의 실제 객체 참조라, 여기 속성을 바로 고쳐도 state에 반영됨(persist만 해주면 됨).
-  function findAnyCompletedItem(id){
-    for(const x of TEACHER_LIST){
-      const it = (getTD(x.key).completed||[]).find(i=>i.id===id);
-      if(it) return it;
-    }
-    const p = (state.data.personal?.completed||[]).find(i=>i.id===id);
-    if(p) return p;
-    return recallList().find(i=>i.id===id) || null;
-  }
-  // 완료 직후 자동으로 열림 — completeItem/completePersonalTask/completeRecall 끝에서 호출됨
-  function openCompletionFeedback(id){
-    // 화면을 막지 않는 별도 대화창이라 state.modal에 얹지 않는다 — 설정·알림창을 열어도
-    // 후기 대화창은 그대로 떠 있어야 한다(예전엔 다른 모달을 열면 통째로 사라졌음)
-    state.feedbackTargetId = id;
-    state.feedbackSelectedRating = null;
-    render();
-  }
-  // 등급 버튼은 누른다고 바로 제출되지 않는다 — 고르기만 하고, 그 뒤에도 계속 글을 쓸 수 있다.
-  // (예전엔 등급 버튼 = 제출이라, 등급부터 고르고 이어서 후기를 쓰려던 사람의 글이 그대로 날아갔음)
-  function selectFeedbackRating(rating){
-    state.feedbackSelectedRating = rating;
-    renderOverlaysOnly();
-    syncFeedbackSubmitState();
-    const noteEl = document.getElementById('feedbackNoteInput');
-    if(noteEl && (rating==='GOOD' || rating==='EASY')) noteEl.focus();
-  }
-  function submitCompletionFeedback(){
-    const id = state.feedbackTargetId;
-    const rating = state.feedbackSelectedRating;
-    if(!rating) return;   // 등급을 고르기 전엔 제출 버튼이 아예 안 보이지만, 방어적으로 한 번 더 막는다
-    const it = findAnyCompletedItem(id);
-    if(it){
-      const noteEl = document.getElementById('feedbackNoteInput');
-      const note = noteEl ? noteEl.value.trim() : '';
-      // GOOD/EASY는 한 문장 설명이 있어야 제출된다 (버튼도 막혀 있지만 방어적으로 한 번 더)
-      if((rating==='GOOD' || rating==='EASY') && note.length < FEEDBACK_EXPLAIN_MIN){ syncFeedbackSubmitState(); return; }
-      it.recallRating = rating;
-      if(note) it.feedbackNote = note;
-      it.feedbackAt = Date.now();
-      const log = (state.data.archiveLog||[]).find(e=>e.id===id);
-      if(log){ log.rating = rating; if(note) log.note = note; }
-      // 복습 항목이면 이 등급으로 다음 복습일을 계산해둔다 (수업 과제·자율학습은 일회성이라 제외)
-      if(recallList().some(t=>t.id===id)) scheduleNextReview(it, rating);
-      persist();
-    }
-    dismissFeedbackDock(()=>{
-      state.feedbackTargetId = null;
-      state.feedbackSelectedRating = null;
-      render();
-      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·과목 상한이 과호출은 막음)
-    });
-  }
-  function skipCompletionFeedback(){
-    const id = state.feedbackTargetId;
-    const it = findAnyCompletedItem(id);
-    const picked = state.feedbackSelectedRating;
-    const noteEl = document.getElementById('feedbackNoteInput');
-    const note = noteEl ? noteEl.value.trim() : '';
-    if(it){
-      if(picked){
-        // 등급을 골라놓고 넘어가면 그 등급을 기록한다. 단 "안다(GOOD/EASY)"고 해놓고
-        // 설명을 못 썼으면 실제로 아는 게 아니므로 "가물가물했음(HARD)"으로 낮춰 기록한다 — 파인만.
-        const eff = ((picked==='GOOD'||picked==='EASY') && note.length < FEEDBACK_EXPLAIN_MIN) ? 'HARD' : picked;
-        it.recallRating = eff;
-        if(note) it.feedbackNote = note;
-        it.feedbackAt = Date.now();
-        const log = (state.data.archiveLog||[]).find(e=>e.id===id);
-        if(log){ log.rating = eff; if(note) log.note = note; }
-        if(recallList().some(t=>t.id===id)) scheduleNextReview(it, eff);
-        persist();
-      } else if(recallList().some(t=>t.id===id) && !it.dueAt){
-        // 등급도 안 고르고 넘어간 경우 — 복습 순환에서 빠지지 않게 GOOD 기준으로만 잡아둔다
-        scheduleNextReview(it, 'GOOD');
-        persist();
-      }
-    }
-    dismissFeedbackDock(()=>{
-      state.feedbackTargetId = null;
-      state.feedbackSelectedRating = null;
-      render();
-      maybeAutoGenerateRecall();   // 완료 직후에도 시도 (45분 간격·과목 상한이 과호출은 막음)
-    });
-  }
-  // 완료 자체를 잘못 눌렀거나(엉뚱한 항목, 등급 실수 등) 다시 처음부터 하고 싶을 때 되돌린다.
-  // 가장 최근 완료 한 건만 대상 — snapshot은 완료 직전 상태라 등급·스케줄링까지 통째로 원복됨.
-  function undoLastCompletion(){
-    const lc = lastCompletion;
-    if(!lc) return;
-    if(lc.kind==='teacher'){
-      const td = getTD(lc.key);
-      const idx = td.completed.findIndex(i=>i.id===lc.id); if(idx<0) return;
-      td.completed.splice(idx,1);
-      td[lc.corner].push(lc.snapshot);
-    } else if(lc.kind==='personal'){
-      const idx = state.data.personal.completed.findIndex(i=>i.id===lc.id); if(idx<0) return;
-      state.data.personal.completed.splice(idx,1);
-      state.data.personal.tasks.push(lc.snapshot);
-    } else if(lc.kind==='recall'){
-      // Object.assign으로 덮어쓰면 스냅샷 시점엔 없었던 필드(recallRating 등)가 남는다 —
-      // 통째로 새 객체로 갈아끼워야 제출/건너뛰기가 남긴 흔적이 완전히 사라짐
-      const idx = state.data.recall.tasks.findIndex(x=>x.id===lc.id); if(idx<0) return;
-      state.data.recall.tasks[idx] = lc.snapshot;
-    } else return;
-    // 실수로 생긴 기록이라 원자료에서도 지운다 — append-only 원칙은 "정상적으로 쌓인 기록을
-    // 보존"하기 위한 것이지, 오작동으로 생긴 항목까지 영구히 남기라는 뜻은 아니다.
-    state.data.archiveLog = (state.data.archiveLog||[]).filter(e=>e.id!==lc.id);
-    if(state.feedbackTargetId===lc.id){ state.feedbackTargetId=null; state.feedbackSelectedRating=null; }
-    lastCompletion = null;
-    persist(); render();
-  }
-  // 화면을 가로막는 모달이 아니라 구석에 떠 있는 대화창 — 답하는 동안에도 다른 걸
-  // 계속 할 수 있다. 완료할 때마다 흐름이 끊기면 결국 아무 생각 없이 닫게 되기 때문.
-  const FEEDBACK_EXPLAIN_MIN = 12;   // GOOD/EASY로 "안다"고 했으면 이만큼은 설명을 써야 제출됨
-  function renderCompletionFeedbackModal(){
-    const it = findAnyCompletedItem(state.feedbackTargetId);
-    if(!it) return '';
-    const RATINGS = [['AGAIN','거의 기억 안 남'],['HARD','가물가물했음'],['GOOD','잘 기억남'],['EASY','완벽했음']];
-    const selected = state.feedbackSelectedRating;
-    const claimsKnown = selected==='GOOD' || selected==='EASY';   // 안다고 주장한 경우
-    const ratingBtns = RATINGS.map(([key,label])=>
-      `<button class="btn-outline ${selected===key?'is-selected':''}" data-action="selectFeedbackRating" data-rating="${key}">${label}</button>`
-    ).join('');
-    // 파인만: "안다"는 느낌과 실제 이해는 다르다. GOOD/EASY를 골랐으면 한 문장 설명을 강제한다.
-    const explainLabel = claimsKnown
-      ? '그럼 네 말로 설명해봐 — 제출하려면 필요해'
-      : '방금 이해한 만큼만 네 언어로 (선택)';
-    const explainHint = claimsKnown
-      ? '여기서 막히면 "안다"가 아니라 "익숙하다"였던 거야. 한 문장이면 충분하고, 정리 노트를 길게 붙여넣어도 좋아 — 남의 말 말고 네 말이기만 하면 돼. 이 설명은 그대로 복습 자료가 된다.'
-      : '가물가물했다고 했으니 지금 안 써도 돼. 쓰면 다음에 이 메모를 겨냥해서 복습을 만들어줄게.';
-    // 이 과목에서 예전에 "안다"고 했다가 다음에 무너진 비율이 높으면 그 자리에서 알려준다
-    let calibNudge = '';
-    if(claimsKnown && recallList().some(t=>t.id===state.feedbackTargetId)){
-      const cs = computeCalibration().subjects.find(s=>s.subject===canonSubject(it.subject));
-      if(cs && cs.rate>=0.34){
-        calibNudge = `<div class="feedback-nudge">이 과목은 예전에 "안다"고 한 것의 ${Math.round(cs.rate*100)}%가 다음 복습 때 무너졌어 — 설명이 정말 술술 나오는지 확인해봐.</div>`;
-      }
-    }
-    const skipLabel = claimsKnown ? '설명 없이 넘어가기 → "가물가물했음"으로 기록' : '그냥 넘어가기';
-    return `<div class="feedback-dock" role="dialog" aria-label="학습 후기" data-target="${escapeHtml(state.feedbackTargetId||'')}">
-      <div class="feedback-dock-head">
-        <b>학습 후기</b>
-        <button class="modal-close" data-action="skipCompletionFeedback" aria-label="후기 건너뛰기">${icon('close')}</button>
-      </div>
-      <div class="feedback-dock-body">
-        <div class="city-inspect-text" style="margin-bottom:4px;">${escapeHtml(it.text)}</div>
-        <div class="city-inspect-meta" style="margin-bottom:10px;">방금 끝낸 거, 얼마나 확실하게 알고 있었어?</div>
-        <div class="feedback-hint">등급을 고른다고 바로 제출되지 않아 — 등급에 따라 다음 복습 날짜가 자동으로 잡혀.</div>
-        <div class="feedback-ratings">${ratingBtns}</div>
-        ${calibNudge}
-        <div class="feedback-explain-label">${explainLabel}</div>
-        <div class="feedback-hint">${explainHint}</div>
-        <textarea class="ai-textarea" id="feedbackNoteInput" placeholder="예: 급수가 수렴하는지는 항이 0으로 가는 속도로 판단하는데, 0으로 가도 느리면 발산할 수 있다"></textarea>
-        <div class="feedback-dock-actions">
-          <button class="section-link" data-action="skipCompletionFeedback">${skipLabel}</button>
-          <button class="btn" data-action="submitCompletionFeedback" ${selected && !claimsKnown ? '' : 'disabled'}>제출</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  // 후기 대화창을 슝 하고 내보낸 다음에야 상태를 비운다 — 데이터 저장은 이미 끝난 뒤라 안전
+  // 옆 패널을 슝 하고 내보낸 다음에야 상태를 비운다
   function dismissFeedbackDock(after){
     const dock = document.querySelector('.feedback-dock');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3352,276 +2524,6 @@
     const finish = ()=>{ if(done) return; done = true; after(); };
     dock.addEventListener('animationend', finish, {once:true});
     setTimeout(finish, 380);   // animationend가 안 오는 경우 대비
-  }
-  // GOOD/EASY면 설명이 최소 길이를 넘어야 제출 버튼이 열린다 (키 입력마다 재렌더 없이 버튼만 토글)
-  function syncFeedbackSubmitState(){
-    const btn = document.querySelector('.feedback-dock [data-action="submitCompletionFeedback"]');
-    if(!btn) return;
-    const r = state.feedbackSelectedRating;
-    const noteEl = document.getElementById('feedbackNoteInput');
-    const claimsKnown = r==='GOOD' || r==='EASY';
-    const ok = r && (!claimsKnown || (noteEl && noteEl.value.trim().length >= FEEDBACK_EXPLAIN_MIN));
-    btn.disabled = !ok;
-  }
-  function recallColor(t){
-    const box = (t.boxKey && BOX_KEYS.has(t.boxKey)) ? BOXES.find(b=>b.key===t.boxKey) : null;
-    return box ? box.qc : 'var(--text-3)';
-  }
-  // 최근 완료 이력 — 언제 끝냈는지(경과일)가 기억 상태 추정의 핵심 입력
-  function completedHistory(limit){
-    const rows = [];
-    TEACHER_LIST.forEach(x=>{
-      const box = boxForTeacher(x);
-      state.data.teachers[x.key].completed.forEach(it=>{
-        if(it.corner!=='review' && it.corner!=='self') return;
-        rows.push({subject:x.subjLabel, boxKey:box?box.key:null,
-                   kind: it.corner==='review' ? '수업 과제' : '자율학습',
-                   text:it.text, at:it.completedAt, rating:it.recallRating, note:it.feedbackNote});
-      });
-    });
-    (state.data.personal?.completed||[]).forEach(it=>{
-      const box = BOX_KEYS.has(it.boxKey) ? BOXES.find(b=>b.key===it.boxKey) : null;
-      rows.push({subject: box?canonSubject(box.label):'미분류', boxKey: box?box.key:null,
-                 kind:'자율학습', text:it.text, at:it.completedAt, rating:it.recallRating, note:it.feedbackNote});
-    });
-    rows.sort((a,b)=>b.at-a.at);
-    return rows.slice(0, limit||40);
-  }
-  // 완료 이력 한 줄을 프롬프트용 텍스트로 — 자기 평가(얼마나 기억났는지)와 남긴 메모가
-  // 있으면 같이 붙여서, "완료했다"는 사실보다 "얼마나 확실하게 아는가"를 우선하게 함
-  function historyLineText(h){
-    const bits = [`- [${h.subject}/${h.kind}] ${h.text} (완료 ${daysAgo(h.at)}일 전)`];
-    if(h.rating) bits.push(`자기평가: ${RECALL_RATINGS[h.rating]||h.rating}`);
-    if(h.note) bits.push(`메모: ${h.note}`);
-    return bits.join(' — ');
-  }
-  function daysAgo(ms){ return Math.max(0, Math.floor((Date.now()-ms)/86400000)); }
-
-  // 새 복습 항목은 "밀린 게 부족할 때만" 만든다. 언제 복습할지는 스케줄러가 이미 정해뒀으므로,
-  // Claude는 큐가 비었을 때 새 내용을 채우는 역할만 한다(예전엔 매일 무조건 새로 만들어서,
-  // 스케줄과 무관하게 항목이 계속 쌓였다).
-  // "최근에 뭔가 끝냈나" — 완료 이력(수업 과제·자율학습)만 보던 걸 archiveLog로 넓힘.
-  // Classroom 과제 완료·망각의 시민 완료도 여기 남으므로, 그런 워크플로에서도 생성이 돈다.
-  function recentlyActive(days){
-    const cut = Date.now() - (days||10)*86400000;
-    return (state.data.archiveLog||[]).some(e=>e.ts >= cut)
-        || completedHistory(1).length > 0;
-  }
-  const ARCHIVE_KIND_LABEL = {assignment:'과제', review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'복습(망각의 시민)'};
-  // 막는 건 API 키 없음과 "최근에 아무것도 안 함"뿐 — 실제로 뭘 만들지는 망각곡선 후보가 정한다.
-  function recallGateReason(){
-    if(!getApiKey()) return 'API 키가 필요해 — 설정에서 먼저 등록해줘.';
-    if(!recentlyActive(21)) return '최근 완료한 게 없어 — 뭐라도 하나 끝내면 복습을 만들어줄게.';
-    return '';
-  }
-  // 사용 중 45분마다 + 완료 직후 + 도시 스크롤 시 확인. 대부분은 API를 안 부르고 끝난다 —
-  // 시민 자리가 꽉 찼거나(과목 4명) 지금 잊히는 중인 과목이 없으면 그냥 기다린다.
-  const RECALL_AUTO_INTERVAL_MS = 45*60000;
-  let recallGenInFlight = false;
-  // 마지막 자동 생성 시도의 결과를 도시 목록 위에 한 줄로 보여준다 (죽었는지 도는지 확인용)
-  let recallGen = { at:0, outcome:'' };
-  function maybeAutoGenerateRecall(){
-    if(reviveDueRecall()) render();   // 탭을 열어둔 채 예정일이 지나도 그 순간 바로 돌아오게
-    if(recallGenInFlight) return;
-    const gate = recallGateReason();
-    if(gate){ recallGen = { at: Date.now(), outcome: '대기: ' + gate }; return; }
-    const live = recallCitizens().length;
-    if(live >= RECALL_SUBJECT_CEILING){
-      recallGen = { at: Date.now(), outcome: `대기: 시민 ${live}명이 이미 돌아다녀 — 한 명 해결하면 다음 과목을 봐` };
-      return;
-    }
-    const last = state.data.recall && state.data.recall.lastGeneratedAt;
-    if(last && (Date.now() - last) < RECALL_AUTO_INTERVAL_MS) return;
-    if(!forgettingCandidates().length){
-      recallGen = { at: Date.now(), outcome: '대기: 지금 잊히는 중인 과목이 없어' };
-      return;
-    }
-    generateRecall();
-  }
-
-  async function generateRecall(){
-    const apiKey = getApiKey();
-    if(!apiKey){ recallStatus = 'API 키가 필요해 — 설정에서 먼저 등록해줘.'; render(); return; }
-    const slots = Math.min(2, RECALL_SUBJECT_CEILING - recallCitizens().length);
-    const cands = forgettingCandidates().slice(0, 4);
-    if(slots <= 0 || !cands.length){
-      recallGen = { at: Date.now(), outcome: slots<=0 ? '시민 자리 없음' : '잊히는 중인 과목 없음' };
-      render(); return;
-    }
-    if(recallGenInFlight) return;
-    recallGenInFlight = true;
-    recallStatus = '';
-
-    const candSet = new Set(cands.map(c=>c.subject));
-    const cut = Date.now() - 30*86400000;
-    const history = (state.data.archiveLog||[])
-      .filter(e => e.ts >= cut && e.text && candSet.has(canonSubject(String(e.subject||'').trim())))
-      .sort((a,b)=>b.ts-a.ts).slice(0,40)
-      .map(e => ({ subject: canonSubject(e.subject), kind: ARCHIVE_KIND_LABEL[e.kind] || e.kind,
-                   text: e.text, at: e.ts, rating: e.rating, note: e.note }));
-    const histText = history.map(historyLineText).join('\n') || '(없음)';
-    const candText = cands.map(c=>`- ${c.subject}${c.boxKey?` (boxKey ${c.boxKey})`:''}: 마지막으로 본 지 ${c.days}일, 30일간 ${c.count}번, 약했던 자기평가 ${c.weak}번 → 예상 기억 유지율 ${Math.round(c.retention*100)}%`).join('\n');
-    const doneRecallText = recallList().filter(t=>t.done && candSet.has(recallSubjectKey(t)))
-      .sort((a,b)=>(b.completedAt||0)-(a.completedAt||0)).slice(0,12)
-      .map(t=>historyLineText({subject:t.subject, kind:'복습', text:t.text, at:t.completedAt, rating:t.recallRating, note:t.feedbackNote}))
-      .join('\n') || '(없음)';
-    const boxList = BOXES.map(b=>`${b.key} = ${b.label}`).join(', ');
-    const calib = computeCalibration();
-    const calibText = calib.subjects.length
-      ? calib.subjects.slice(0,4).map(s=>`${s.subject} ${Math.round(s.rate*100)}%`).join(', ')
-      : '(표본 부족)';
-
-    try{
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model:'claude-sonnet-5',
-          max_tokens:4000,
-          messages:[{role:'user', content:
-`영재학교 학생의 망각곡선을 보고, 지금 복습 안 하면 잊어버릴 과목에만 "망각의 시민"을 한 명씩 세운다.
-시민은 과목당 정확히 한 명이고, 그 과목에서 해야 할 일을 1~3줄짜리 목록으로 말풍선에 들고 다닌다.
-바로 JSON 배열부터 출력한다. 앞뒤로 어떤 텍스트도(인사·설명·코드펜스) 쓰지 않는다.
-
-각 원소 스키마:
-{"subject":"과목명","boxKey":"박스키","urgent":true|false,"todo":["할 일","할 일"]}
-선택 필드: 학생이 메모로 스스로 요청한 걸 반영했으면 "fulfillsRequest":"그 표현".
-boxKey는 다음 중 하나만: ${boxList}
-
-규칙:
-- 아래 "후보 과목" 중에서만 고른다. 최대 ${slots}과목. 정말 지금 필요한 과목만 — 애매하면 빼라. 없으면 [].
-- 같은 과목을 두 원소로 나누지 마라. 한 과목 = 한 원소.
-- todo는 1~3개. 평소(urgent=false)에는 세부 지시 말고 전체적으로 뭘 해야 하는지만 말한다.
-  좋은 예: "세포호흡 전체 흐름 머릿속으로 그려보기", "진화 단원 핵심 개념 다시 훑기"
-  나쁜 예: "해당과정 3번 문제의 ATP 수를 계산식으로 써보기" (너무 세부), "생명 복습하기" (무슨 내용인지 없음)
-- urgent=true는 유지율이 아주 낮거나 자기평가가 "거의 기억 안 남/가물가물했음"이었던 과목만. 이때는
-  메모에 드러난 약점 부분을 짚어도 되지만 여전히 한 줄로 짧게.
-- 문체: 반드시 "~하기"로 끝나는 키워드 중심의 짧은 동사형. "~한다/~해야 한다" 금지. 큰따옴표(") 금지.
-- 이미 완료한 복습(아래)과 같은 말 반복 금지 — 같은 개념이면 다른 각도로.
-- 수학(math/수학)은 절대 만들지 마라.
-- 과신율 높은 과목(학생 비공개 수치)은 "완벽했음"이었어도 설명형 할 일을 하나 넣는다.
-
-후보 과목 (코드가 망각곡선으로 골라낸 것 — 이 밖의 과목 금지):
-${candText}
-
-이 과목들의 최근 완료 이력 (최신순):
-${histText}
-
-이 과목들에서 이미 완료한 복습:
-${doneRecallText}
-
-과목별 과신율 (학생 비공개):
-${calibText}
-
-다시 강조: 응답은 JSON 배열 그 자체로 시작하고 끝난다. 만들 게 없으면 [] 만 출력.`}]
-        })
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(()=>({}));
-        throw new Error((errBody.error && errBody.error.message) || `HTTP ${res.status}`);
-      }
-      const data = await res.json();
-      const raw = modelText(data);
-      const items = parseModelJsonArray(raw);
-      if(items === null){
-        let peek;
-        if(raw) peek = raw.replace(/\s+/g,' ').trim().slice(0,180);
-        else {
-          const types = Array.isArray(data && data.content) ? data.content.map(b=>b&&b.type).join(',') : 'content없음';
-          peek = `stop=${data&&data.stop_reason||'?'} content=[${types}] ` + JSON.stringify(data).replace(/\s+/g,' ').slice(0,220);
-        }
-        recallStatus = `실패 — 모델 응답을 파싱 못함: ${peek}`;
-        recallGen = { at: Date.now(), outcome: '파싱 실패: ' + peek };
-        recallGenInFlight = false;
-        render(); return;
-      }
-      const now = Date.now();
-      let added = 0;
-      state.data.recall = state.data.recall || {tasks:[], lastGeneratedAt:null};
-      const taken = new Set(recallCitizens().map(c=>c.subject));
-      items.forEach(it=>{
-        if(!it || added >= slots) return;
-        const subj = canonSubject(String(it.subject||'').trim());
-        const cand = cands.find(c=>c.subject===subj);
-        // 후보 밖·수학·이미 시민이 있는 과목은 모델이 규칙을 어겨도 여기서 막는다
-        if(!cand || taken.has(subj) || subj==='수학' || it.boxKey==='math') return;
-        const todo = (Array.isArray(it.todo) ? it.todo : [it.text])
-          .map(s=>String(s||'').trim()).filter(Boolean).slice(0, RECALL_ITEMS_PER_SUBJECT);
-        if(!todo.length) return;
-        taken.add(subj);
-        const bk = BOX_KEYS.has(it.boxKey) && it.boxKey!=='math' ? it.boxKey : cand.boxKey;
-        const fromReq = (typeof it.fulfillsRequest === 'string') ? it.fulfillsRequest.trim().slice(0,160) : '';
-        todo.forEach((text, i)=>{
-          const rid = genId();
-          state.data.recall.tasks.push({
-            id: rid, subject: subj, boxKey: bk || null,
-            text, minutes: 5, tag: 'RECALL',
-            urgent: it.urgent === true,
-            riskAtCreate: Math.round((1 - cand.retention)*100)/100,
-            fromRequest: (i===0 && fromReq) ? fromReq : null,
-            createdAt: now, done:false,
-            ease: SR_EASE_DEFAULT, interval: 0, srReps: 0, dueAt: null, ratingHistory: []
-          });
-          if(i===0 && fromReq){
-            state.data.recallRequests = state.data.recallRequests || [];
-            state.data.recallRequests.unshift({
-              id: genId(), sourceId: null, subjectKey: bk || null, text: fromReq,
-              extractedAt: now, status: 'fulfilled', fulfilledByRecallId: rid
-            });
-            if(state.data.recallRequests.length > 60) state.data.recallRequests.length = 60;
-          }
-        });
-        added++;
-      });
-      state.data.recall.lastGeneratedAt = now;
-      recallStatus = '';
-      recallGen = { at: now, outcome: added > 0 ? `${added}과목에 시민 등장` : '지금은 세울 시민이 없었어' };
-      persist(); render();
-    }catch(err){
-      recallStatus = '실패 — ' + describeApiError(err);
-      recallGen = { at: Date.now(), outcome: '실패: ' + describeApiError(err) };
-      render();
-    }finally{
-      recallGenInFlight = false;
-    }
-  }
-  function completeRecall(id){
-    const t = recallList().find(x=>x.id===id); if(!t) return;
-    const snapshot = {...t, ratingHistory:[...(t.ratingHistory||[])]};
-    t.done = true; t.completedAt = Date.now();
-    logArchiveEvent({id, ts:t.completedAt, createdAt:t.createdAt||null,
-      subject:t.subject, subjectKey:t.boxKey||null, kind:'recall', text:t.text, tag:t.tag, fromRequest:t.fromRequest||null});
-    lastCompletion = {kind:'recall', id, text:t.text, snapshot};
-    persist(); openCompletionFeedback(id);
-  }
-  let lastDeletedRecall = null;   // "필요 없음"을 잘못 눌렀을 때 바로 되돌릴 수 있게 한 건만 기억
-  function deleteRecall(id){
-    if(!state.data.recall) return;
-    const idx = state.data.recall.tasks.findIndex(x=>x.id===id);
-    if(idx<0) return;
-    lastDeletedRecall = {task: state.data.recall.tasks[idx], idx};
-    state.data.recall.tasks.splice(idx, 1);
-    persist(); render();
-  }
-  function undoDeleteRecall(){
-    const d = lastDeletedRecall; if(!d || !state.data.recall) return;
-    state.data.recall.tasks.splice(Math.min(d.idx, state.data.recall.tasks.length), 0, d.task);
-    lastDeletedRecall = null;
-    persist(); render();
-  }
-  function recallUndoHtml(){
-    if(!lastDeletedRecall) return '';
-    return `<div class="cz-undo"><span>"${escapeHtml(lastDeletedRecall.task.text)}" 지움</span><button class="section-link" data-action="undoDeleteRecall">되돌리기</button></div>`;
-  }
-  // 졸업 앨범에서 해결한 망각의 시민 기록 한 줄 지우기 (잘못 완료 처리한 경우)
-  function deleteArchiveEntry(id){
-    state.data.archiveLog = (state.data.archiveLog||[]).filter(e=>e.id!==id);
-    persist(); render();
   }
 
   /* ============ 액션: Classroom 자동 동기화 ============ */
@@ -3641,7 +2543,6 @@ ${calibText}
       if(res.status===401 || res.status===403 || res.status===404) throw new Error('토큰이 유효하지 않거나 dshs-organizer-data 저장소 접근 권한이 없어 — 설정에서 GitHub 토큰을 다시 확인해줘 (비공개 저장소는 권한 없으면 404로 응답함)');
       if(!res.ok) throw new Error('HTTP '+res.status);
       const payload = await res.json();
-      if(payload.lastCheckedAt) lastSyncCheckedAt = payload.lastCheckedAt;
       lastSyncError = '';
       const incomingAsg = Array.isArray(payload.assignments) ? payload.assignments : [];
       const incomingNotices = Array.isArray(payload.notices) ? payload.notices : [];
@@ -3737,24 +2638,6 @@ ${calibText}
       }
       case 'deletePermanent': deletePermanent(el.dataset.key, el.dataset.id); break;
       case 'openCityInspect': openCityInspect(el.dataset.kind, el.dataset.key, el.dataset.corner, el.dataset.id); break;
-      case 'completeRecall': state.modal=null; state.cityInspectTarget=null; completeRecall(el.dataset.id); break;
-      case 'deleteRecall': {
-        const id = el.dataset.id;
-        const tgt = state.cityInspectTarget;
-        if(state.modal==='cityInspect' && tgt && tgt.kind==='recallSubject'){
-          // 같은 과목에 할 일이 남아 있으면 패널을 닫지 않는다
-          deleteRecall(id);
-          if(!recallCitizens().some(c=>c.subject===tgt.id)){ state.modal=null; state.cityInspectTarget=null; render(); }
-          break;
-        }
-        dismissFeedbackDock(()=>{ state.modal=null; state.cityInspectTarget=null; deleteRecall(id); });
-        break;
-      }
-      case 'undoDeleteRecall': undoDeleteRecall(); break;
-      case 'selectFeedbackRating': selectFeedbackRating(el.dataset.rating); break;
-      case 'submitCompletionFeedback': if(!el.disabled) submitCompletionFeedback(); break;
-      case 'skipCompletionFeedback': skipCompletionFeedback(); break;
-      case 'undoLastCompletion': undoLastCompletion(); break;
       case 'cityCompleteFromInspect': cityCompleteFromInspect(); break;
       case 'goCityArchive': state.cityView='archive'; render(); break;
       case 'goCityMain': state.cityView='main'; render(); break;
@@ -3767,8 +2650,7 @@ ${calibText}
       case 'expandNotices': state.noticeExpanded = true; render(); break;
       case 'collapseNotices': state.noticeExpanded = false; render(); break;
       case 'deletePersonalPermanent': deletePersonalPermanent(el.dataset.id); break;
-      case 'deleteArchiveEntry': deleteArchiveEntry(el.dataset.id); break;
-      case 'openSettings': settingsStatus=''; githubTokenStatus=''; state.modal='settings'; renderOverlaysOnly(); break;
+      case 'openSettings': githubTokenStatus=''; state.modal='settings'; renderOverlaysOnly(); break;
       case 'openNotifications': state.modal='notifications'; renderOverlaysOnly(); break;
       case 'closeModal': {
         // 옆쪽 도킹/팝오버는 슬라이드 아웃 후에 닫는다
@@ -3806,13 +2688,6 @@ ${calibText}
       case 'editAssignment': state.editingAssignment = el.dataset.id; render(); break;
       case 'cancelAssignmentEdit': state.editingAssignment = null; render(); break;
       case 'saveAssignmentEdit': saveAssignmentEdit(el.dataset.id); break;
-      case 'editTask':
-        state.editingTask = {kind:el.dataset.kind, key:el.dataset.key||null,
-                             corner:el.dataset.corner||null, id:el.dataset.id};
-        render(); break;
-      case 'cancelTaskEdit': state.editingTask = null; render(); break;
-      case 'saveTaskEdit':
-        saveTaskEdit(el.dataset.kind, el.dataset.key, el.dataset.corner, el.dataset.id); break;
       case 'setAssignmentPriority': {
         const a = state.data.assignments.find(x=>x.id===el.dataset.id);
         if(a){ a.priority = a.priority===el.dataset.val ? null : el.dataset.val; persist(); render(); }
@@ -3822,8 +2697,6 @@ ${calibText}
       case 'openComfortQuote': comfortIdx = Math.floor(Math.random()*COMFORT_QUOTES.length); refreshQuoteCard(); break;
       case 'nextComfortQuote': comfortIdx = (comfortIdx+1) % COMFORT_QUOTES.length; refreshQuoteCard(); break;
       case 'closeComfortQuote': comfortIdx = null; refreshQuoteCard(); break;
-      case 'saveApiKey': saveApiKey(); break;
-      case 'clearApiKey': clearApiKey(); break;
       case 'saveGithubToken': saveGithubToken(); break;
       case 'clearGithubToken': clearGithubToken(); break;
       case 'saveStudentName': saveStudentName(); break;
@@ -3832,18 +2705,6 @@ ${calibText}
     }
   });
 
-  document.body.addEventListener('keydown', function(e){
-    if(e.key!=='Enter') return;
-    if(e.target.dataset.role==='taskEditText'){
-      const ed = state.editingTask;
-      if(ed) saveTaskEdit(ed.kind, ed.key, ed.corner, ed.id);
-    }
-  });
-
-  let debTimer = null;
-  document.body.addEventListener('input', function(e){
-    if(e.target.id==='feedbackNoteInput'){ syncFeedbackSubmitState(); return; }
-  });
 
   // 홈의 2단 ↔ 1단 경계(1180px)를 넘어갈 때만 다시 그림 — renderHome()이 이 값에 따라
   // 아예 다른 마크업(도시 미리보기 aside 유무)을 내놓기 때문에 다시 그려야 반영됨
@@ -3885,13 +2746,9 @@ ${calibText}
         state.data = { teachers: Object.assign(skeleton.teachers, saved), assignments:[], notices:[], dailyCapacity:5, importedClassroomIds:[], importedNoticeIds:[], personal:{tasks:[],completed:[]}, ddays:[], recall:{tasks:[],lastGeneratedAt:null}, archiveLog:[] };
       }
     }
-    pruneMathRecall();   // 수학은 망각의 시민 대상에서 제외 — 남아있던 미완료 항목 정리
     pruneOldMaterials(); // 지정 기준 항목 이전의 오래된 자료/공지 영구 삭제
-    reviveDueRecall();   // 예정일이 된 복습을 도시로 되돌린 뒤에 그려야 함
-    consolidateRecallCitizens();   // 과목당 시민 하나 — 예전에 잔뜩 쌓인 새 항목은 과목당 3개·4과목까지만
     render();
     syncClassroom(false);
-    maybeAutoGenerateRecall();   // 앱 열 때 한 번 — 45분 간격/과목 상한은 지킨다 (새로고침마다 폭증 방지)
   })();
 
 })();

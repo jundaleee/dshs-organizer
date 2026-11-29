@@ -19,15 +19,15 @@
 1. 과목/교사/시간표 상수 (`CATS`, `TIMETABLE`, `ROTATIONS`, `TEACHER_LIST`)
 2. `state` 객체 + `buildSkeleton()` (데이터 모델 초기값)
 3. 우선순위/로테이션 계산 유틸
-4. `localStorage` 저장/로드 (`loadData`/`persist`, API 키/GitHub 토큰/학생 이름 별도 키)
+4. `localStorage` 저장/로드 (`loadData`/`persist`, GitHub 토큰/학생 이름 별도 키)
 5. 아이콘(`icon(name)`, 인라인 SVG path 모음)
 6. `NAV_ITEMS`, **렌더 시스템**(`render()`, 스크롤 체인, 사이드바/바텀내브)
 7. 홈 화면(`renderHome` — 디데이·명언 + `renderAssignmentsBlock` 과제 목록)
 8. 각 페이지 렌더 함수(`renderSchedulePage`, `renderMaterialsPage`, `renderCityPage`)
 9. 도시(City) 3D 씬 (three.js, `CITY3D` 네임스페이스)
-10. 망각의 시민(spaced-recall, 과목당 한 명), 완료 피드백, 아카이브 로그(append-only 원자료 — 아카이브 *탭*은 없어졌지만 로그는 핵심 데이터)
+10. 아카이브 로그(append-only 원자료 — 과제 완료 기록, 도시 성장의 근거)
 11. 이벤트 위임 디스패처(`document.body.addEventListener('click', ...)`, `data-action` 기반)
-12. `init()` — `localStorage`에서 데이터 로드 후 `render()`, Classroom 동기화, 자동 망각의 시민 생성
+12. `init()` — `localStorage`에서 데이터 로드 후 `render()`, Classroom 동기화
 
 **렌더 패턴**: 상태가 바뀌면 항상 `render()`를 호출하고, `render()`는 매번 `#app`(`.main-inner`)의 `innerHTML`을 완전히 다시 씀. 개별 DOM diff 없음 — React 없이 "매번 문자열로 새로 그리기" 방식. 클릭/입력은 전부 `document.body`에 위임된 리스너가 `[data-action]`, `[data-key]`, `[data-id]` 등 `data-*` 속성을 읽어서 처리(`switch(el.dataset.action)`).
 
@@ -53,7 +53,7 @@
 
 ## 화면 구성 (NAV_ITEMS)
 
-홈(과제) → 시간표 → 자료 → 도시 순. (아카이브 탭은 2026-10 제거, **할 일 탭·과제 탭은 2026-11 제거** — 과제는 홈으로 합쳐짐) **선생님 탭은 완전히 제거**(아래 참고).
+홈(과제) → 자료 → 시간표 → 도시 순. (아카이브 탭은 2026-10 제거, **할 일 탭·과제 탭은 2026-11 제거** — 과제는 홈으로 합쳐짐, **시간표는 자료 아래로**) **선생님 탭은 완전히 제거**(아래 참고). 과제/자료 화면의 'Classroom 마지막 확인 N시간 전' 경고 줄도 2026-11 제거(수동 동기화 결과 메시지만 남음).
 
 - **홈 = 과제가 메인**: 디데이+**오늘의 명언**이 **하나의 글래스 카드**에 세로 구분선으로 나뉘어 있고(`.dday-sw-row`), 그 아래(예전 과목 박스 자리)에 과제 전체 목록(`renderAssignmentsBlock()` — 마감 타임라인, 추가 폼, 마감일순/가성비순, 각 행에 **마감 날짜 + D-day**, Classroom 동기화). 데스크톱 와이드 화면에서는 우측에 살아있는 3D 도시 미리보기가 같이 뜸. 과제를 완료하면 `doneAt`을 찍고 `archiveLog`에 `kind:'assignment'`로 남긴다(도시 녹지 성장·망각의 시민 생성이 이 로그로 돈다). 완료를 취소하면 그 로그도 지운다.
   - **오늘의 명언 카드**(`renderQuoteCard()`, 예전 스톱워치/뽀모도로 자리): 사용자가 준 "준혁을 위한 명언 100"(`QUOTE_BOOK`, 9개 장)을 **오전/오후마다 하나씩** 순환. `quoteSlot(d)` = `QUOTE_EPOCH`(2026-10-27)부터 지난 날수×2 + (12시 이후면 1) → `QUOTE_ROTATION[slot % n]`. 랜덤이 아니라 결정적이라 새로고침해도 같은 반나절엔 같은 명언. **8장 "지칠 때 위로"는 원문 안내("매일 보는 용이 아님")대로 순환에서 빼고**(`COMFORT_QUOTES`) "지칠 때" 버튼으로만 꺼내 봄(다음/돌아가기 버튼). 카드는 `refreshQuoteCard()`가 `outerHTML`만 갈아끼움 — 전체 `render()`를 안 불러서 다른 입력창 내용이 안 날아감. 탭을 열어둔 채 정오/자정을 넘기면 1분 간격 체크로 다음 명언으로 넘어감.
@@ -62,7 +62,7 @@
 - **시간표**: 주간 시간표(선생님 로테이션 반영).
 - **자료**: Classroom에서 온 공지/자료 (Classroom 동기화 섹션 참고). `pruneOldMaterials()`가 init마다 **자료는 "수학 학습지5. 삼각함수 심화2", 공지는 "작은 도서관"을 기점으로 그 항목 포함 그보다 오래된(`postedAt`이 이르거나 같은) 항목을 영구 삭제**(사용자 요청, 2026-10). 기준 항목이 한 번 지워지면 다음부턴 아무것도 안 함(멱등). `importedNoticeIds`에 id가 남아 있어서 재동기화해도 다시 안 들어옴.
 - **도시**: 3D 시각화 (아래 "도시(3D)" 참고).
-- **설정**: 사이드바 왼쪽 아래 버튼 하나로 통합(예전엔 우상단에도 있었음, 제거함). 이름, Claude API 키, GitHub 토큰, 선생님 로테이션 수동 보정, 데이터 내보내기/가져오기.
+- **설정**: 사이드바 왼쪽 아래 버튼 하나로 통합(예전엔 우상단에도 있었음, 제거함). 이름, GitHub 토큰, 선생님 로테이션 수동 보정, 데이터 내보내기/가져오기.
 - 우상단 버튼은 **설정이 아니라 알림 벨**(`renderTopbarMini`/`openNotifications`) — 아래 "알림" 참고.
 
 ## 이번 세션에 제거된 것
@@ -76,78 +76,28 @@
 - **테두리 스타일 UI**: `.city-graduating`처럼 색 테두리+틴트 배경으로 되어있던 요소를 앱 표준 글래스(`var(--glass)` + `backdrop-filter:blur(var(--blur))` + `var(--border)`)로 통일. "글씨 겉에 테두리 두르는 게 AI스럽다"는 사용자 피드백 반영 — 앞으로 새 UI를 추가할 때도 이 원칙 유지할 것(강조는 글래스 배경 차이/색상으로, 딱딱한 컬러 테두리로 하지 말 것).
 - **네이티브 `<select>` 팝업이 흰 배경으로 뜨던 버그**: `.add-input`류로 닫힌 `<select>` 자체는 다크로 스타일링돼 있었지만, 그걸 눌러서 펼쳐지는 옵션 목록은 브라우저/OS가 직접 그리는 부분이라 일반 CSS로는 손이 안 닿아서 항상 흰 배경으로 떴다(실사용 스크린샷으로 발견). `:root`에 `color-scheme: dark;` 한 줄 추가로 해결 — 이 선언이 있으면 select 팝업·날짜 picker·스크롤바 같은 브라우저 기본 UI 전체가 다크로 그려짐. 이 앱은 라이트 모드가 아예 없으니 새로 추가하는 네이티브 폼 컨트롤도 이 선언 덕에 자동으로 맞춰짐 — 개별 컴포넌트마다 따로 손볼 필요 없음.
 
-## 간격 반복 스케줄러 — "언제"는 알고리즘, "무엇"은 Claude
+## 망각의 시민 · 완료 피드백 · 간격 반복 · 캘리브레이션 (2026-11 전부 제거)
 
-학습 엔진의 핵심. **복습 시점 결정은 LLM에서 완전히 떼어냈다.**
-
-- `scheduleNextReview(item, rating)` — SM-2 계열. 각 복습 항목이 `ease`(기본 2.3, 1.3~2.8) · `interval`(일) · `srReps` · `dueAt` · `ratingHistory`를 들고 다닌다. 완료 시 자기평가 등급으로 다음 복습일을 계산:
-  - `AGAIN` → 0.5일, ease −0.20, 반복 횟수 리셋
-  - `HARD` → 간격 ×1.2, ease −0.15
-  - `GOOD` → 간격 ×ease (표준 곡선: 1 → 2.3 → 5.3 → 12.2 → 28일)
-  - `EASY` → 간격 ×ease×1.3, ease +0.15
-- `reviveDueRecall()` — 앱을 열 때 `dueAt`이 지난 항목을 `done=false`로 되돌려 **도시에 다시 등장**시킨다. `createdAt`도 그때로 갱신해서 도시의 경과일이 "돌아온 시점"부터 세어진다. 졸업 앨범은 teacher/personal 완료 항목만 다루므로 이 부활에 영향받지 않는다.
-- `maybeAutoGenerateRecall()` — 아래 "망각의 시민" 참고. 시작할 때 `reviveDueRecall()`도 다시 돌려서, 탭을 열어둔 채 예정일이 지나도 그 순간 바로 시민이 돌아온다.
-- 생성 프롬프트도 이 분업을 명시한다 — "복습 시점은 네가 정하지 않는다, 아직 아무도 다루지 않은 내용에만 집중해라".
-
-**이걸 건드릴 때 주의**: `ratingHistory`는 캘리브레이션 계산의 유일한 원천이므로 절대 잘라내지 말 것.
-
-## 캘리브레이션 — 자기평가를 그대로 믿지 않기
-
-항목이 반복해서 돌아오는 구조가 생긴 뒤에야 계산 가능해진 지표. `computeCalibration()`이 `ratingHistory`의 연속쌍을 훑어서, **GOOD/EASY로 평가한 직후 다음 노출에서 AGAIN/HARD로 떨어진 횟수**를 센다 = 과신(overconfidence). 과목별로도 집계하되 표본 3개 미만은 판단 보류. 학생에게는 완료 피드백 창의 넛지로만 보이고, 나머지는 망각의 시민 생성 프롬프트에 비공개 신호로 들어간다.
-
-완료 피드백의 자유 텍스트(`feedbackNote`)도 감상("더 남기고 싶은 말")이 아니라 **파인만식 자기설명 요구**("방금 이해한 걸 네 언어로 설명해봐")로 바뀌었다. 여기서 막히면 아직 모른다는 신호이고, 쌓인 설명 자체가 나중에 복습 자료가 된다.
-
-## 망각의 시민 (spaced-recall AI 기능) — 2026-10 재설계: 과목당 한 명
-
-**배경**: 예전엔 복습 항목 하나 = 시민 하나였고 상한이 30명이라, 어느 순간 과포화돼서 사용자가 아예 안 하게 됐다. 사용자 요구: "정말 필요한 것만, 정말 망각되는 순간마다", "과목당 망각의 시민은 하나", "위급한 과목은 크고 붉게, 화난 것처럼", "머리 위 chat bubble에 할 일 목록 — 보통은 세부 지시보다 전체적으로 뭘 해야 하는지".
-
-- **저장은 그대로, 보이는 단위만 과목**: `recall.tasks`의 항목은 여전히 하나씩 간격반복(`scheduleNextReview`)된다. `recallCitizens()`가 미완료 항목을 `recallSubjectKey()`(=`canonSubject`)로 묶어 **과목당 시민 하나** `{subject, boxKey, items, urgency, mood, days, color}`를 만든다.
-- **상한**: `RECALL_SUBJECT_CEILING = 4`(동시에 돌아다니는 과목 수), `RECALL_ITEMS_PER_SUBJECT = 3`(말풍선 할 일 수). `consolidateRecallCitizens()`가 init마다 돌면서 **복습 이력이 없는 새 항목만** 과목당 3개·상위 4과목까지 남기고 덜어낸다 — 간격반복으로 돌아온 항목(`ratingHistory` 있음)은 절대 안 지움(그게 진짜 망각 시점이라서). 예전 데이터의 과포화도 이걸로 한 번에 정리됨.
-- **급한 정도** `citizenUrgency(items)` (0~1): 방치 일수(×0.08, 최대 0.4) + 돌아온 항목의 지난 자기평가(AGAIN +0.35 / HARD +0.22 / 그 외 +0.12) + 생성 시점 망각 위험(`riskAtCreate`×0.3) + 모델이 `urgent`로 표시했으면 +0.3. `citizenMood()`: ≥0.6 `angry`, ≥0.3 `worried`, 그 외 `calm`. 문구는 `CITIZEN_MOOD_LABEL`.
-- **언제 새로 만드나 — `forgettingCandidates()`**: `archiveLog` 최근 30일을 과목별로 모아 지수 망각곡선 `R = exp(-days / S)`, `S = 2·(1 + 0.5·min(횟수,8))·(약한 자기평가 있으면 0.6)`로 기억 유지율을 추정. **1일 이상 지났고 R < 0.7(`RECALL_RETENTION_THRESHOLD`)이며 아직 시민이 없는 과목만** 후보(수학·미분류 제외). 후보가 없으면 **API를 아예 안 부른다.** `maybeAutoGenerateRecall()`은 45분 간격 + 과목 상한 + 후보 유무를 다 통과해야만 `generateRecall()` 호출.
-- **`generateRecall()`**: 후보 과목(최대 4개, 한 번에 최대 2과목 생성)과 그 과목들의 완료 이력·완료한 복습·과신율만 프롬프트에 넣는다. 응답 스키마는 과목 단위 `{"subject","boxKey","urgent","todo":[1~3개]}`. 프롬프트 규칙: 평소엔 "세포호흡 전체 흐름 머릿속으로 그려보기"처럼 **전체 방향**, urgent일 때만 약점을 짚되 여전히 한 줄, 문체는 "~하기". 코드가 다시 한 번 막는 것: 후보 밖 과목, 이미 시민이 있는 과목, 같은 과목 중복 원소, 수학, todo 4개째부터. 예전의 예비군(`recallReserve`, 오늘의 학습기록에서 넘어오던 후보)·태그(`RECALL_TAGS` 중 CONNECTION 등)는 새 생성에서 안 씀(데이터 필드는 호환용으로 남아 있음).
-- **3D** (`buildCityScene`의 망각의 시민 블록): 시민 크기 `MOOD_LOOK` — calm 1.0 / worried 1.3 / angry 1.75배, 몸 색을 과목색에서 `RECALL_RED`로 0 / 0.45 / 0.82만큼 섞고 **emissive로 스스로 붉게 달아오르게**(조명 아래 틴트만으론 갈색으로 죽어서). worried/angry는 머리에서 붉은 김(`addHazard`)이 나고, angry는 느리게 쿵쿵 걸으면서(`stomp`) 좌우로 몸을 흔든다.
-- **말풍선**: `.city3d-bubbles` HTML 오버레이에 `cityBubbleHtml(c)` 버튼을 깔고, `placeCityBubbles()`가 매 프레임 머리 위치를 `Vector3.project()`로 화면 좌표로 바꿔 `transform`만 갱신(캔버스 가장자리에선 안쪽으로 밀어 넣음, 크기는 첫 측정값 캐시 — 매 프레임 `offsetWidth` 읽으면 리플로우). angry 말풍선은 빨간 배경 + 가끔 흔들림(`prefers-reduced-motion`이면 정지). 홈 미리보기·모바일에서는 첫 줄만. 말풍선/시민을 누르면 그 과목 패널(`renderCityInspectModal`의 `recallSubject` 분기)이 열려서 할 일을 하나씩 완료/삭제.
-- **되돌리기**: "필요 없음"으로 지운 항목은 `lastDeletedRecall`에 한 건 기억 → 패널과 도시 목록에 "되돌리기" 버튼(`undoDeleteRecall`). 같은 과목에 할 일이 남아 있으면 삭제해도 패널이 안 닫힌다.
-- 도시 섹션 목록도 과목 단위(`citizenGroupHtml`) — 급할수록 붉은 테두리/틴트.
-- **JSON 파싱 복구 로직** (이번 세션에 두 번 고침): `parseModelJsonArray(raw)`가 (1) 전체 문자열 파싱 → (2) `[`...`]` 슬라이스 파싱 → (3) 그래도 실패하면 `recoverJsonObjects(s)`로 **문자열 리터럴 상태와 `{}` 중첩 깊이를 직접 추적**하면서 개별 객체를 하나씩 파싱, 실패한 것만 건너뜀. 처음엔 이 복구 로직이 `if(닫는 ] 발견됨)` 안에만 있어서 `max_tokens`를 넘겨 응답이 중간에 끊긴 경우(닫는 `]`가 아예 없음)엔 작동을 안 했음 — `j`(닫는 괄호 위치)를 못 찾으면 문자열 끝까지 스캔하도록 고쳐서 해결. `generateRecall()`의 `max_tokens`도 2000→4000으로 올림. **이 종류의 버그를 또 만들지 않으려면**: 모델 응답을 파싱하는 곳은 항상 "부분적으로 유효한 데이터를 최대한 살리기" 전략을 쓰고, 하나라도 실패하면 전체를 버리는 코드를 넣지 말 것.
-
-## 완료 피드백 (Completion Feedback)
-
-망각의 시민 항목을 완료하면(`completeRecall`) **자동으로 대화창이 뜸** (과제 완료는 대화창 없이 바로 처리) (`openCompletionFeedback`) — 체크만으로는 "제대로 이해하고 끝냈는지 대충 끝냈는지" 구분이 안 되기 때문.
-
-**화면을 막지 않는 대화창(`.feedback-dock`)이다.** 오른쪽 아래에 떠 있고 뒤쪽은 그대로 조작할 수 있다. 완료할 때마다 모달이 흐름을 끊으면 결국 아무 생각 없이 닫아버리게 되기 때문. 그래서 `state.modal`에 얹지 않고 **`state.feedbackTargetId` 하나로만 생사가 결정된다** — 설정이나 알림창을 열어도 후기 대화창은 그대로 살아있어야 하므로. (모달 체인에 넣으면 다른 모달을 여는 순간 통째로 사라진다.)
-
-화면을 안 막는 만큼 답하는 도중 다른 걸 클릭해 리렌더가 날 수 있어서, `captureFeedbackDraft()`/`restoreFeedbackDraft()`가 쓰던 설명을 보존한다. 단 `data-target`을 비교해서 **그 사이 다른 항목을 완료했으면 초안을 버린다** — 남의 항목 설명이 딸려가면 안 되니까.
-
-**실제로 겪은 버그 — 등급 버튼이 곧 제출이었던 문제**: 원래는 등급 버튼(거의 기억 안 남/가물가물했음/잘 기억남/완벽했음)을 누르는 순간 바로 제출·종료됐다. 완료 후 설명을 쓰던 중 먼저 등급부터 고르려고 버튼을 눌렀는데 그 즉시 대화창이 닫히면서 쓰던 텍스트가 그대로 날아가는 걸 실사용 중 겪었다. **지금은 2단계로 분리했다**: `selectFeedbackRating(rating)`은 `state.feedbackSelectedRating`만 바꾸고 대화창을 안 닫는다(선택된 버튼은 파란색으로 하이라이트). 실제 반영은 별도의 "제출" 버튼(등급을 고르기 전엔 `disabled`)을 눌러야 `submitCompletionFeedback()`이 실행된다. **자기평가 선택과 자유 서술을 동시에 요구하는 UI를 다시 만들 때는 반드시 "고르기"와 "확정"을 분리할 것** — 버튼 클릭이 클릭 즉시 제출·종료로 이어지면 안 됨.
-
-**되돌리기(실행취소)**: 그래도 실수는 생긴다(엉뚱한 항목을 완료했거나, 등급을 잘못 누르고 이미 제출해버린 경우 등). `lastCompletion`에 가장 최근 완료 1건의 스냅샷(완료 직전 원본 객체)을 담아뒀다가 `undoLastCompletion()`으로 통째로 되돌릴 수 있다 — 알림 벨(🔔) 안에 "마지막 완료 취소" 섹션으로 노출됨. 여러 단계 실행취소는 지원 안 함(가장 최근 한 건만). `archiveLog`에서도 해당 항목을 지우는데, 이건 "append-only 원칙"에 대한 의도적 예외다 — 그 원칙은 정상적으로 쌓인 기록을 함부로 편집하지 말라는 뜻이지, 오조작으로 생긴 항목까지 영구 보존하라는 뜻은 아니라고 판단함. **복습(recall) 항목을 되돌릴 땐 `Object.assign`으로 병합하면 안 됨** — 스냅샷 시점엔 없던 필드(`recallRating` 등)가 기존 객체에 남아버린다. 배열에서 인덱스를 찾아 스냅샷 객체로 통째로 교체해야 깨끗하게 지워진다(직접 겪고 고친 버그).
-
-- **Anki 스타일 4단계 자기평가**: `RECALL_RATINGS = {AGAIN:'거의 기억 안 남', HARD:'가물가물했음', GOOD:'잘 기억남', EASY:'완벽했음'}`
-- 선택지 아래 자유 텍스트(`feedbackNoteInput`, 선택)도 받음.
-- `submitCompletionFeedback(rating)`이 `findAnyCompletedItem(id)`(teachers/personal/recall 완료 배열 세 군데를 id로 뒤져서 찾는 헬퍼, 실제 객체 참조 반환)로 대상을 찾아 `item.recallRating`/`item.feedbackNote`/`item.feedbackAt`을 채우고, **같은 id의 `archiveLog` 항목에도 `rating`/`note`를 동기화**함.
-- "그냥 넘어가기"(`skipCompletionFeedback`)로 건너뛸 수 있음 — 강제 아님.
-- 이 값들이 `archiveLog`를 통해 다음 망각의 시민 생성(망각곡선 후보 선정 + 프롬프트)에 그대로 들어감.
+사용자 요청("망각의 시민도 없애")으로 복습 생성(`generateRecall`, Anthropic API 직접 호출), 과목별 시민·말풍선, SM-2 스케줄러, 완료 후기 대화창, 캘리브레이션, 설정의 Claude API 키 칸, 알림의 "마지막 완료 취소"를 모두 삭제했다. `state.data.recall`/`recallRequests`/`recallReserve` 데이터는 로드·저장 시 그대로 보존만 한다(화면에선 안 쓰임). 이제 앱은 Anthropic API를 전혀 부르지 않는다.
 
 ## 아카이브 로그 (append-only 원자료)
 
 아카이브 *탭*과 주간 리포트는 2026-10에 제거됐지만 원자료는 남아 있다. **핵심 원칙**: `state.data.archiveLog`를 절대 편집하지 않고, 요약은 매번 여기서 다시 계산.
 
-- `logArchiveEvent(entry)`: `completeItem`/`completePersonalTask`/`completeRecall` 끝에서 호출. 엔트리 모양: `{id, ts, createdAt, subject, subjectKey, kind, text, attempts?}` — `rating`/`note`는 완료 피드백 제출 시 같은 id를 찾아서 채워넣음.
-- 쓰는 곳: `cityGrowth()`(도시 성장), `forgettingCandidates()`/`generateRecall()`(망각의 시민), `recentlyActive()`, 졸업 앨범의 복습 기록.
+- `logArchiveEvent(entry)`: `toggleAssignment`에서 과제를 완료할 때 `{id, ts, createdAt, subject, subjectKey, kind:'assignment', text}`로 남긴다(완료 취소하면 그 줄을 지움). 예전 수업 과제/자율학습/복습 기록도 그대로 남아 있다.
+- 쓰는 곳: `cityGrowth()`(도시 성장 — 나무 밀도).
 
 ## 알림 (Notification Bell)
 
 우상단 버튼이 설정에서 알림 벨로 바뀜(`renderTopbarMini`, `computeNotifications()`).
 
 - **의도적으로 좁은 범위**: 디데이가 정확히 D-7일 때만, 과제 마감이 정확히 3일 전/1일 전일 때만 알림. 그 외엔 조용함(사용자 요구사항 원문: "그 외엔 조용히 아무것도 안 뜸").
-- `renderNotificationsModal()`: 알림 목록 + 마지막 완료 되돌리기.
+- `renderNotificationsModal()`: 알림 목록.
 - `.notif-badge`로 벨 위에 알림 개수 표시.
 
 ## 도시(City) — 3D 시각화
 
-`CITY3D` 네임스페이스에 vendored three.js(OrbitControls 포함) + 커스텀 GLB 에셋(Kenney 에셋 병합)으로 만든 3D 씬. **미완료 과제 하나 = 집 한 채**(`collectCityCitizens` → `asgCityEntry`, 색은 `subjectOfTag`로 찾은 과목 색). 마감이 지난 과제만 흐려진다(`asgDecayStage`: D+1~2 → 1, D+3~6 → 2, 그 이상 → 3). 집을 누르면 옆 패널에서 바로 완료 처리. 완료한 과제는 그 주가 끝날 때까지 "졸업 예정"으로 남았다가 졸업 앨범(`renderGraduationArchive`)으로 넘어감(예전 수업 과제/자율학습 완료 기록도 앨범엔 그대로 남음). 차(수업 과제)는 더 이상 만들지 않는다.
+`CITY3D` 네임스페이스에 vendored three.js(OrbitControls 포함) + 커스텀 GLB 에셋(Kenney 에셋 병합)으로 만든 3D 씬. **미완료 과제 하나 = 집 한 채**(`collectCityCitizens` → `asgCityEntry`, 색은 `subjectOfTag`로 찾은 과목 색). 마감이 지난 과제만 흐려진다(`asgDecayStage`: D+1~2 → 1, D+3~6 → 2, 그 이상 → 3). 집을 누르면 옆 패널에서 바로 완료 처리. 완료한 과제는 그 주가 끝날 때까지 "졸업 예정"으로 남았다가 졸업 앨범(`renderGraduationArchive`)으로 넘어감(예전 수업 과제/자율학습 완료 기록도 앨범엔 그대로 남음). 차(수업 과제)는 더 이상 만들지 않는다. **도시 크기는 과제 수에 맞춰 커진다**(`isoGridDim`): 1채 → 1칸, ≤4 → 2×2, ≤9 → 3×3(+십자 도로), ≤16 → 4×4 … 끝없이(N은 1,2,4,5,7,8…, 3의 배수는 건너뜀). **자동차·행인은 병풍**: 도로 수에 비례해 차(최대 40)가 달리고 인도엔 행인(최대 24)이 걷고, 빈 구획엔 주민이 어슬렁거린다. 도로가 없는 작은 마을(N≤2)은 땅 가장자리에 주민 3명. 셋 다 누를 수 없다.
 
 **중요**: 3D 캔버스 호스트(`CITY3D.host`, `#city3dSlot`에 장착됨)는 `#app.innerHTML`이 갈아엎어질 때마다 `mountCity3D()`가 매번 새로 생긴 슬롯에 재장착함(호스트 자체는 재사용, DOM에서 옮기기만 함). 렌더 루프 시작/정지는 스크롤스파이가 도시 섹션이 보일 때만 관리함(위 "스크롤 내비게이션" 참고).
 
@@ -200,14 +150,6 @@
 `boxKey`는 홈 화면 박스 중 하나(`math`/`sci-earth`/`sci-bio`/`sci-chem`/`sci-phys`/`cs`/`hum`) 또는 `null`. 교사/과목/시간표 로스터는 `CATS`, `TIMETABLE` 상수, 로테이션은 `ROTATIONS` 상수, 홈 박스 구성은 `BOXES` 상수 — 전부 `index.html` 안에서 직접 수정.
 
 **중요**: `archiveLog`는 append-only 원자료이므로 절대 필터링/삭제하지 말 것. 통계가 필요하면 항상 여기서 다시 계산하는 함수를 만들 것(기존 데이터를 다른 곳에 복사해서 캐싱하지 말 것 — 원자료와 어긋날 위험).
-
-## AI 기능 (Anthropic API, 브라우저 직접 호출)
-
-한 곳에서 `fetch('https://api.anthropic.com/v1/messages', {...headers:{'x-api-key':..., 'anthropic-dangerous-direct-browser-access':'true'}})` 패턴을 씀 — `model:'claude-sonnet-5'`:
-
-- `generateRecall()` — 망각의 시민 생성 (망각곡선 후보가 있을 때만)
-
-API 키는 `localStorage`(`organizer-anthropic-key`)에만 저장, 내보내기 백업에 안 들어감, 오직 위 기능에서만 쓰임. `modelText(data)`로 텍스트 추출 후 `parseModelJsonArray`로 파싱.
 
 ## Classroom 자동 동기화 (과제 + 공지 + 자료)
 
