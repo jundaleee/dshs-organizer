@@ -186,58 +186,6 @@
   .home-date{font-size:13px;color:var(--text-3);margin-bottom:6px;}
   .home-greeting{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 40px;}
 
-  /* ---- home: 과목별 박스 (실제 할 일 텍스트 + 선생님 이름이 잘 보이도록 큼직하게) ---- */
-  .box-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:24px;align-items:start;
-  }
-  .box-drag{position:relative;touch-action:none;will-change:transform;}
-  .box-drag.dragging{z-index:5;}
-  .box-float{
-    animation:boxFloat var(--float-dur,7s) ease-in-out infinite;
-    animation-delay:var(--float-delay,0s);
-    will-change:transform;
-  }
-  .box-drag.dragging .box-float{animation-play-state:paused;}
-  @keyframes boxFloat{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-5px);}
-  }
-  @keyframes boxDrop{
-    0%{transform:scale(1);} 35%{transform:scale(1.04);} 65%{transform:scale(.98);} 100%{transform:scale(1);}
-  }
-  .box-cell{
-    min-height:150px;display:flex;flex-direction:column;
-    background:var(--glass);
-    -webkit-backdrop-filter:blur(var(--blur)) saturate(1.8);
-    backdrop-filter:blur(var(--blur)) saturate(1.8);
-    border:1px solid var(--border);border-top-color:var(--border-hi);
-    border-radius:20px;padding:16px 18px 12px;
-    position:relative;overflow:hidden;color:var(--text);isolation:isolate;
-    cursor:grab;transition:box-shadow var(--dur) var(--ease);
-  }
-  .box-cell button{cursor:pointer;}
-  .box-drag.dragging .box-cell{cursor:grabbing;box-shadow:0 18px 40px rgba(0,0,0,.45);}
-  .box-cell.drop-bounce{animation:boxDrop .34s ease;}
-  .box-cell::after{content:'';position:absolute;top:-60%;right:-40%;width:85%;height:150%;background:var(--qg);opacity:.30;filter:blur(34px);border-radius:50%;pointer-events:none;z-index:0;}
-  .box-head{position:relative;z-index:1;display:block;width:100%;background:none;border:none;padding:4px 6px;margin:-4px -6px 10px;text-align:left;color:var(--text);border-radius:10px;transition:background var(--dur) var(--ease);}
-  .box-head:hover{background:var(--glass-strong);}
-  .box-label{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25;}
-  .box-meta{font-size:11px;color:var(--text-3);margin-top:2px;}
-  .box-tasks{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;}
-  .box-task-row{display:flex;align-items:flex-start;gap:9px;min-width:0;cursor:grab;border-radius:9px;
-    transition:transform 260ms cubic-bezier(.34,1.56,.64,1),box-shadow 200ms var(--ease),background 200ms var(--ease),opacity var(--dur) var(--ease);}
-  .box-task-row.dragging-task{opacity:.4;}
-  .box-task-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border-strong);flex-shrink:0;margin-top:1px;background:var(--glass);display:flex;align-items:center;justify-content:center;padding:0;transition:border-color var(--dur) var(--ease);}
-  .box-task-check svg{width:11px;height:11px;opacity:0;transform:scale(.4);}
-  .box-task-check:hover{border-color:var(--qc,var(--blue));}
-  .box-task-main{min-width:0;flex:1;}
-  .box-task-text{font-size:12.5px;line-height:1.4;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .box-task-tag{font-size:10px;color:var(--text-3);margin-top:1px;}
-  .box-empty{font-size:11px;color:var(--text-3);}
-  @media(max-width:639px){
-    .box-grid{grid-template-columns:1fr;}
-  }
-
   /* ---- 디데이 + 오늘의 명언을 가로로 절반씩 ---- */
   .dday-sw-row{
     display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:20px;
@@ -298,29 +246,6 @@
   @keyframes quoteSwap{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
   @media(prefers-reduced-motion:reduce){ .quote-swap .quote-text,.quote-swap .quote-who{animation:none;} }
 
-  /* ---- 홈 할 일 카드를 길게 눌렀다 끌어서 지우기 ---- */
-  .task-trash{
-    position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;z-index:65;
-    background:rgba(20,22,28,.9);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
-    border:1px solid var(--border-strong);color:var(--text-2);
-    opacity:0;transform:scale(.7);pointer-events:none;
-    box-shadow:0 12px 28px rgba(0,0,0,.4);
-    transition:opacity 200ms var(--ease),transform 200ms var(--ease),background 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease);
-  }
-  .task-trash svg{width:24px;height:24px;}
-  .task-trash.visible{opacity:1;transform:scale(1);pointer-events:auto;}
-  .task-trash.drag-over{background:var(--glass-press);border-color:var(--border-hi);color:var(--text);transform:scale(1.18);}
-  @keyframes taskTrashPop{0%{transform:scale(1.18);}50%{transform:scale(.85);}100%{transform:scale(0);opacity:0;}}
-  .task-trash.deleted{animation:taskTrashPop 320ms var(--ease) forwards;}
-  /* 길게 누르면 카드가 붕 떠오른다 (스프링 이징으로 살짝 튕기며) */
-  .box-task-row.longpress-armed{transform:translateY(-7px) scale(1.045);z-index:20;position:relative;
-    background:var(--glass-strong);box-shadow:0 16px 34px rgba(0,0,0,.5);}
-  /* 떠오른 항목이 카드 밖으로 나올 수 있게 (그 사이엔 배경 글로우 잠깐 끔) */
-  .box-cell:has(.box-task-row.longpress-armed){overflow:visible;}
-  .box-cell:has(.box-task-row.longpress-armed)::after{opacity:0;}
-  @media(max-width:639px){ .task-trash{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));} }
-
   .section{margin-bottom:36px;}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:10px;}
   .section-title{font-size:12.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.055em;}
@@ -351,7 +276,6 @@
   .task-row.stale::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--orange);animation:taskStaleGlow 2.4s ease-in-out infinite;}
   @keyframes taskStaleGlow{0%,100%{opacity:.4;}50%{opacity:1;}}
   .task-stale-badge{font-size:10.5px;color:var(--orange);font-weight:600;margin-top:3px;}
-  .box-task-row.stale .box-task-tag{color:var(--orange);font-weight:600;}
 
   /* ---- assignment rows ---- */
   .asg-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--border);}
@@ -365,7 +289,9 @@
   .asg-tag{font-size:12px;color:var(--text-3);}
   .asg-title{font-size:14.5px;margin-top:1px;word-break:break-word;}
   .asg-row.done .asg-title{text-decoration:line-through;text-decoration-color:var(--border-strong);}
-  .asg-due{font-size:12.5px;color:var(--text-2);flex-shrink:0;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .asg-due{font-size:12.5px;color:var(--text-2);flex-shrink:0;font-variant-numeric:tabular-nums;white-space:nowrap;
+    display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
+  .asg-date{font-size:11px;font-weight:400;color:var(--text-3);}
   .asg-due.urgent{color:var(--orange);font-weight:600;}
   .asg-due.overdue{color:var(--red);font-weight:600;}
   .asg-del{width:24px;height:24px;border-radius:50%;border:none;background:none;color:var(--text-3);flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--dur);}
@@ -464,6 +390,7 @@
   .completed-link:hover{color:var(--text);}
 
   /* ---- materials/notices ---- */
+  .mat-subj-tabs{display:flex;flex-wrap:wrap;border-radius:18px;margin-bottom:20px;}
   .mat-cols{display:flex;gap:28px;align-items:flex-start;}
   .mat-col{flex:1 1 0;min-width:0;}
   .mat-col + .mat-col{border-left:1px solid var(--border);padding-left:28px;}
@@ -516,11 +443,6 @@
   .rot-btn.active{background:var(--blue);color:#fff;font-weight:600;}
 
 
-  .completed-modal .item{padding:11px 4px;border-bottom:1px solid var(--border);}
-  .completed-modal .item:last-child{border-bottom:none;}
-  .completed-modal .item-top{display:flex;align-items:flex-start;gap:10px;}
-  .completed-modal .item-text{flex:1;font-size:13.5px;}
-  .completed-modal .item-date{font-size:11px;color:var(--text-3);margin-top:4px;}
 
   /* ---- 도시 (City, beta) ---- */
   .recall-note{font-size:12px;color:var(--text-3);margin-bottom:10px;line-height:1.55;}
@@ -532,20 +454,9 @@
   .city-growth-track{height:5px;border-radius:3px;background:var(--glass-strong);overflow:hidden;}
   .city-growth-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width 600ms var(--ease);}
   .city-growth-sub{font-size:11.5px;color:var(--text-3);line-height:1.55;margin-top:8px;}
-  /* 과목을 잇기 (홈) */
-  .conn-note{font-size:11.5px;color:var(--text-3);line-height:1.55;margin-bottom:10px;}
-  .conn-row{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;
-    background:var(--glass);border:1px solid var(--border);border-radius:var(--r-md);
-    padding:10px 13px;margin-bottom:8px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));}
-  .conn-row:hover{background:var(--glass-strong);}
-  .conn-pair{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);}
-  .conn-pair i{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-  .conn-pair em{font-style:normal;color:var(--text-3);margin:0 1px;}
-  .conn-text{font-size:12.5px;color:var(--text-2);line-height:1.5;}
   .city-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text-3);margin-bottom:14px;}
   .city-legend span{display:inline-flex;align-items:center;gap:6px;}
   .cl-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
-  .cl-dot.cl-car{background:var(--blue);}
   .cl-dot.cl-house{background:var(--teal);border-radius:50%;}
   .cl-dot.cl-fade{background:var(--orange);opacity:.65;}
   .city-graduating{font-size:12.5px;color:var(--text-2);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid var(--border);border-radius:var(--r-md);padding:9px 13px;margin-bottom:18px;}
@@ -634,11 +545,6 @@
   .cz-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .city-inspect-text{font-size:14.5px;line-height:1.5;margin-bottom:8px;}
   .city-inspect-meta{font-size:12.5px;color:var(--text-3);margin-bottom:16px;}
-  .city-fix-flourish{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0;font-size:13px;color:var(--text-2);}
-  .city-fix-icon{color:var(--blue);animation:cityFixDrive 700ms ease-in-out;}
-  .city-fix-flourish.fire .city-fix-icon{color:var(--red);}
-  .city-fix-icon svg{width:40px;height:40px;}
-  @keyframes cityFixDrive{0%{transform:translateX(-40px);opacity:0;}30%{opacity:1;}100%{transform:translateX(40px);opacity:0;}}
 
   .city-grad-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);}
   .city-grad-row:last-child{border-bottom:none;}
@@ -669,7 +575,6 @@
   <main class="main"><div class="main-inner" id="app"></div></main>
 </div>
 <div id="bottomNavSlot"></div>
-<div class="task-trash" id="taskTrashZone" aria-hidden="true"></div>
 <input type="file" id="importFile" accept="application/json" style="display:none">
 
 <script>
@@ -696,9 +601,6 @@
       soc:{ label:"사회", teachers:["김현심"] }
     }}
   };
-
-  const REPETITION_SUBJECTS = new Set(['math|math','sci|phys']);
-  function isRepetitionSubject(c,s){ return REPETITION_SUBJECTS.has(c+'|'+s); }
 
   // 부서(카테고리) 라벨과 과목 라벨이 다를 때 같은 과목이 통계에서 둘로 갈라지는 것 방지.
   // 예: 자율학습은 박스 라벨 '정보과학과', 수업 과제는 과목 라벨 '정보과학'으로 저장돼
@@ -809,12 +711,6 @@
   }
   function entryTeacher(entry){ return entryTeacherFor(entry, now); }
 
-  const CORNERS = [
-    {key:'review', label:'수업 과제'},
-    {key:'self',   label:'자율 학습'},
-    {key:'tips',   label:'꿀팁'}
-  ];
-
   const TEACHER_LIST = [];
   Object.keys(CATS).forEach(c=>{
     Object.keys(CATS[c].subjects).forEach(s=>{
@@ -824,8 +720,31 @@
     });
   });
 
+  // Classroom 수업 이름(tag)이나 직접 적은 "관련 과목"을 과목으로 묶는다 — 과목 키워드가 먼저,
+  // 그다음 선생님 이름. 둘 다 없으면 수업 이름 그대로 한 과목으로 취급한다.
+  const SUBJECT_MATCH = [
+    {label:'수학',     box:'math',      keys:['수학','미적','기하','확률','통계']},
+    {label:'물리학',   box:'sci-phys',  keys:['물리']},
+    {label:'화학',     box:'sci-chem',  keys:['화학']},
+    {label:'생명과학', box:'sci-bio',   keys:['생명','생물']},
+    {label:'지구과학', box:'sci-earth', keys:['지구']},
+    {label:'정보과학', box:'cs',        keys:['정보','컴퓨터','프로그래밍']},
+    {label:'국어',     box:'hum',       keys:['국어','문학','화법','작문','독서','언어와']},
+    {label:'영어',     box:'hum',       keys:['영어','english']},
+    {label:'사회',     box:'hum',       keys:['사회','역사','한국사','지리','경제','윤리','정치']}
+  ];
+  const SUBJECT_ORDER = SUBJECT_MATCH.map(s=>s.label);
+  function subjectOfTag(tag){
+    const raw = String(tag||'').trim();
+    const low = raw.toLowerCase();
+    const hit = SUBJECT_MATCH.find(s=>s.keys.some(k=>low.includes(k)));
+    if(hit) return {label:hit.label, box:hit.box};
+    const t = TEACHER_LIST.find(x=>raw.includes(x.teacher));
+    if(t){ const m = SUBJECT_MATCH.find(s=>s.label===t.subjLabel); if(m) return {label:m.label, box:m.box}; }
+    return {label: raw || '기타', box:null};
+  }
+
   function tKey(c,s,t){ return c+'|'+s+'|'+t; }
-  function teacherKeyByName(name){ const x = TEACHER_LIST.find(t=>t.teacher===name); return x?x.key:null; }
   function splitTKey(key){ const [cat,subj,teacher]=key.split('|'); return {cat,subj,teacher}; }
   function defaultTeacherData(){ return {review:[],self:[],tips:[],completed:[],memo:'',info:''}; }
   function genId(){ return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
@@ -848,15 +767,12 @@
   /* ============ 오늘 정보 ============ */
   const now = new Date();
   const todayKey = DAYKEY[now.getDay()] || null;
-  const todayPeriods = todayKey ? TIMETABLE[todayKey] : [];
   const DAYNAME_FULL = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
   const MONTHNAME = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
   const todayDateStr = `${MONTHNAME[now.getMonth()]} ${now.getDate()}일 ${DAYNAME_FULL[now.getDay()]}`;
   const todayMid = new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
   function toISODate(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
   const todayISO = toISODate(now);
-  const TODAY_TEACHERS = new Set(todayPeriods.map(entryTeacher).filter(Boolean));
-  function hasClassToday(t){ return TODAY_TEACHERS.has(t); }
   function greetingWord(){
     const h = now.getHours();
     if(h<11) return '좋은 아침이야';
@@ -909,31 +825,13 @@
     view:'home',
     activeSection:null,
     modal:null,
-    quickAddKey:null, quickAddCorner:'review',
     asgSortMode:'due',
     cityView:'main', cityInspectTarget:null, editingAssignment:null, editingTask:null,
     ddayAddOpen:false, feedbackTargetId:null, feedbackSelectedRating:null,
-    matExpanded:false, noticeExpanded:false,
+    matSubject:null, matExpanded:false, noticeExpanded:false,
     data:buildSkeleton()
   };
   function getTD(key){ return state.data.teachers[key]; }
-
-  /* ============ 복습 우선순위 모델 ============ */
-  const CURVE = [1,3,7,14,30];
-  const STAGE_LABELS = ['신규','1차 복습','2차 복습','3차 복습','4차 복습','망각위험'];
-  function urgency(item, repetitionMode){
-    const days = Math.max(0, Math.floor((Date.now()-item.createdAt)/86400000));
-    let stage;
-    if(days<1) stage=0; else if(days<3) stage=1; else if(days<7) stage=2; else if(days<14) stage=3; else if(days<30) stage=4; else stage=5;
-    let suffix='';
-    if(repetitionMode && item.reps>0){
-      const reduce = Math.floor(item.reps/2);
-      if(reduce>0){ stage = Math.max(0, stage-reduce); suffix = ` · 풀이 ${item.reps}회 반영`; }
-    }
-    if(item.retry){ stage = 5; suffix = ' · 재교정 필요'; }
-    const pct = Math.min(100, (days/30)*100);
-    return {days, stage, label:`D+${days} · ${STAGE_LABELS[stage]}${suffix}`, pct};
-  }
 
   /* ============ 아이콘 ============ */
   function icon(name){
@@ -972,18 +870,16 @@
 
   const NAV_ITEMS = [
     {view:'home', label:'홈', icon:'home', color:'var(--blue)'},
-    {view:'tasks', label:'할 일', icon:'tasks', color:'var(--green)'},
-    {view:'assignments', label:'과제', icon:'assignments', color:'var(--orange)'},
     {view:'schedule', label:'시간표', icon:'schedule', color:'var(--purple)'},
     {view:'materials', label:'자료', icon:'materials', color:'var(--indigo)'},
     {view:'city', label:'도시', icon:'city', color:'var(--teal)'}
   ];
 
   /* ============ 렌더 ============ */
-  // 홈→할일→과제→시간표→자료→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
+  // 홈(과제)→시간표→자료→도시 전체가 화면 전환 없이 한 장의 긴 페이지처럼
   // 이어져서 그려진다(애플 홈페이지처럼). 실제 브라우저 스크롤만 쓰고, 지금 보고 있는
   // 섹션은 스크롤 위치를 직접 계산해서 판단한다(가짜로 탭을 갈아치우지 않음).
-  const SCROLL_CHAIN = ['home','tasks','assignments','schedule','materials','city'];
+  const SCROLL_CHAIN = ['home','schedule','materials','city'];
   const SCROLL_TRIGGER_LINE = 140; // 뷰포트 위에서 이 지점을 넘어간 섹션을 "지금 보는 중"으로 간주
   let lastRenderedView = null; // 같은 화면 안에서 다시 그릴 땐(체크박스 클릭 등) fade-in을 안 태우려고 추적
   let chainModeActive = false;
@@ -991,8 +887,6 @@
   function renderChainSection(v){
     switch(v){
       case 'home': return renderHome();
-      case 'tasks': return renderTasksPage();
-      case 'assignments': return renderAssignmentsPage();
       case 'schedule': return renderSchedulePage();
       case 'materials': return renderMaterialsPage();
       case 'city': return renderCityPage();
@@ -1020,8 +914,6 @@
     const feedbackDraft = captureFeedbackDraft();
     document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
-    else if(state.modal==='completedPersonal') document.body.insertAdjacentHTML('beforeend', renderCompletedPersonalModal());
-    else if(state.modal==='quickAdd') document.body.insertAdjacentHTML('beforeend', renderQuickAddModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
     if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
@@ -1033,8 +925,6 @@
     if(githubTokenInput) githubTokenInput.value = getGithubToken();
     const nameInput = document.getElementById('studentNameInput');
     if(nameInput) nameInput.value = getStudentName();
-    const quickAddInput = document.getElementById('quickAddInput');
-    if(quickAddInput) quickAddInput.focus();
     applyA11yLabels();
   }
   function render(){
@@ -1083,8 +973,6 @@
     const feedbackDraft = captureFeedbackDraft();
     document.querySelectorAll('.modal-overlay, .feedback-dock, .notif-pop').forEach(el=>el.remove());
     if(state.modal==='settings') document.body.insertAdjacentHTML('beforeend', renderSettingsModal());
-    else if(state.modal==='completedPersonal') document.body.insertAdjacentHTML('beforeend', renderCompletedPersonalModal());
-    else if(state.modal==='quickAdd') document.body.insertAdjacentHTML('beforeend', renderQuickAddModal());
     else if(state.modal==='cityInspect') document.body.insertAdjacentHTML('beforeend', renderCityInspectModal());
     else if(state.modal==='notifications') document.body.insertAdjacentHTML('beforeend', renderNotificationsModal());
     if(state.feedbackTargetId) document.body.insertAdjacentHTML('beforeend', renderCompletionFeedbackModal());
@@ -1099,8 +987,6 @@
     if(githubTokenInput) githubTokenInput.value = getGithubToken();
     const nameInput = document.getElementById('studentNameInput');
     if(nameInput) nameInput.value = getStudentName();
-    const quickAddInput = document.getElementById('quickAddInput');
-    if(quickAddInput) quickAddInput.focus();
 
     // 스크롤 위치 이동/복원은 DOM이 실제로 반영된 뒤(레이아웃 계산 가능해진 뒤)에 처리
     if(chainModeActive){
@@ -1112,7 +998,7 @@
         const sec = document.getElementById('sec-'+restoreOffset.id);
         if(sec) window.scrollTo(0, sec.offsetTop + restoreOffset.rel);
       } else if(!wasChainMode){
-        window.scrollTo(0, 0); // 홈에서 갓 들어왔는데 특정 목적지가 없으면 맨 위(할 일)부터
+        window.scrollTo(0, 0); // 홈에서 갓 들어왔는데 특정 목적지가 없으면 맨 위(과제)부터
       }
       updateActiveSectionFromScroll();
       updateNavActiveClasses();
@@ -1124,7 +1010,7 @@
      (호출부 20곳을 일일이 고치는 대신 렌더 끝에서 한 번에 훑는다) */
   const A11Y_FALLBACK = [
     ['.modal-close', '닫기'],
-    ['.task-check, .box-task-check, .asg-check', '완료 처리'],
+    ['.task-check, .asg-check', '완료 처리'],
     ['[data-action="openNotifications"]', '알림'],
     ['[data-action="openSettings"]', '설정'],
     ['[data-action="goView"][data-view]', null]   // 라벨 텍스트가 이미 있음 — 건드리지 않음
@@ -1253,59 +1139,7 @@
   ];
   const BOX_KEYS = new Set(BOXES.map(b=>b.key));
 
-  // 박스마다 살짝 다르게 떠다니도록 key 기반으로 고정된 값을 뽑음 (매 렌더마다 안 바뀌게)
   function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))|0; } return Math.abs(h); }
-  function boxFloatVars(key){
-    const h = hashStr(key);
-    const dur = 6.5 + (h%30)/10;
-    const delay = -((h>>3)%100)/100*dur;
-    const rot = (0.5 + ((h>>5)%6)/10) * (h%2 ? 1 : -1);
-    return {dur, delay, rot};
-  }
-  const boxDragOffsets = {}; // 세션 동안만 유지 (새로고침하면 제자리로)
-
-  function boxTeachers(box){
-    return TEACHER_LIST.filter(x=>x.cat===box.cat && (!box.subj || x.subj===box.subj));
-  }
-
-  function boxTaskItems(box){
-    let items = [];
-    boxTeachers(box).forEach(x=>{
-      const td = state.data.teachers[x.key];
-      const rep = isRepetitionSubject(x.cat, x.subj);
-      td.review.forEach(item=> items.push({x, item, corner:'review', kind:'teacher', days:urgency(item,rep).days}));
-      td.self.forEach(item=> items.push({x, item, corner:'self', kind:'teacher', days:Math.floor((Date.now()-item.createdAt)/86400000)}));
-    });
-    (state.data.personal?.tasks||[]).filter(p=>p.boxKey===box.key).forEach(item=>{
-      items.push({item, kind:'personal', days:Math.floor((Date.now()-item.createdAt)/86400000)});
-    });
-    items.sort((a,b)=>b.days-a.days);
-    return items;
-  }
-
-  function boxTaskRowHtml(q){
-    const stale = q.days>=4;
-    if(q.kind==='personal'){
-      return `<div class="box-task-row ${stale?'stale':''}" draggable="true" data-drag-type="personal" data-drag-id="${q.item.id}">
-        <button class="box-task-check" data-action="completePersonal" data-id="${q.item.id}">${icon('check')}</button>
-        <div class="box-task-main">
-          <div class="box-task-text" title="${escapeHtml(q.item.text)}">${escapeHtml(q.item.text)}</div>
-          <div class="box-task-tag">자율${stale?` · ${q.days}일째`:''}</div>
-        </div>
-      </div>`;
-    }
-    return `<div class="box-task-row ${stale?'stale':''}" draggable="true" data-drag-type="teacher" data-drag-key="${q.x.key}" data-drag-corner="${q.corner}" data-drag-id="${q.item.id}">
-      <button class="box-task-check" data-action="completeItem" data-corner="${q.corner}" data-key="${q.x.key}" data-id="${q.item.id}">${icon('check')}</button>
-      <div class="box-task-main">
-        <div class="box-task-text" title="${escapeHtml(q.item.text)}">${escapeHtml(q.item.text)}</div>
-        <div class="box-task-tag">${q.x.teacher} · ${q.corner==='review'?'과제':'자율'}${stale?` · ${q.days}일째`:''}</div>
-      </div>
-    </div>`;
-  }
-
-  // 과목별 학습 시간을 재는 기능이 없어서(체크 여부만 있음), "이번 주 완료 개수"를 시간 대신 프록시로 씀.
-  // 정확도는 떨어지지만 "이번 주 이 과목 하나도 안 건드림" 정도는 충분히 잡아냄.
-
   /* ---- 오늘의 명언 (예전 스톱워치/뽀모도로 자리) ----
      하루 두 번(오전 0~12시 / 오후 12~24시) 한 개씩, 리스트 순서대로 계속 돈다.
      "지칠 때 위로" 장은 매일 보라고 있는 게 아니라서 순환에서 빼고 버튼으로만 꺼낸다. */
@@ -1416,69 +1250,12 @@
     </div>`;
   }
 
-  function boxLabelForKey(key){
-    const b = BOX_KEYS.has(key) && BOXES.find(x=>x.key===key);
-    return b ? b.label : null;
-  }
   function boxColorForKey(key){
     const b = BOX_KEYS.has(key) && BOXES.find(x=>x.key===key);
     return b ? b.qc : 'var(--text-3)';
   }
-  // 잇는 상대 과목이 실제로 있는 것만 — subjectB도 boxKeyB도 없으면 "↔ ?"가 되어 버리므로 제외
-  function connectionRecalls(){
-    return pendingRecall().filter(t=>t.tag==='CONNECTION' && ((t.subjectB && t.subjectB.trim()) || BOX_KEYS.has(t.boxKeyB)));
-  }
-  // 홈은 과목을 완전히 분리된 박스로 보여준다 — 과목 간 연결을 스스로 볼 자리가 없다.
-  // 서로 다른 과목을 잇는 복습 항목이 있으면 여기서 한 줄로 묶어 보여준다.
-  function renderConnectionStrip(){
-    const cs = connectionRecalls();
-    if(!cs.length) return '';
-    const rows = cs.map(t=>{
-      const a = t.subject || '';
-      const b = t.subjectB || boxLabelForKey(t.boxKeyB) || '?';
-      const ca = recallColor(t), cb = boxColorForKey(t.boxKeyB);
-      return `<button class="conn-row" data-action="openCityInspect" data-kind="recall" data-id="${t.id}">
-        <span class="conn-pair"><i style="background:${ca}"></i>${escapeHtml(a)}<em>↔</em><i style="background:${cb}"></i>${escapeHtml(b)}</span>
-        <span class="conn-text">${escapeHtml(t.text)}</span>
-      </button>`;
-    }).join('');
-    return `<div class="section">
-      <div class="section-head"><div class="section-title">과목을 잇기</div></div>
-      <div class="conn-note">다른 과목의 개념이 같은 구조일 때 이어서 복습해 — 홈이 과목별로 갈라져 있어도 여기서는 연결된다.</div>
-      ${rows}
-    </div>`;
-  }
   function renderHome(){
     const name = getStudentName();
-
-    const boxHtml = BOXES.map(box=>{
-      const teachers = boxTeachers(box);
-      const todayCount = teachers.filter(x=>hasClassToday(x.teacher)).length;
-      const all = boxTaskItems(box);
-      const subjAttr = box.subj?`data-subj="${box.subj}"`:'';
-      const tasksHtml = all.length===0
-        ? `<div class="box-empty">할 일 없음</div>`
-        : all.map(boxTaskRowHtml).join('');
-      const fv = boxFloatVars(box.key);
-      const off = boxDragOffsets[box.key] || {x:0, y:0};
-      return `<div class="box-drag" data-boxkey="${box.key}" style="transform:translate(${off.x}px,${off.y}px);">
-        <div class="box-float" style="--float-dur:${fv.dur}s;--float-delay:${fv.delay}s;">
-          <div class="box-cell" style="--qc:${box.qc};--qg:${box.qg}">
-            <button class="box-head" data-action="goCategory" data-cat="${box.cat}" ${subjAttr}>
-              <div class="box-label">${box.label}</div>
-              <div class="box-meta">${todayCount>0?`오늘 수업 ${todayCount}`:`선생님 ${teachers.length}`}</div>
-            </button>
-            <div class="box-tasks">${tasksHtml}</div>
-          </div>
-        </div>
-      </div>`;
-    }).join('');
-
-    const allPending = state.data.assignments.filter(a=>!a.done).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
-    const pending = allPending.slice(0,3);
-    const asgHtml = pending.length===0
-      ? `<div class="empty">등록된 과제가 없어.</div>`
-      : pending.map(a=>assignmentRowHtml(a,false)).join('');
 
     const left = `
       <div class="home-date">${todayDateStr}</div>
@@ -1489,14 +1266,7 @@
         ${renderQuoteCard()}
       </div>
 
-      <div class="box-grid">${boxHtml}</div>
-
-      ${renderConnectionStrip()}
-
-      <div class="section">
-        <div class="section-head"><div class="section-title">임박한 과제</div><button class="section-link" data-action="goView" data-view="assignments">전체 보기</button></div>
-        ${asgHtml}
-      </div>`;
+      ${renderAssignmentsBlock()}`;
 
     // 데스크탑에서만 오른쪽에 살아있는 도시 미리보기를 띄운다 (좁은 화면에선 3D를 아예 안 받음).
     // 도시 섹션의 #city3dSlot과는 별도 id(#city3dSlotHome)를 써야 함 — 홈과 도시가 이제
@@ -1515,6 +1285,7 @@
     </div>`;
   }
 
+  function asgDdayLabel(dLeft){ return dLeft>0?`D-${dLeft}`:(dLeft===0?'D-DAY':`D+${Math.abs(dLeft)} 지남`); }
   const PRIORITY_LABELS = {high:'상', mid:'중', low:'하'};
   const PRIORITY_RANK = {high:0, mid:1, low:2};
   function assignmentRowHtml(a, showCheckbox){
@@ -1536,7 +1307,7 @@
     }
     const dueMid = new Date(a.dueDate+'T00:00:00').getTime();
     const dLeft = Math.round((dueMid-todayMid)/86400000);
-    const ddLabel = dLeft>0?`D-${dLeft}`:(dLeft===0?'D-DAY':`D+${Math.abs(dLeft)} 지남`);
+    const ddLabel = asgDdayLabel(dLeft);
     const ddClass = dLeft<0?'overdue':(dLeft<=2?'urgent':'');
     const priorityRow = (showCheckbox && !a.done) ? `<div class="asg-priority">
       <span class="asg-priority-label">가성비</span>
@@ -1549,7 +1320,7 @@
         <div class="asg-title">${a.link?`<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="row-link">${escapeHtml(a.title)} ${icon('external')}</a>`:escapeHtml(a.title)}</div>
         ${priorityRow}
       </div>
-      <div class="asg-due ${ddClass}">${ddLabel}</div>
+      <div class="asg-due ${ddClass}"><span class="asg-date">${escapeHtml(fmtShortDate(a.dueDate))}</span>${ddLabel}</div>
       <button class="asg-del" title="수정" data-action="editAssignment" data-id="${a.id}">${icon('pencil')}</button>
       <button class="asg-del" title="삭제" data-action="deleteAssignment" data-id="${a.id}">${icon('trash')}</button>
     </div>`;
@@ -1562,8 +1333,6 @@
     </div>`;
   }
 
-  /* ---- Tasks ---- */
-  function itemStaleDays(item){ return Math.floor((Date.now()-item.createdAt)/86400000); }
 
   // 할 일 인라인 수정 — 수업 과제 / 자율학습 / 망각의 시민이 같은 폼을 쓴다
   function isEditingTask(kind, id, key, corner){
@@ -1583,46 +1352,6 @@
           <button class="btn" ${o.saveAttrs}>저장</button>
           <button class="btn-outline" data-action="cancelTaskEdit">취소</button>
         </div>
-      </div>
-    </div>`;
-  }
-  function renderTasksPage(){
-    const boxOptionsHtml = BOXES.map(b=>`<option value="${b.key}">${b.label}</option>`).join('');
-    const teacherOptionsHtml = TEACHER_LIST.map(x=>`<option value="${x.key}">${escapeHtml(x.subjLabel)} · ${escapeHtml(x.teacher)}</option>`).join('');
-
-    return `<div class="fade-in">
-      <div class="page-head"><h1>할 일</h1></div>
-
-      <div class="ai-box">
-        <div class="ai-head">${icon('sparkle')} 무엇이든 붙여넣기 → 자동 분류</div>
-        <div class="ai-desc">수업 내용, 할 일, 공부 계획을 자유롭게 적으면 수업 과제 · 자율학습으로 알아서 나눠서 추가해줘. 특정 선생님 수업이면 그 선생님한테 연결되고, 자율학습이어도 가능하면 관련 과목 박스에 연결돼. 정말 어느 과목인지도 알 수 없으면 미분류로 들어가.</div>
-        <textarea class="ai-textarea" id="taskClassifyInput" placeholder="예: 내일까지 물리 3단원 다시 풀어보기 / 수학 기출 5개 풀기 / 영어단어 100개 외우기"></textarea>
-        <div class="ai-row">
-          <button class="btn-ai" data-action="classifyTasks">${icon('sparkle')} AI로 분류해서 추가</button>
-          <span class="ai-status" id="taskClassifyStatus">${taskClassifyStatus}</span>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-head"><div class="section-title">할 일 추가</div></div>
-        <div class="corner-tabs" style="margin-bottom:12px;">
-          <button class="corner-tab ${taskAddType==='review'?'active':''}" data-action="setTaskAddType" data-type="review">수업 과제</button>
-          <button class="corner-tab ${taskAddType==='personal'?'active':''}" data-action="setTaskAddType" data-type="personal">자율학습</button>
-        </div>
-        <div class="add-row">
-          ${taskAddType==='review'
-            ? `<select class="add-input" id="taskAddPicker" style="flex:0 0 176px;">
-                 <option value="">선생님 선택</option>
-                 ${teacherOptionsHtml}
-               </select>`
-            : `<select class="add-input" id="taskAddPicker" style="flex:0 0 128px;">
-                 <option value="">과목 미지정</option>
-                 ${boxOptionsHtml}
-               </select>`}
-          <input type="text" class="add-input" id="taskAddInput" placeholder="추가할 내용 입력 후 Enter">
-          <button class="btn-outline" data-action="addTaskUnified">추가</button>
-        </div>
-        <div class="empty" style="padding:2px 0 0;">추가한 항목은 홈 화면의 과목 박스와 도시 탭에서 확인·완료할 수 있어.</div>
       </div>
     </div>`;
   }
@@ -1682,7 +1411,8 @@
     </div>`;
   }
 
-  function renderAssignmentsPage(){
+  // 홈의 메인 — 예전 과목 박스 자리. 과제 하나하나가 도시의 집이 된다.
+  function renderAssignmentsBlock(){
     const sorted = state.data.assignments.filter(a=>!a.done).slice().sort((a,b)=>{
       if(state.asgSortMode==='priority'){
         const ra = PRIORITY_RANK[a.priority]??1, rb = PRIORITY_RANK[b.priority]??1;
@@ -1692,8 +1422,8 @@
     });
     const rows = sorted.map(a=>assignmentRowHtml(a,true)).join('');
 
-    return `<div class="fade-in">
-      <div class="page-head"><h1>과제</h1><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
+    return `<div class="section home-asg">
+      <div class="section-head"><div class="section-title">과제 ${sorted.length}개</div><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
       ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:syncHealthHtml()}
       ${renderDdayTimeline(sorted)}
       <div class="asg-form">
@@ -1736,19 +1466,30 @@
     });
     if(changed) persist();
   }
+  // 과목별 탭 — 과목을 눌러야 그 과목의 자료·공지가 열린다 (다시 누르면 닫힘)
   function renderMaterialsPage(){
     const all = (state.data.notices||[]).slice().sort((a,b)=>(b.postedAt||'').localeCompare(a.postedAt||''));
-    const materials = all.filter(n=>n.type==='material');
-    const notices = all.filter(n=>n.type!=='material');
-    const matShown = state.matExpanded ? materials : materials.slice(0, MAT_PAGE_CAP);
-    const noticeShown = state.noticeExpanded ? notices : notices.slice(0, MAT_PAGE_CAP);
-    const moreBtn = (list, expanded, action) => list.length > MAT_PAGE_CAP
-      ? `<button class="section-link" data-action="${expanded?action.collapse:action.expand}" style="margin-top:6px;">${expanded?'접기':`탭 늘리기 (${list.length - MAT_PAGE_CAP}개 더)`}</button>`
-      : '';
-    return `<div class="fade-in">
-      <div class="page-head"><h1>자료</h1><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
-      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:syncHealthHtml()}
-      <div class="mat-cols">
+    const bySubj = {};
+    all.forEach(n=>{ const k = subjectOfTag(n.tag).label; (bySubj[k] = bySubj[k] || []).push(n); });
+    const known = SUBJECT_ORDER.filter(k=>bySubj[k]);
+    const others = Object.keys(bySubj).filter(k=>!SUBJECT_ORDER.includes(k));
+    const subjects = known.concat(others);
+    const sel = bySubj[state.matSubject] ? state.matSubject : null;
+    const tabs = subjects.map(k=>`<button class="corner-tab ${k===sel?'active':''}" data-action="setMatSubject" data-subj="${escapeHtml(k)}">${escapeHtml(k)} <span class="n">${bySubj[k].length}</span></button>`).join('');
+
+    let body = '';
+    if(subjects.length===0) body = `<div class="empty">받은 자료나 공지가 없어.</div>`;
+    else if(!sel) body = `<div class="empty">과목을 누르면 그 과목의 자료와 공지가 열려.</div>`;
+    else {
+      const list = bySubj[sel];
+      const materials = list.filter(n=>n.type==='material');
+      const notices = list.filter(n=>n.type!=='material');
+      const matShown = state.matExpanded ? materials : materials.slice(0, MAT_PAGE_CAP);
+      const noticeShown = state.noticeExpanded ? notices : notices.slice(0, MAT_PAGE_CAP);
+      const moreBtn = (lst, expanded, action) => lst.length > MAT_PAGE_CAP
+        ? `<button class="section-link" data-action="${expanded?action.collapse:action.expand}" style="margin-top:6px;">${expanded?'접기':`탭 늘리기 (${lst.length - MAT_PAGE_CAP}개 더)`}</button>`
+        : '';
+      body = `<div class="mat-cols">
         <div class="mat-col">
           <div class="section-head"><div class="section-title">자료</div></div>
           ${materials.length===0?`<div class="empty">받은 자료가 없어.</div>`:matShown.map(n=>materialRowHtml(n)).join('')}
@@ -1759,9 +1500,16 @@
           ${notices.length===0?`<div class="empty">받은 공지가 없어.</div>`:noticeShown.map(n=>materialRowHtml(n)).join('')}
           ${moreBtn(notices, state.noticeExpanded, {expand:'expandNotices', collapse:'collapseNotices'})}
         </div>
-      </div>
+      </div>`;
+    }
+    return `<div class="fade-in">
+      <div class="page-head"><h1>자료</h1><button class="iconbtn" data-action="syncClassroom">${icon('arrowRight')} Classroom 동기화</button></div>
+      ${syncStatus?`<div class="empty" style="padding:0 0 14px;">${syncStatus}</div>`:syncHealthHtml()}
+      ${subjects.length?`<div class="corner-tabs mat-subj-tabs">${tabs}</div>`:''}
+      ${body}
     </div>`;
   }
+
 
   /* ============ 캘리브레이션 — archiveLog/recall 원자료에서 매번 다시 계산 ============ */
   /* 캘리브레이션 — 자기평가가 실제와 얼마나 맞는지.
@@ -1797,8 +1545,8 @@
     };
   }
   /* ---- 도시 (City, beta) ----
-     새 데이터를 저장하지 않음 — 수업 과제(teachers[key].review)와 자율학습(teachers[key].self + personal.tasks)을
-     그대로 읽어서 시각화만 새로 하는 뷰 레이어. 완료 처리도 기존 completeItem/completePersonalTask를 그대로 씀. */
+     새 데이터를 저장하지 않음 — 과제(assignments) 하나하나가 집 한 채. 완료하면 졸업 앨범으로 간다.
+     예전 수업 과제(차)·자율학습(집) 완료 기록은 졸업 앨범에만 남아 있다. */
   function boxForTeacher(x){
     return BOXES.find(b=>b.cat===x.cat && (!b.subj || b.subj===x.subj)) || null;
   }
@@ -1810,45 +1558,28 @@
     const box = entry.item.boxKey && BOX_KEYS.has(entry.item.boxKey) ? BOXES.find(b=>b.key===entry.item.boxKey) : null;
     return box ? box.qc : 'var(--text-3)';
   }
-  // 차(수업 과제): 3단계 — 막힘/정체 컨셉은 빼고 정상→연기→고장으로 단순화
-  function carDecayStage(days){
-    if(days>=12) return 2; // 고장
-    if(days>=4) return 1;  // 연기
-    return 0;               // 정상 주행
+  function asgDaysLeft(a){ return Math.round((new Date(a.dueDate+'T00:00:00').getTime()-todayMid)/86400000); }
+  // 마감을 넘긴 과제만 흐려진다 — 기한이 남아 있는 집은 늘 선명하다
+  function asgDecayStage(dLeft){
+    if(dLeft >= 0) return 0;
+    if(dLeft >= -2) return 1;
+    if(dLeft >= -6) return 2;
+    return 3;
   }
-  // 집(자율학습): 4단계 — 평온→연기→화재→붕괴
-  function houseDecayStage(days){
-    if(days>=15) return 3; // 붕괴
-    if(days>=10) return 2; // 화재
-    if(days>=4) return 1;  // 연기
-    return 0;               // 평온
+  function asgCityEntry(a){
+    const subj = subjectOfTag(a.tag);
+    const dLeft = asgDaysLeft(a);
+    return {vehicle:'house', kind:'assignment', asg:a,
+            item:{id:a.id, text:a.title, completedAt:a.doneAt||null},
+            subjectLabel: subj.label, dLeft, days: Math.max(0, -dLeft),
+            stage: asgDecayStage(dLeft), smoke:0, color: boxColorForKey(subj.box)};
   }
-  // 연기 단계(1단계)에 들어선 뒤로도 4~7일째에 걸쳐 연기가 점점 짙어지게 — 하루 만에
-  // 뚝 나타났다 그대로 머무는 대신 방치가 길어질수록 눈에 띄게 다급해 보인다
-  function smokeLevel(days){ return Math.max(0, Math.min(3, days-4)); }
   function collectCityCitizens(){
-    const citizens = [];
-    TEACHER_LIST.forEach(x=>{
-      const td = state.data.teachers[x.key];
-      const color = citySubjectColor({kind:'teacher', x});
-      td.review.forEach(item=>{
-        const days = itemStaleDays(item);
-        citizens.push({vehicle:'car', kind:'teacher', corner:'review', x, item, days, stage:carDecayStage(days), smoke:smokeLevel(days), color});
-      });
-      td.self.forEach(item=>{
-        const days = itemStaleDays(item);
-        citizens.push({vehicle:'house', kind:'teacher', corner:'self', x, item, days, stage:houseDecayStage(days), smoke:smokeLevel(days), color});
-      });
-    });
-    (state.data.personal?.tasks||[]).forEach(item=>{
-      const days = itemStaleDays(item);
-      citizens.push({vehicle:'house', kind:'personal', item, days, stage:houseDecayStage(days), smoke:smokeLevel(days), color:citySubjectColor({kind:'personal', item})});
-    });
-    return citizens;
+    return state.data.assignments.filter(a=>!a.done).map(asgCityEntry);
   }
   function collectGraduatingThisWeek(){
     const weekStart = mondayOf(now).getTime();
-    const graduates = [];
+    const graduates = state.data.assignments.filter(a=>a.done && a.doneAt>=weekStart).map(asgCityEntry);
     TEACHER_LIST.forEach(x=>{
       const color = citySubjectColor({kind:'teacher', x});
       state.data.teachers[x.key].completed.forEach(it=>{
@@ -1867,6 +1598,9 @@
   function collectGraduationArchive(){
     const groups = {};
     function add(weekStartMs, entry){ (groups[weekStartMs] = groups[weekStartMs] || []).push(entry); }
+    state.data.assignments.forEach(a=>{
+      if(a.done && a.doneAt) add(mondayOf(new Date(a.doneAt)).getTime(), asgCityEntry(a));
+    });
     TEACHER_LIST.forEach(x=>{
       const color = citySubjectColor({kind:'teacher', x});
       state.data.teachers[x.key].completed.forEach(it=>{
@@ -1965,7 +1699,7 @@
     const cz = collectCityCitizens();
     // 망각의 시민도 도시 구성의 일부 — 빼먹으면 복습 과제를 새로 뽑아도 씬이 안 바뀐다.
     // smoke는 같은 단계 안에서도 날마다 짙어지는 연기 세기라 signature에 넣어야 갱신됨
-    return cz.map(c=>c.item.id+':'+c.stage+':'+c.smoke+':'+c.vehicle).sort().join('|')
+    return cz.map(c=>c.item.id+':'+c.stage+':'+c.smoke+':'+c.vehicle+':'+c.color).sort().join('|')
       + '#' + pendingRecall().map(t=>t.id+':'+t.text.length).sort().join(',')
       + '#m' + recallCitizens().map(c=>c.subject+':'+c.mood).join(',')
       + '#g' + cityGrowth().total;   // 완료가 하나 늘 때마다 녹지가 짙어지므로 씬을 다시 짓는다
@@ -2628,7 +2362,7 @@
     hideCityTip();
   }
 
-  /* 마우스를 올리면 무슨 할 일인지 바로 보여줌 (클릭은 상세 모달) */
+  /* 마우스를 올리면 무슨 과제인지 바로 보여줌 (클릭은 상세 패널) */
   function czUnderPointer(ev){
     if(!CITY3D.renderer) return null;
     const r = CITY3D.renderer.domElement.getBoundingClientRect();
@@ -2652,15 +2386,9 @@
       placeCityTip(ev);
       return;
     }
-    const isCar = cz.vehicle==='car';
-    const tag = cz.kind==='teacher' ? `${cz.x.subjLabel} · ${cz.x.teacher}`
-      : (cz.item.boxKey && BOX_KEYS.has(cz.item.boxKey) ? BOXES.find(b=>b.key===cz.item.boxKey).label : '미분류');
-    const stageLabel = isCar
-      ? ['생생함','흐려지는 중','기억에서 거의 지워짐'][cz.stage]
-      : ['생생함','슬슬 흐려지는 중','많이 잊힌 상태','기억에서 거의 지워짐'][cz.stage];
-    CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(tag)} · ${isCar?'수업 과제':'자율학습'}</div>`
+    CITY3D.tip.innerHTML = `<div class="ct-tag">${escapeHtml(cz.subjectLabel)} · 과제</div>`
       + `<div class="ct-text">${escapeHtml(cz.item.text)}</div>`
-      + `<div class="ct-meta">${cz.days}일째 · ${stageLabel}</div>`;
+      + `<div class="ct-meta">${escapeHtml(fmtShortDate(cz.asg.dueDate))} 마감 · ${asgDdayLabel(cz.dLeft)}</div>`;
     placeCityTip(ev);
   }
   function placeCityTip(ev){
@@ -2765,7 +2493,7 @@
       <div class="city3d-tip"></div>
       <div class="city3d-status"></div>
       <button class="city3d-reset" type="button">기본 시점</button>
-      <div class="city3d-hint">드래그로 회전 · 휠로 확대 · 마우스를 올리면 무슨 할 일인지 나와</div>`;
+      <div class="city3d-hint">드래그로 회전 · 휠로 확대 · 마우스를 올리면 무슨 과제인지 나와</div>`;
     host.querySelector('.city3d-reset').addEventListener('click', ()=>resetCityView());
     CITY3D.host = host;
     CITY3D.canvasWrap = host.querySelector('.city3d-canvas');
@@ -2812,7 +2540,7 @@
   function renderCityGrowthBar(){
     const g = cityGrowth();
     const sub = g.total === 0
-      ? '할 일을 하나씩 끝낼 때마다 이 도시에 나무가 심겨. 심긴 건 사라지지 않아.'
+      ? '과제를 하나씩 끝낼 때마다 이 도시에 나무가 심겨. 심긴 건 사라지지 않아.'
       : (g.atMax
           ? `지금까지 완료한 ${g.total}개가 이 도시를 다 키웠어. 여기까지 온 건 되돌아가지 않아.`
           : `지금까지 완료한 ${g.total}개가 이 도시를 키웠어. ${g.toNext}개 더 하면 도시가 한 번 더 자라.`);
@@ -2856,28 +2584,18 @@
         ${recallUndoHtml()}
       </div>
       <div class="city-legend">
-        <span><i class="cl-dot cl-car"></i>자동차 = 수업 과제</span>
-        <span><i class="cl-dot cl-house"></i>집 = 자율학습</span>
-        <span><i class="cl-dot cl-fade"></i>선명할수록 생생한 기억 · 흐릿할수록 잊혀가는 중</span>
+        <span><i class="cl-dot cl-house"></i>집 = 과제</span>
+        <span><i class="cl-dot cl-fade"></i>흐릿한 집 = 마감이 지난 과제</span>
       </div>
       ${graduating.length>0?`<div class="city-graduating">🎓 이번 주 졸업 예정 ${graduating.length}명 — 다음 주 월요일에 졸업 앨범으로 넘어가</div>`:''}
       <div id="city3dSlot" class="city-slot-full"></div>
-      ${(citizens.length===0 && recalls.length===0)?`<div class="empty">아직 아무도 없어 — 할 일 탭에서 수업 과제나 자율학습을 추가하면 도시에 나타나.</div>`:''}
+      ${(citizens.length===0 && recalls.length===0)?`<div class="empty">아직 집이 없어 — 홈에서 과제를 추가하면 도시에 집이 세워져.</div>`:''}
     </div>`;
   }
   function findCityItem(target){
-    if(!target) return null;
-    if(target.kind==='teacher'){
-      const td = state.data.teachers[target.key];
-      if(!td) return null;
-      const item = (td[target.corner]||[]).find(i=>i.id===target.id);
-      if(!item) return null;
-      const x = TEACHER_LIST.find(t=>t.key===target.key);
-      return {kind:'teacher', corner:target.corner, x, item};
-    }
-    const item = (state.data.personal?.tasks||[]).find(i=>i.id===target.id);
-    if(!item) return null;
-    return {kind:'personal', item};
+    if(!target || target.kind!=='assignment') return null;
+    const a = state.data.assignments.find(x=>x.id===target.id);
+    return a && !a.done ? asgCityEntry(a) : null;
   }
   function renderCityInspectModal(){
     const tgt = state.cityInspectTarget;
@@ -2905,21 +2623,13 @@
     }
     const entry = findCityItem(state.cityInspectTarget);
     if(!entry) return '';
-    const isCar = entry.kind==='teacher' && entry.corner==='review';
-    const days = itemStaleDays(entry.item);
-    const stage = isCar ? carDecayStage(days) : houseDecayStage(days);
-    const stageLabel = isCar
-      ? ['아직 생생해','기억이 흐려지고 있어','기억에서 거의 지워졌어'][stage]
-      : ['아직 생생해','슬슬 흐려지고 있어','많이 잊힌 상태야','기억에서 거의 지워졌어'][stage];
-    const tag = entry.kind==='teacher'
-      ? `${entry.x.subjLabel} · ${entry.x.teacher}`
-      : (entry.item.boxKey && BOX_KEYS.has(entry.item.boxKey) ? BOXES.find(b=>b.key===entry.item.boxKey).label : '미분류');
+    const a = entry.asg;
     // 화면을 덮는 모달이 아니라 후기 대화창과 같은 옆쪽 도킹 패널 (슝 슬라이드 그대로 물려받음)
-    return `<div class="feedback-dock" role="dialog" aria-label="${escapeHtml(tag)}">
-      <div class="feedback-dock-head"><b>${isCar?icon('car'):icon('house')} ${escapeHtml(tag)}</b><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
+    return `<div class="feedback-dock" role="dialog" aria-label="${escapeHtml(a.title)}">
+      <div class="feedback-dock-head"><b>${icon('house')} ${escapeHtml(entry.subjectLabel)}</b><button class="modal-close" data-action="closeModal" aria-label="닫기">${icon('close')}</button></div>
       <div class="feedback-dock-body">
-        <div class="city-inspect-text">${escapeHtml(entry.item.text)}</div>
-        <div class="city-inspect-meta">등록한 지 ${days}일째 · ${stageLabel}</div>
+        <div class="city-inspect-text">${a.link?`<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="row-link">${escapeHtml(a.title)} ${icon('external')}</a>`:escapeHtml(a.title)}</div>
+        <div class="city-inspect-meta">${escapeHtml(fmtShortDate(a.dueDate))} 마감 · ${asgDdayLabel(entry.dLeft)}</div>
         <div style="margin-top:12px;"><button class="btn" data-action="cityCompleteFromInspect">지금 완료 처리</button></div>
       </div>
     </div>`;
@@ -2929,13 +2639,17 @@
     const weeksHtml = weeks.length===0 ? `<div class="empty">아직 졸업한 시민이 없어.</div>` : weeks.map(w=>{
       const label = fmtShortDate(toISODate(new Date(w.weekStart)));
       const rows = w.items.map(entry=>{
-        const tag = entry.kind==='teacher'
+        const tag = entry.kind==='assignment'
+          ? `${entry.subjectLabel} · 과제`
+          : entry.kind==='teacher'
           ? `${entry.x.subjLabel} · ${entry.x.teacher}`
           : entry.kind==='recall'
             ? `${entry.subjectLabel} · ${entry.tagLabel}`
             : (entry.item.boxKey && BOX_KEYS.has(entry.item.boxKey) ? BOXES.find(b=>b.key===entry.item.boxKey).label : '미분류');
         // 잘못 졸업 처리된 항목을 지울 수 있게 — 기존 영구삭제 액션을 그대로 재사용
-        const del = entry.kind==='teacher'
+        const del = entry.kind==='assignment'
+          ? `data-action="deleteAssignment" data-id="${entry.item.id}"`
+          : entry.kind==='teacher'
           ? `data-action="deletePermanent" data-key="${entry.x.key}" data-id="${entry.item.id}"`
           : entry.kind==='recall'
             ? `data-action="deleteArchiveEntry" data-id="${entry.item.id}"`
@@ -2972,8 +2686,7 @@
         if(!e){ gridCells.push(`<div class="wcell empty ${todayCls}">—</div>`); return; }
         const label = e.subject||e.label;
         const t = entryTeacher(e);
-        const tk = t ? teacherKeyByName(t) : null;
-        gridCells.push(`<div class="wcell ${todayCls} ${tk?'clickable':''}" ${tk?`data-action="quickAdd" data-key="${tk}"`:''}><div class="subj">${label}</div>${t?`<div class="who">${t}</div>`:''}</div>`);
+        gridCells.push(`<div class="wcell ${todayCls}"><div class="subj">${label}</div>${t?`<div class="who">${t}</div>`:''}</div>`);
       });
     }
     const grid = `<div class="week-grid" style="grid-template-columns:52px repeat(5,1fr);">
@@ -2986,8 +2699,7 @@
       const rows = TIMETABLE[d].map(e=>{
         const label = e.subject||e.label;
         const t = entryTeacher(e);
-        const tk = t ? teacherKeyByName(t) : null;
-        return `<div class="sched-row ${d===todayKey?'today':''} ${tk?'clickable':''}" ${tk?`data-action="quickAdd" data-key="${tk}"`:''}><div class="p">${e.p}교시</div><div class="s-main">${label}${t?`<div class="s-teacher">${t}${e.room?' · '+e.room:''}</div>`:(e.room?`<div class="s-teacher">${e.room}</div>`:'')}</div>${tk?`<div class="sched-add">${icon('sparkle')}</div>`:''}</div>`;
+        return `<div class="sched-row ${d===todayKey?'today':''}"><div class="p">${e.p}교시</div><div class="s-main">${label}${t?`<div class="s-teacher">${t}${e.room?' · '+e.room:''}</div>`:(e.room?`<div class="s-teacher">${e.room}</div>`:'')}</div></div>`;
       }).join('');
       return `<div class="week-day-block"><h3>${DAYLABEL[d]}요일</h3>${rows}</div>`;
     }).join('')}</div>`;
@@ -2998,61 +2710,6 @@
       ${stack}
     </div>`;
   }
-
-
-  function renderCompletedPersonalModal(){
-    const list = (state.data.personal?.completed||[]).slice().sort((a,b)=>b.completedAt-a.completedAt);
-    const rows = list.map(it=>{
-      const box = BOX_KEYS.has(it.boxKey) ? BOXES.find(b=>b.key===it.boxKey) : null;
-      return `<div class="item">
-        <div class="item-top">
-          <div class="item-text">${escapeHtml(it.text)}${box?` <span style="color:var(--text-3);font-weight:400;">· ${box.label}</span>`:''}</div>
-          <div class="item-actions" style="display:flex;gap:4px;">
-            <button class="task-del" style="opacity:1;" title="복원" data-action="restorePersonal" data-id="${it.id}">${icon('retry')}</button>
-            <button class="task-del" style="opacity:1;" title="영구삭제" data-action="deletePersonalPermanent" data-id="${it.id}">${icon('trash')}</button>
-          </div>
-        </div>
-        <div class="item-date">완료: ${fmtDate(it.completedAt)}</div>
-      </div>`;
-    }).join('');
-    return `<div class="modal-overlay" data-action="closeModal">
-      <div class="modal completed-modal">
-        <div class="modal-head"><h2>완료 목록 — 자율학습</h2><button class="modal-close" data-action="closeModal">${icon('close')}</button></div>
-        <div class="modal-body">${list.length===0?`<div class="empty">아직 완료한 항목이 없어.</div>`:rows}</div>
-      </div>
-    </div>`;
-  }
-
-  function renderQuickAddModal(){
-    const key = state.quickAddKey;
-    const x = TEACHER_LIST.find(t=>t.key===key);
-    if(!x) return '';
-    const td = getTD(key);
-    const corner = state.quickAddCorner;
-    const tabs = ['review','self'].map(c=>`<button class="corner-tab ${corner===c?'active':''}" data-action="setQuickAddCorner" data-corner="${c}">${c==='review'?'수업 과제':'자율학습'}</button>`).join('');
-    const recent = td[corner].slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,4);
-    const recentHtml = recent.length===0 ? `<div class="empty" style="padding:10px 0;">아직 항목이 없어.</div>` : recent.map(it=>`
-      <div class="task-row">
-        <button class="task-check" data-action="completeItem" data-corner="${corner}" data-key="${key}" data-id="${it.id}">${icon('check')}</button>
-        <div class="task-body"><div class="task-text">${escapeHtml(it.text)}</div></div>
-        <button class="task-del" title="삭제" data-action="deleteItem" data-corner="${corner}" data-key="${key}" data-id="${it.id}">${icon('trash')}</button>
-      </div>`).join('');
-    return `<div class="modal-overlay" data-action="closeModal">
-      <div class="modal" style="max-width:440px;">
-        <div class="modal-head"><h2>${x.teacher} 선생님</h2><button class="modal-close" data-action="closeModal">${icon('close')}</button></div>
-        <div class="modal-body">
-          <div style="font-size:12.5px;color:var(--text-3);margin:-4px 0 14px;">${x.subjLabel}</div>
-          <div class="corner-tabs">${tabs}</div>
-          <div class="add-row">
-            <input type="text" class="add-input" id="quickAddInput" data-key="${key}" data-corner="${corner}" placeholder="추가할 내용 입력 후 Enter" autofocus>
-            <button class="btn" data-action="addItem" data-key="${key}" data-corner="${corner}">추가</button>
-          </div>
-          <div>${recentHtml}</div>
-        </div>
-      </div>
-    </div>`;
-  }
-
   /* ---- Settings ---- */
   function renderSettingsModal(){
     const rotationRows = Object.keys(ROTATIONS).map(rotKey=>{
@@ -3086,7 +2743,7 @@
 
           <div class="settings-group">
             <h3>Claude API 키</h3>
-            <div class="desc">오직 <b>"무엇이든 붙여넣기 → AI 자동 분류"</b>(할 일 탭)와 <b>망각의 시민 생성</b> 기능에서만 쓰여. 이 브라우저에서 api.anthropic.com으로 직접 요청을 보낼 때만 사용되고, 그 외 어디에도 전송되지 않아. console.anthropic.com에서 발급받아줘. 이 브라우저에만 저장되고 내보내기 백업에는 포함되지 않아.</div>
+            <div class="desc">오직 <b>망각의 시민 생성</b> 기능에서만 쓰여. 이 브라우저에서 api.anthropic.com으로 직접 요청을 보낼 때만 사용되고, 그 외 어디에도 전송되지 않아. console.anthropic.com에서 발급받아줘. 이 브라우저에만 저장되고 내보내기 백업에는 포함되지 않아.</div>
             <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
             <div class="settings-actions">
               <button class="btn-outline" data-action="saveApiKey">저장</button>
@@ -3194,38 +2851,7 @@
     return out;
   }
 
-  /* ============ 할 일 탭 상단 추가 행 — 수업 과제/자율학습 통합 ============
-     원래 두 섹션이 따로 있었는데(선생님 선택 + 입력, 과목 선택 + 입력), 같은 자리를
-     차지하는 두 입력 방식이라 탭 하나로 어느 쪽인지 고르고 아래 행 하나만 쓰도록 합침.
-     실제로 추가되는 데이터 모델은 그대로 다르다 — review는 선생님에 묶인 teacher 항목,
-     personal은 선생님과 무관한 개인 할 일이라 addItem/addPersonalTask를 각각 그대로 호출. */
-  let taskAddType = 'review'; // 'review' | 'personal' — 저장 안 됨, 새로고침하면 기본값(수업 과제)으로
-  function setTaskAddType(type){
-    if(type!=='review' && type!=='personal') return;
-    taskAddType = type;
-    render();
-  }
-  function addTaskUnified(){
-    const input = document.getElementById('taskAddInput');
-    const picker = document.getElementById('taskAddPicker');
-    if(!input) return;
-    if(taskAddType==='review'){
-      if(picker && picker.value && input.value.trim()) addItem(picker.value, 'review', input.value);
-      else if(picker && !picker.value) picker.focus();
-    } else {
-      addPersonalTask(input.value, picker ? picker.value : null);
-    }
-  }
-
-  /* ============ 액션: 코너 항목 ============ */
-  function addItem(key, corner, text){
-    text = text.trim(); if(!text) return;
-    const td = getTD(key);
-    const item = {id:genId(), text, createdAt:Date.now()};
-    if(corner==='review'){ item.reps=0; item.retry=false; }
-    td[corner].push(item);
-    persist(); render();
-  }
+  /* ============ 액션: 항목 수정 / 졸업 앨범 기록 삭제 ============ */
   function saveTaskEdit(kind, key, corner, id){
     const t = document.getElementById('taskEditText');
     const text = t ? t.value.trim() : '';
@@ -3246,46 +2872,16 @@
     state.editingTask = null;
     persist(); render();
   }
-  function completeItem(key, corner, id){
-    const td = getTD(key);
-    const idx = td[corner].findIndex(i=>i.id===id); if(idx<0) return;
-    const [it] = td[corner].splice(idx,1);
-    const completedAt = Date.now();
-    td.completed.push({...it, corner, completedAt});
-    const x = TEACHER_LIST.find(t=>t.key===key);
-    logArchiveEvent({id, ts:completedAt, createdAt:it.createdAt||null,
-      subject: x?x.subjLabel:key, subjectKey:key, kind:corner, text:it.text,
-      attempts: it.reps||null});
-    lastCompletion = {kind:'teacher', key, corner, id, text:it.text, snapshot:{...it}};
-    persist(); openCompletionFeedback(id);
-  }
-  function deleteItem(key, corner, id){
-    const td = getTD(key);
-    td[corner] = td[corner].filter(i=>i.id!==id);
-    persist(); render();
-  }
-  function restoreItem(key, id){
-    const td = getTD(key);
-    const idx = td.completed.findIndex(i=>i.id===id); if(idx<0) return;
-    const [it] = td.completed.splice(idx,1);
-    delete it.completedAt; const corner = it.corner; delete it.corner;
-    td[corner].push(it); persist(); render();
-  }
+
+
+
   function deletePermanent(key, id){
     const td = getTD(key);
     td.completed = td.completed.filter(i=>i.id!==id);
     persist(); render();
   }
-  function incReps(key, id){
-    const td = getTD(key);
-    const it = td.review.find(i=>i.id===id); if(!it) return;
-    it.reps = (it.reps||0)+1; persist(); render();
-  }
-  function toggleRetry(key, id){
-    const td = getTD(key);
-    const it = td.review.find(i=>i.id===id); if(!it) return;
-    it.retry = !it.retry; persist(); render();
-  }
+
+
 
   /* ============ 액션: 과제 ============ */
   function addAssignment(){
@@ -3308,9 +2904,21 @@
     state.editingAssignment = null;
     persist(); render();
   }
+  // 과제 완료도 archiveLog에 남긴다 — 도시 녹지 성장과 망각의 시민 생성이 이 기록으로 돈다
   function toggleAssignment(id){
     const a = state.data.assignments.find(x=>x.id===id); if(!a) return;
-    a.done = !a.done; persist(); render();
+    a.done = !a.done;
+    if(a.done){
+      a.doneAt = Date.now();
+      const subj = subjectOfTag(a.tag);
+      logArchiveEvent({id:a.id, ts:a.doneAt, createdAt:a.createdAt||null,
+        subject:subj.label, subjectKey:subj.box, kind:'assignment', text:a.title});
+    } else {
+      delete a.doneAt;
+      state.data.archiveLog = (state.data.archiveLog||[]).filter(e=>!(e.kind==='assignment' && e.id===a.id));
+    }
+    persist(); render();
+    if(a.done) maybeAutoGenerateRecall();
   }
   function deleteAssignment(id){
     state.data.assignments = state.data.assignments.filter(x=>x.id!==id);
@@ -3318,7 +2926,7 @@
   }
 
   /* ============ 액션: 설정 ============ */
-  let settingsStatus = '', githubTokenStatus = '', syncStatus = '', taskClassifyStatus = '', recallStatus = '';
+  let settingsStatus = '', githubTokenStatus = '', syncStatus = '', recallStatus = '';
   // 완료 하나를 실수로 잘못 눌렀을 때 되돌릴 수 있도록 가장 최근 완료 한 건만 기억해둔다
   // (여러 단계 실행취소는 지원 안 함 — 알림 벨에서 "마지막 완료 취소"로 노출됨)
   let lastCompletion = null;
@@ -3389,36 +2997,6 @@
     render();
   }
 
-  /* ============ 액션: OT AI 정리 ============ */
-  /* ============ 액션: 개인 학습 ============ */
-  function addPersonalTask(text, boxKey){
-    text = (text||'').trim(); if(!text) return;
-    state.data.personal.tasks.push({id:genId(), text, createdAt:Date.now(), boxKey: BOX_KEYS.has(boxKey) ? boxKey : null});
-    persist(); render();
-  }
-  function completePersonalTask(id){
-    const idx = state.data.personal.tasks.findIndex(i=>i.id===id); if(idx<0) return;
-    const [it] = state.data.personal.tasks.splice(idx,1);
-    const completedAt = Date.now();
-    state.data.personal.completed.push({...it, completedAt});
-    const box = BOX_KEYS.has(it.boxKey) ? BOXES.find(b=>b.key===it.boxKey) : null;
-    logArchiveEvent({id, ts:completedAt, createdAt:it.createdAt||null,
-      subject: box?canonSubject(box.label):'미분류', subjectKey: box?box.key:null, kind:'personal', text:it.text});
-    lastCompletion = {kind:'personal', id, text:it.text, snapshot:{...it}};
-    persist(); openCompletionFeedback(id);
-  }
-  function deletePersonalTask(id){
-    state.data.personal.tasks = state.data.personal.tasks.filter(i=>i.id!==id);
-    persist(); render();
-  }
-  function restorePersonalTask(id){
-    const list = state.data.personal.completed;
-    const idx = list.findIndex(i=>i.id===id); if(idx<0) return;
-    const [it] = list.splice(idx,1);
-    delete it.completedAt;
-    state.data.personal.tasks.push(it);
-    persist(); render();
-  }
   function deletePersonalPermanent(id){
     state.data.personal.completed = state.data.personal.completed.filter(i=>i.id!==id);
     persist(); render();
@@ -3433,20 +3011,7 @@
   function cityCompleteFromInspect(){
     const entry = findCityItem(state.cityInspectTarget);
     if(!entry) return;
-    const isCar = entry.kind==='teacher' && entry.corner==='review';
-    const body = document.querySelector('.feedback-dock-body, .modal-body');
-    if(body){
-      body.innerHTML = `<div class="city-fix-flourish ${isCar?'repair':'fire'}">
-        <span class="city-fix-icon">${icon('truck')}</span>
-        <div>이 기억을 다시 또렷하게 붙잡고 있어...</div>
-      </div>`;
-    }
-    setTimeout(()=>{
-      state.modal = null;
-      state.cityInspectTarget = null;
-      if(entry.kind==='teacher') completeItem(entry.x.key, entry.corner, entry.item.id);
-      else completePersonalTask(entry.item.id);
-    }, 700);
+    dismissFeedbackDock(()=>{ state.modal=null; state.cityInspectTarget=null; toggleAssignment(entry.asg.id); });
   }
 
   /* ============ 망각의 시민 — 완료 이력 기반 자동 복습 과제 ============
@@ -3842,7 +3407,7 @@
     return (state.data.archiveLog||[]).some(e=>e.ts >= cut)
         || completedHistory(1).length > 0;
   }
-  const ARCHIVE_KIND_LABEL = {review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'복습(망각의 시민)'};
+  const ARCHIVE_KIND_LABEL = {assignment:'과제', review:'수업 과제', self:'자율학습', personal:'자율학습', recall:'복습(망각의 시민)'};
   // 막는 건 API 키 없음과 "최근에 아무것도 안 함"뿐 — 실제로 뭘 만들지는 망각곡선 후보가 정한다.
   function recallGateReason(){
     if(!getApiKey()) return 'API 키가 필요해 — 설정에서 먼저 등록해줘.';
@@ -4059,89 +3624,6 @@ ${calibText}
     persist(); render();
   }
 
-  /* ============ 액션: 자연어 → 할 일 자동 분류 (Tasks 페이지) ============ */
-  async function classifyTasks(){
-    const ta = document.getElementById('taskClassifyInput');
-    const statusEl = document.getElementById('taskClassifyStatus');
-    const text = ta.value.trim();
-    if(!text) return;
-    const apiKey = getApiKey();
-    if(!apiKey){ statusEl.textContent = 'API 키가 필요해 — 설정에서 먼저 등록해줘.'; return; }
-    statusEl.textContent = '분류 중...';
-    const roster = TEACHER_LIST.map(x=>`${x.key} :: ${x.catLabel} ${x.subjLabel} ${x.teacher}`).join('\n');
-    const boxList = BOXES.map(b=>`${b.key} :: ${b.label}`).join('\n');
-    try{
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model:'claude-sonnet-5',
-          max_tokens:1200,
-          messages:[{role:'user', content:
-`다음은 학생이 자유롭게 적은 할 일 · 공부 계획 텍스트야. 한 줄 또는 한 항목씩 나눠서, 아래 JSON 배열 형식으로만 출력해(다른 설명, 코드블록 금지):
-[{"kind":"review 또는 self 또는 personal","teacherKey":"학교 수업과 관련되면 아래 선생님 목록의 키를 정확히 그대로, personal이면 null","boxKey":"personal일 때 아래 박스 목록의 키 중 관련된 과목 하나, 정말 어느 과목인지도 알 수 없으면 null","text":"할 일 텍스트 — 아래 문체 규칙 반드시 지킬 것"}]
-
-문체 규칙 (text 필드):
-- "~한다/~해야 한다/~할 것" 같은 서술형 문장 금지. 반드시 "~하기"로 끝나는 짧은 동사형으로 써라. (예: "미적분 7단원을 복습해야 한다" (X) → "미적분 7단원 복습하기" (O))
-- 키워드 중심으로 최대한 간결하게. 조사·수식어는 꼭 필요한 것만 남기고 쳐내라. (예: "영어 단어를 100개 정도 외워야 할 것 같다" (X) → "영어단어 100개 암기하기" (O))
-- 원문에 범위·횟수·단원명 같은 핵심 키워드가 있으면 반드시 살리되, 그 외 군더더기는 버려라.
-
-분류 기준:
-- review: 특정 선생님 수업 내용을 복습해야 하는 항목
-- self: 특정 과목과 관련 있지만 스스로 더 공부해야 하는 항목 (자율 학습)
-- review/self로 분류할 때 teacherKey는 반드시 아래 선생님 목록의 키 중 하나와 완전히 똑같아야 해. 어느 선생님·과목인지 확실하지 않으면 절대 추측하지 말고 personal로 분류해.
-- personal: 특정 선생님 수업과 무관한 개인 공부/할 일 (예: 단어 암기, 인강 듣기, 개인 프로젝트 등). 이 경우에도 가능하면 아래 박스 목록 중 관련 과목의 boxKey를 골라줘 (예: "영어단어 암기"는 문과 관련이 없어도 영어 과목이니 hum). 과목과 전혀 무관하면(예: 운동, 생활 계획) boxKey는 null.
-
-선생님 목록 (형식: 키 :: 학과 과목 이름):
-${roster}
-
-박스 목록 (형식: 키 :: 이름):
-${boxList}
-
-원문:
-${text}`}]
-        })
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(()=>({}));
-        throw new Error((errBody.error && errBody.error.message) || `HTTP ${res.status}`);
-      }
-      const data = await res.json();
-      const raw = modelText(data);
-      const items = parseModelJsonArray(raw);
-      if(items === null){
-        statusEl.textContent = raw
-          ? `응답을 이해하지 못했어 — 모델이 이렇게 답했어: "${raw.slice(0,120)}"`
-          : '모델이 빈 응답을 보냈어 — 잠시 뒤 다시 시도해줘.';
-        return;
-      }
-      let addedReview=0, addedSelf=0, addedPersonal=0;
-      const t = Date.now();
-      items.forEach(it=>{
-        if(!it || !it.text) return;
-        if((it.kind==='review'||it.kind==='self') && it.teacherKey && state.data.teachers[it.teacherKey]){
-          const item = {id:genId(), text:it.text, createdAt:t};
-          if(it.kind==='review'){ item.reps=0; item.retry=false; }
-          state.data.teachers[it.teacherKey][it.kind].push(item);
-          if(it.kind==='review') addedReview++; else addedSelf++;
-        } else {
-          state.data.personal.tasks.push({id:genId(), text:it.text, createdAt:t, boxKey: BOX_KEYS.has(it.boxKey) ? it.boxKey : null});
-          addedPersonal++;
-        }
-      });
-      ta.value = '';
-      taskClassifyStatus = `수업 과제 ${addedReview}개 · 자율학습 ${addedSelf+addedPersonal}개 추가함.`;
-      persist(); render();
-    }catch(err){
-      statusEl.textContent = '실패 — ' + describeApiError(err);
-    }
-  }
-
   /* ============ 액션: Classroom 자동 동기화 ============ */
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   async function syncClassroom(manual){
@@ -4235,128 +3717,8 @@ ${text}`}]
     reader.readAsText(file);
   }
 
-  /* ============ 홈 박스 드래그 (물방울처럼 마우스로 움직이기) ============ */
-  const BOX_DRAG_RANGE = 90;
-  let suppressNextClick = false;
-  let boxDrag = null;
-  document.body.addEventListener('pointerdown', function(e){
-    if(e.button!=null && e.button!==0) return;
-    const wrap = e.target.closest('.box-drag');
-    if(!wrap || e.target.closest('button') || e.target.closest('.box-task-row')) return;
-    const key = wrap.dataset.boxkey;
-    const off = boxDragOffsets[key] || {x:0, y:0};
-    boxDrag = { key, el:wrap, startX:e.clientX, startY:e.clientY, origX:off.x, origY:off.y, moved:false, pointerId:e.pointerId };
-    wrap.classList.add('dragging');
-    // setPointerCapture는 일부러 안 씀 — 캡처를 걸면 click 이벤트의 target이 wrap(래퍼)으로
-    // 바뀌어서 안쪽 <button data-action>을 closest()로 못 찾게 됨. document.body에서
-    // pointerId로 걸러 듣고 있어서 캡처 없이도 드래그 추적에는 문제 없음.
-  });
-  document.body.addEventListener('pointermove', function(e){
-    if(!boxDrag || e.pointerId!==boxDrag.pointerId) return;
-    const dx = e.clientX - boxDrag.startX, dy = e.clientY - boxDrag.startY;
-    if(Math.abs(dx)>4 || Math.abs(dy)>4) boxDrag.moved = true;
-    if(boxDrag.moved){
-      const x = Math.max(-BOX_DRAG_RANGE, Math.min(BOX_DRAG_RANGE, boxDrag.origX+dx));
-      const y = Math.max(-BOX_DRAG_RANGE, Math.min(BOX_DRAG_RANGE, boxDrag.origY+dy));
-      boxDrag.el.style.transform = `translate(${x}px,${y}px)`;
-    }
-  });
-  function endBoxDrag(e){
-    if(!boxDrag || (e.pointerId!==undefined && e.pointerId!==boxDrag.pointerId)) return;
-    boxDrag.el.classList.remove('dragging');
-    if(boxDrag.moved){
-      const dx = e.clientX - boxDrag.startX, dy = e.clientY - boxDrag.startY;
-      const x = Math.max(-BOX_DRAG_RANGE, Math.min(BOX_DRAG_RANGE, boxDrag.origX+dx));
-      const y = Math.max(-BOX_DRAG_RANGE, Math.min(BOX_DRAG_RANGE, boxDrag.origY+dy));
-      boxDragOffsets[boxDrag.key] = {x, y};
-      suppressNextClick = true;
-      const cell = boxDrag.el.querySelector('.box-cell');
-      if(cell){
-        cell.classList.add('drop-bounce');
-        cell.addEventListener('animationend', ()=>cell.classList.remove('drop-bounce'), {once:true});
-      }
-    }
-    boxDrag = null;
-  }
-  document.body.addEventListener('pointerup', endBoxDrag);
-  document.body.addEventListener('pointercancel', endBoxDrag);
-
-  /* ============ 할 일 항목 드래그 ============
-     두 가지 목적을 하나의 네이티브 드래그로 처리한다:
-     몇백 ms 이상 누르고 있으면(움직이기 전부터) 오른쪽 아래에 휴지통이 뜨고,
-     그 상태로 끌어다 놓으면 삭제. 휴지통 노출은 순수 포인터 타이머로 재고, 실제 드래그
-     자체는 네이티브 HTML5 dragstart/dragover/drop을 쓴다. */
-  const TASK_LONGPRESS_MS = 550;
-  let taskLongPressTimer = null, taskLongPressRow = null, taskDragActive = false;
-  function showTaskTrash(row){
-    const trash = document.getElementById('taskTrashZone');
-    if(trash) trash.classList.add('visible');
-    if(row) row.classList.add('longpress-armed');
-  }
-  function hideTaskTrash(){
-    const trash = document.getElementById('taskTrashZone');
-    if(trash) trash.classList.remove('visible', 'drag-over');
-    document.querySelectorAll('.box-task-row.longpress-armed').forEach(r=>r.classList.remove('longpress-armed'));
-  }
-  document.body.addEventListener('pointerdown', function(e){
-    const row = e.target.closest('.box-task-row');
-    if(!row || e.target.closest('button')) return; // 체크 버튼 등은 길게 눌러도 삭제 UI를 안 띄움
-    taskLongPressRow = row;
-    taskLongPressTimer = setTimeout(()=>{
-      if(taskLongPressRow===row) showTaskTrash(row);
-    }, TASK_LONGPRESS_MS);
-  });
-  function clearTaskLongPress(){
-    clearTimeout(taskLongPressTimer);
-    taskLongPressTimer = null;
-    taskLongPressRow = null;
-    if(!taskDragActive) hideTaskTrash(); // 드래그 중이면 dragend가 정리하니 여기선 안 건드림
-  }
-  document.body.addEventListener('pointerup', clearTaskLongPress);
-  document.body.addEventListener('pointercancel', clearTaskLongPress);
-
-  document.body.addEventListener('dragstart', function(e){
-    const row = e.target.closest('.box-task-row');
-    if(!row) return;
-    const payload = row.dataset.dragType==='personal'
-      ? {type:'personal', id:row.dataset.dragId}
-      : {type:'teacher', key:row.dataset.dragKey, corner:row.dataset.dragCorner, id:row.dataset.dragId};
-    e.dataTransfer.setData('application/json', JSON.stringify(payload));
-    e.dataTransfer.effectAllowed = 'copyMove';
-    row.classList.add('dragging-task');
-    taskDragActive = true;
-  });
-  document.body.addEventListener('dragend', function(e){
-    const row = e.target.closest('.box-task-row');
-    if(row) row.classList.remove('dragging-task');
-    taskDragActive = false;
-    hideTaskTrash();
-  });
-  document.body.addEventListener('dragover', function(e){
-    const trash = e.target.closest('.task-trash.visible');
-    if(!trash) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect='move';
-    trash.classList.add('drag-over');
-  });
-  document.body.addEventListener('drop', function(e){
-    const trash = e.target.closest('.task-trash.visible');
-    if(!trash) return;
-    e.preventDefault();
-    try{
-      const data = JSON.parse(e.dataTransfer.getData('application/json'));
-      if(!data || !data.type) return;
-      if(data.type==='personal') deletePersonalTask(data.id);
-      else if(data.type==='teacher') deleteItem(data.key, data.corner, data.id);
-      trash.classList.remove('drag-over');
-      trash.classList.add('deleted');
-      trash.addEventListener('animationend', ()=>{ trash.classList.remove('deleted','visible'); }, {once:true});
-    }catch(err){}
-  });
-
   /* ============ 이벤트 위임 ============ */
   document.body.addEventListener('click', function(e){
-    if(suppressNextClick){ suppressNextClick = false; return; }
     const el = e.target.closest('[data-action]'); if(!el) return;
     if(el.dataset.action==='closeModal' && el.classList.contains('modal-overlay') && e.target!==el) return;
     switch(el.dataset.action){
@@ -4373,15 +3735,7 @@ ${text}`}]
         }
         break;
       }
-      case 'goCategory': state.view = 'tasks'; render(); break;
-      case 'addItem': { const input = el.parentElement.querySelector('.add-input'); addItem(el.dataset.key, el.dataset.corner, input.value); break; }
-      case 'completeItem': completeItem(el.dataset.key, el.dataset.corner, el.dataset.id); break;
-      case 'deleteItem': deleteItem(el.dataset.key, el.dataset.corner, el.dataset.id); break;
-      case 'restoreItem': restoreItem(el.dataset.key, el.dataset.id); break;
       case 'deletePermanent': deletePermanent(el.dataset.key, el.dataset.id); break;
-      case 'incReps': incReps(el.dataset.key, el.dataset.id); break;
-      case 'toggleRetry': toggleRetry(el.dataset.key, el.dataset.id); break;
-      case 'openCompletedPersonal': state.modal='completedPersonal'; renderOverlaysOnly(); break;
       case 'openCityInspect': openCityInspect(el.dataset.kind, el.dataset.key, el.dataset.corner, el.dataset.id); break;
       case 'completeRecall': state.modal=null; state.cityInspectTarget=null; completeRecall(el.dataset.id); break;
       case 'deleteRecall': {
@@ -4404,15 +3758,16 @@ ${text}`}]
       case 'cityCompleteFromInspect': cityCompleteFromInspect(); break;
       case 'goCityArchive': state.cityView='archive'; render(); break;
       case 'goCityMain': state.cityView='main'; render(); break;
+      case 'setMatSubject':
+        state.matSubject = state.matSubject===el.dataset.subj ? null : el.dataset.subj;
+        state.matExpanded = false; state.noticeExpanded = false;
+        render(); break;
       case 'expandMaterials': state.matExpanded = true; render(); break;
       case 'collapseMaterials': state.matExpanded = false; render(); break;
       case 'expandNotices': state.noticeExpanded = true; render(); break;
       case 'collapseNotices': state.noticeExpanded = false; render(); break;
-      case 'restorePersonal': restorePersonalTask(el.dataset.id); break;
       case 'deletePersonalPermanent': deletePersonalPermanent(el.dataset.id); break;
       case 'deleteArchiveEntry': deleteArchiveEntry(el.dataset.id); break;
-      case 'quickAdd': state.quickAddKey = el.dataset.key; state.quickAddCorner = 'review'; state.modal = 'quickAdd'; render(); break;
-      case 'setQuickAddCorner': state.quickAddCorner = el.dataset.corner; renderOverlaysOnly(); break;
       case 'openSettings': settingsStatus=''; githubTokenStatus=''; state.modal='settings'; renderOverlaysOnly(); break;
       case 'openNotifications': state.modal='notifications'; renderOverlaysOnly(); break;
       case 'closeModal': {
@@ -4467,11 +3822,6 @@ ${text}`}]
       case 'openComfortQuote': comfortIdx = Math.floor(Math.random()*COMFORT_QUOTES.length); refreshQuoteCard(); break;
       case 'nextComfortQuote': comfortIdx = (comfortIdx+1) % COMFORT_QUOTES.length; refreshQuoteCard(); break;
       case 'closeComfortQuote': comfortIdx = null; refreshQuoteCard(); break;
-      case 'classifyTasks': classifyTasks(); break;
-      case 'setTaskAddType': setTaskAddType(el.dataset.type); break;
-      case 'addTaskUnified': addTaskUnified(); break;
-      case 'completePersonal': completePersonalTask(el.dataset.id); break;
-      case 'deletePersonal': deletePersonalTask(el.dataset.id); break;
       case 'saveApiKey': saveApiKey(); break;
       case 'clearApiKey': clearApiKey(); break;
       case 'saveGithubToken': saveGithubToken(); break;
@@ -4487,12 +3837,6 @@ ${text}`}]
     if(e.target.dataset.role==='taskEditText'){
       const ed = state.editingTask;
       if(ed) saveTaskEdit(ed.kind, ed.key, ed.corner, ed.id);
-      return;
-    }
-    if(e.target.id==='taskAddInput'){
-      addTaskUnified();
-    } else if(e.target.classList.contains('add-input')){
-      addItem(e.target.dataset.key, e.target.dataset.corner, e.target.value);
     }
   });
 
@@ -4519,9 +3863,6 @@ ${text}`}]
 
   /* ============ 초기화 ============ */
   (function init(){
-    const trashZone = document.getElementById('taskTrashZone');
-    if(trashZone) trashZone.innerHTML = icon('trash');
-
     const saved = loadData();
     if(saved){
       const skeleton = buildSkeleton();

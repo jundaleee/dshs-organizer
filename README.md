@@ -22,8 +22,8 @@
 4. `localStorage` 저장/로드 (`loadData`/`persist`, API 키/GitHub 토큰/학생 이름 별도 키)
 5. 아이콘(`icon(name)`, 인라인 SVG path 모음)
 6. `NAV_ITEMS`, **렌더 시스템**(`render()`, 스크롤 체인, 사이드바/바텀내브)
-7. 홈 화면(`renderHome`, 과목 박스)
-8. 각 페이지 렌더 함수(`renderTasksPage`, `renderAssignmentsPage`, `renderSchedulePage`, `renderMaterialsPage`, `renderCityPage`)
+7. 홈 화면(`renderHome` — 디데이·명언 + `renderAssignmentsBlock` 과제 목록)
+8. 각 페이지 렌더 함수(`renderSchedulePage`, `renderMaterialsPage`, `renderCityPage`)
 9. 도시(City) 3D 씬 (three.js, `CITY3D` 네임스페이스)
 10. 망각의 시민(spaced-recall, 과목당 한 명), 완료 피드백, 아카이브 로그(append-only 원자료 — 아카이브 *탭*은 없어졌지만 로그는 핵심 데이터)
 11. 이벤트 위임 디스패처(`document.body.addEventListener('click', ...)`, `data-action` 기반)
@@ -53,13 +53,12 @@
 
 ## 화면 구성 (NAV_ITEMS)
 
-홈 → 할 일 → 과제 → 시간표 → 자료 → 도시 순. (아카이브 탭은 2026-10 제거) **선생님 탭은 이번 세션에 완전히 제거**(아래 참고).
+홈(과제) → 시간표 → 자료 → 도시 순. (아카이브 탭은 2026-10 제거, **할 일 탭·과제 탭은 2026-11 제거** — 과제는 홈으로 합쳐짐) **선생님 탭은 완전히 제거**(아래 참고).
 
-- **홈**: 과목별 박스(수학과·지구과학·생명과학·화학·물리학·정보과학과·문과) — 각 박스 안에 그 과목 복습·자율학습·개인 학습 할 일이 마감 임박도 순으로 보이고 바로 체크 가능. 디데이+**오늘의 명언**이 **하나의 글래스 카드**에 세로 구분선으로 나뉘어 있음(`.dday-sw-row`). 데스크톱 와이드 화면에서는 우측에 살아있는 3D 도시 미리보기가 같이 뜸.
+- **홈 = 과제가 메인**: 디데이+**오늘의 명언**이 **하나의 글래스 카드**에 세로 구분선으로 나뉘어 있고(`.dday-sw-row`), 그 아래(예전 과목 박스 자리)에 과제 전체 목록(`renderAssignmentsBlock()` — 마감 타임라인, 추가 폼, 마감일순/가성비순, 각 행에 **마감 날짜 + D-day**, Classroom 동기화). 데스크톱 와이드 화면에서는 우측에 살아있는 3D 도시 미리보기가 같이 뜸. 과제를 완료하면 `doneAt`을 찍고 `archiveLog`에 `kind:'assignment'`로 남긴다(도시 녹지 성장·망각의 시민 생성이 이 로그로 돈다). 완료를 취소하면 그 로그도 지운다.
   - **오늘의 명언 카드**(`renderQuoteCard()`, 예전 스톱워치/뽀모도로 자리): 사용자가 준 "준혁을 위한 명언 100"(`QUOTE_BOOK`, 9개 장)을 **오전/오후마다 하나씩** 순환. `quoteSlot(d)` = `QUOTE_EPOCH`(2026-10-27)부터 지난 날수×2 + (12시 이후면 1) → `QUOTE_ROTATION[slot % n]`. 랜덤이 아니라 결정적이라 새로고침해도 같은 반나절엔 같은 명언. **8장 "지칠 때 위로"는 원문 안내("매일 보는 용이 아님")대로 순환에서 빼고**(`COMFORT_QUOTES`) "지칠 때" 버튼으로만 꺼내 봄(다음/돌아가기 버튼). 카드는 `refreshQuoteCard()`가 `outerHTML`만 갈아끼움 — 전체 `render()`를 안 불러서 다른 입력창 내용이 안 날아감. 탭을 열어둔 채 정오/자정을 넘기면 1분 간격 체크로 다음 명언으로 넘어감.
-  - **박스 안 할 일을 길게 눌러서 삭제**: `.box-task-row`를 `TASK_LONGPRESS_MS`(550ms) 이상 누르고 있으면 화면 우하단에 휴지통이 뜸(`#taskTrashZone`, `showTaskTrash()`). 그 상태로 끌어다 놓으면 삭제. 휴지통 노출만 타이머로 게이팅하고 드래그 자체는 네이티브 HTML5 DnD — 새 드롭 존은 `dragover`/`drop` 핸들러에 조건을 추가하는 패턴을 따를 것.
-- **할 일**: 수업 복습 · 자율 학습 · 개인 학습 통합 관리. 맨 위 "무엇이든 붙여넣기 → 자동 분류"(`classifyTasks()`)에 자유 텍스트를 넣으면 Claude가 review/self/personal로 분류해서 넣어줌. **문체 규칙**: 할 일 텍스트는 "~한다/~해야 한다"가 아니라 **"~하기"로 끝나는 키워드 중심의 짧은 동사형**(예: "영어단어 100개 암기하기")으로 쓰게 프롬프트에 박혀 있음(사용자 요청). 그 아래 "할 일 추가" 행은 `taskAddType`(`'review'`|`'personal'`, 저장 안 됨)로 **수업 과제/자율학습 탭 하나만 두고 그 아래 피커+입력+버튼 한 줄만 씀**(`addTaskUnified()`) — 예전엔 두 섹션이 따로 있었는데, 실제 저장되는 데이터 모델은 여전히 다르다(review는 특정 선생님에 묶인 teacher 항목이라 선생님 선택이 필수, personal은 선생님과 무관한 개인 할 일이라 과목 선택이 선택사항) — 그냥 같은 자리를 쓰는 두 입력 방식을 탭으로 고르게만 합친 것.
-- **과제**: 마감일 기반 목록, 하루 가용 학습시간 대비 과부하 계산, Classroom 자동 동기화.
+- **자료**: 과목별 탭(`subjectOfTag(tag)` — Classroom 수업 이름에서 과목 키워드 → 선생님 이름 순으로 과목을 찾고, 못 찾으면 수업 이름 그대로 한 탭). 과목을 눌러야 그 과목의 자료(왼쪽)·공지(오른쪽)가 열리고, 다시 누르면 닫힘(`state.matSubject`). 각 칸은 최근 8개만, 나머지는 "탭 늘리기".
+- **할 일 탭 / 과목 박스 / AI 자동 분류 / 시간표의 '선생님 할 일 빠른 추가' (2026-11 제거)**: `renderTasksPage`, `classifyTasks`, `addTaskUnified`, 박스 드래그·길게 눌러 삭제(`#taskTrashZone`), `renderQuickAddModal`, `renderCompletedPersonalModal` 전부 삭제. `state.data.teachers[*]`·`personal` 데이터와 그 완료 기록은 저장소에 남아 있고 졸업 앨범·망각의 시민 이력으로만 읽힌다.
 - **시간표**: 주간 시간표(선생님 로테이션 반영).
 - **자료**: Classroom에서 온 공지/자료 (Classroom 동기화 섹션 참고). `pruneOldMaterials()`가 init마다 **자료는 "수학 학습지5. 삼각함수 심화2", 공지는 "작은 도서관"을 기점으로 그 항목 포함 그보다 오래된(`postedAt`이 이르거나 같은) 항목을 영구 삭제**(사용자 요청, 2026-10). 기준 항목이 한 번 지워지면 다음부턴 아무것도 안 함(멱등). `importedNoticeIds`에 id가 남아 있어서 재동기화해도 다시 안 들어옴.
 - **도시**: 3D 시각화 (아래 "도시(3D)" 참고).
@@ -115,7 +114,7 @@
 
 ## 완료 피드백 (Completion Feedback)
 
-과제/자율학습/망각의 시민을 완료하면(`completeItem`/`completePersonalTask`/`completeRecall`) **자동으로 대화창이 뜸** (`openCompletionFeedback`) — 체크만으로는 "제대로 이해하고 끝냈는지 대충 끝냈는지" 구분이 안 되기 때문.
+망각의 시민 항목을 완료하면(`completeRecall`) **자동으로 대화창이 뜸** (과제 완료는 대화창 없이 바로 처리) (`openCompletionFeedback`) — 체크만으로는 "제대로 이해하고 끝냈는지 대충 끝냈는지" 구분이 안 되기 때문.
 
 **화면을 막지 않는 대화창(`.feedback-dock`)이다.** 오른쪽 아래에 떠 있고 뒤쪽은 그대로 조작할 수 있다. 완료할 때마다 모달이 흐름을 끊으면 결국 아무 생각 없이 닫아버리게 되기 때문. 그래서 `state.modal`에 얹지 않고 **`state.feedbackTargetId` 하나로만 생사가 결정된다** — 설정이나 알림창을 열어도 후기 대화창은 그대로 살아있어야 하므로. (모달 체인에 넣으면 다른 모달을 여는 순간 통째로 사라진다.)
 
@@ -148,7 +147,7 @@
 
 ## 도시(City) — 3D 시각화
 
-`CITY3D` 네임스페이스에 vendored three.js(OrbitControls 포함) + 커스텀 GLB 에셋(Kenney 에셋 병합)으로 만든 3D 씬. 수업 과제 = 도로 위 자동차, 자율학습 = 주거지 집. 방치 일수(`createdAt` 기준)에 따라 차는 3단계, 집은 4단계로 상태가 나빠지고(연기→고장/화재→붕괴), 완료 처리하면 수리차/소방차 연출 후 정상으로 복귀. 완료된 항목은 그 주가 끝날 때까지 "졸업 예정"으로 도시에 남아있다가 다음 주 월요일에 졸업 앨범(`renderGraduationArchive`)으로 넘어감. 새 데이터 스키마 없이 기존 `teachers[key].review/self`, `personal.tasks`, 각각의 `completed` 배열을 그대로 읽는 뷰 레이어 — 자세한 설계 배경은 `/root/.claude/plans/mighty-hatching-dove.md`(최초 기획 문서, city-of-brain 분기 전) 참고.
+`CITY3D` 네임스페이스에 vendored three.js(OrbitControls 포함) + 커스텀 GLB 에셋(Kenney 에셋 병합)으로 만든 3D 씬. **미완료 과제 하나 = 집 한 채**(`collectCityCitizens` → `asgCityEntry`, 색은 `subjectOfTag`로 찾은 과목 색). 마감이 지난 과제만 흐려진다(`asgDecayStage`: D+1~2 → 1, D+3~6 → 2, 그 이상 → 3). 집을 누르면 옆 패널에서 바로 완료 처리. 완료한 과제는 그 주가 끝날 때까지 "졸업 예정"으로 남았다가 졸업 앨범(`renderGraduationArchive`)으로 넘어감(예전 수업 과제/자율학습 완료 기록도 앨범엔 그대로 남음). 차(수업 과제)는 더 이상 만들지 않는다.
 
 **중요**: 3D 캔버스 호스트(`CITY3D.host`, `#city3dSlot`에 장착됨)는 `#app.innerHTML`이 갈아엎어질 때마다 `mountCity3D()`가 매번 새로 생긴 슬롯에 재장착함(호스트 자체는 재사용, DOM에서 옮기기만 함). 렌더 루프 시작/정지는 스크롤스파이가 도시 섹션이 보일 때만 관리함(위 "스크롤 내비게이션" 참고).
 
@@ -204,12 +203,11 @@
 
 ## AI 기능 (Anthropic API, 브라우저 직접 호출)
 
-두 곳에서 `fetch('https://api.anthropic.com/v1/messages', {...headers:{'x-api-key':..., 'anthropic-dangerous-direct-browser-access':'true'}})` 패턴을 씀 — `model:'claude-sonnet-5'`:
+한 곳에서 `fetch('https://api.anthropic.com/v1/messages', {...headers:{'x-api-key':..., 'anthropic-dangerous-direct-browser-access':'true'}})` 패턴을 씀 — `model:'claude-sonnet-5'`:
 
-1. `classifyTasks()` — 할 일 탭 자동 분류
-2. `generateRecall()` — 망각의 시민 생성 (망각곡선 후보가 있을 때만)
+- `generateRecall()` — 망각의 시민 생성 (망각곡선 후보가 있을 때만)
 
-API 키는 `localStorage`(`organizer-anthropic-key`)에만 저장, 내보내기 백업에 안 들어감, 오직 위 두 기능에서만 쓰임. `modelText(data)`로 텍스트 추출 후 `parseModelJsonArray`로 파싱.
+API 키는 `localStorage`(`organizer-anthropic-key`)에만 저장, 내보내기 백업에 안 들어감, 오직 위 기능에서만 쓰임. `modelText(data)`로 텍스트 추출 후 `parseModelJsonArray`로 파싱.
 
 ## Classroom 자동 동기화 (과제 + 공지 + 자료)
 
